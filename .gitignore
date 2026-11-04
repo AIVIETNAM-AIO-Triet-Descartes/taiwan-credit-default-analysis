@@ -1,0 +1,12 @@
+# Data: bỏ qua mọi file dữ liệu, chỉ giữ cấu trúc thư mục
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Python
+__pycache__/
+*.pyc
