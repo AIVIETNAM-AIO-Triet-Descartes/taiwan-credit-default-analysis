@@ -151,6 +151,33 @@ Cho câu ML, cần nhớ: mỗi khách chỉ có một dòng nên không cần c
 | Q5   |                     |    |    |    |    |    |    |    |
 | Q6   |                     |    |    |    |    |    |    |    |
 
+### 4.1. Bộ 6 câu nhóm đã chốt
+
+Nhóm chốt 6 câu từ ngân hàng câu hỏi ở mục 3: **A1, B2, C4, D-2, M1, M2**. Phát biểu dưới đây vẫn là bản gợi ý; người phụ trách cần tự diễn đạt lại, tự đặt giả thuyết và ghi động lực trước khi đưa vào README.
+
+| Câu | Mã gốc | Câu hỏi (tóm tắt) | Người phụ trách | D1 | D2 | D3 | D4 | D5 | D6 | ML |
+| ---- | ------ | ------------------------------------------------------------------------------------------------- | --------------- | -- | -- | -- | -- | -- | -- | -- |
+| Q1   | A1     | Quỹ đạo trả nợ 6 tháng và tỉ lệ default, so sánh trong cùng trạng thái tháng gần nhất          |                 |    | ✓  | ✓  | ✓  | ✓  |    |    |
+| Q2   | B2     | Trả toàn bộ / trả một phần / gần như không trả: khác biệt về rủi ro                              |                 |    | ✓  | ✓  |    | ✓  |    |    |
+| Q3   | C4     | Hạn mức được cấp có tương xứng với rủi ro không                                                   |                 |    |    | ✓  | ✓  | ✓  |    |    |
+| Q4   | D-2    | Diễn biến trễ hạn và dư nợ theo tháng trong bối cảnh khủng hoảng thẻ Đài Loan 2005–2006 (ghép dữ liệu vĩ mô) |                 | ✓  | ✓  |    |    |    |    |    |
+| Q5   | M1     | Gọi nhắc nợ cho top X% khách: mô hình nào bắt được nhiều người default nhất, vì sao accuracy là thước đo sai |                 |    |    |    |    |    |    | ✓  |
+| Q6   | M2     | Cảnh báo sớm: chỉ có 3 tháng đầu thì dự đoán kém đi bao nhiêu, cần ít nhất bao nhiêu tháng      |                 |    |    |    |    |    |    | ✓  |
+
+**Kiểm tra ma trận:**
+
+- Mỗi câu non-ML có ≥ 2 tiêu chí: Q1 có 4, Q2 có 3, Q3 có 3, Q4 có 2. **Đạt.**
+- Số tiêu chí được phủ: D1, D2, D3, D4, D5 là **5/6** (cần ≥ 4). **Đạt.** Chưa câu nào dùng D6.
+- Có ≥ 1 câu ML: có **2 câu** (M1, M2). **Đạt.**
+
+**Rủi ro cần theo dõi:**
+
+- **Q4 (D-2) chỉ vừa đủ 2 tiêu chí** và phụ thuộc vào việc tìm được dữ liệu vĩ mô Đài Loan theo tháng năm 2005. Cần xác định nguồn ngay trong tuần 1. Nếu không ghép được thì Q4 mất D1, chỉ còn D2, và không đạt yêu cầu ≥ 2 tiêu chí.
+- **Hai câu ML** đều phải đáp ứng đủ 6 yêu cầu ML của đề. Nên dùng chung một bộ tiền xử lý và `Pipeline` trong `src/`, để mỗi câu chỉ khác nhau ở cách đánh giá (M1) và ở tập đặc trưng theo số tháng (M2).
+- **Q1 (A1) và Q6 (M2) cùng khai thác chiều thời gian.** Cần tách rõ góc nhìn: A1 mô tả quỹ đạo và kiểm soát nhiễu, còn M2 đo sức dự báo theo số tháng quan sát.
+- **D6 chưa được dùng.** Không bắt buộc, nhưng nên thêm kiểm tra độ vững vào một câu, ví dụ đổi cách xử lý mã `PAY_*` −2/−1/0 ở Q1, hoặc đổi ngưỡng "trả một phần" ở Q2.
+- **Gợi ý chia 1 nặng + 1 nhẹ:** người làm M1 nhận thêm C4, người làm M2 nhận thêm B2, người còn lại nhận A1 và D-2.
+
 3. Tránh hai câu **trùng nhau về bản chất**. Ví dụ A3 và M2 cùng hỏi về thông tin theo thời gian; nếu chọn cả hai thì phải tách rõ góc nhìn.
 4. Kiểm tra lại với các notebook Kaggle: nếu một câu đã có người làm giống hệt thì đổi góc nhìn.
 5. Một bộ khung tham khảo, chỉ để thấy cách cân đối: 2 câu thời gian (A) · 1–2 câu hạn mức (B) · 1–2 câu nhân khẩu học có kiểm soát nhiễu (C) · 1 câu ML.
@@ -189,7 +216,7 @@ Mỗi milestone chỉ ghi **đến cuối tuần phải xong tới bước nào*
 
 *Hoàn thành giai đoạn 1 → 4.*
 
-- Repo, môi trường và quy ước làm việc đã sẵn sàng; cảconda env create -f environment.yml nhóm chạy được notebook trên máy mình.
+- Repo, môi trường và quy ước làm việc đã sẵn sàng; cả nhóm chạy được notebook trên máy mình.
 - Xong phần thu thập & mô tả nguồn dữ liệu (5 mục của 3.1) và danh sách notebook Kaggle liên quan.
 - Xong phần khám phá dữ liệu, có tóm tắt cuối và kế hoạch tiền xử lý.
 - **Đã chốt 6 câu hỏi**: có người phụ trách, có động lực, ma trận tiêu chí đạt yêu cầu, có ít nhất 1 câu ML. Danh sách câu hỏi đã ghi vào README.
