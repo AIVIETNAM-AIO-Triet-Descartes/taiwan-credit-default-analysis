@@ -19,18 +19,18 @@ def load_raw(path=config.RAW_FILE):
 
 
 def rename_columns(df):
-    """Đổi tên cột theo quy ước nhóm (PAY_0 -> PAY_1, tên nhãn ngắn gọn).
+    """Đổi tên cột theo tháng thật năm 2005: PAY_0 -> PAY_9, BILL_AMT1 -> BILL_AMT_9, PAY_AMT1 -> PAY_AMT_9, …
 
     Trả về DataFrame mới, không sửa df gốc.
     """
-    # TODO: đổi tên theo config.PAY_STATUS_COLS và config.TARGET.
+    # TODO: đổi tên theo config.RENAME_MAP. Cột nhãn giữ nguyên tên gốc.
     raise NotImplementedError
 
 
 def recode_categories(df):
-    """Gộp các mã không có trong mô tả gốc của EDUCATION và MARRIAGE.
+    """Chuyển các mã không có trong mô tả gốc (EDUCATION 0, 5, 6; MARRIAGE 0) thành nhóm riêng "không rõ".
 
-    Trả về DataFrame mới. Sau bước này không còn mã ngoài mô tả.
+    Trả về DataFrame mới. Sau bước này mọi mã đều có ý nghĩa đã ghi trong tài liệu.
     """
     # TODO: áp dụng config.EDUCATION_MAP, config.MARRIAGE_MAP.
     raise NotImplementedError
@@ -51,6 +51,6 @@ def load_clean(path=config.RAW_FILE):
 
     Đây là điểm vào duy nhất cho mọi phân tích ở notebook 02 và 03.
     """
-    # TODO: load_raw -> rename_columns -> recode_categories -> (xử lý dòng trùng nếu nhóm quyết định bỏ),
-    #       gọi log_step sau mỗi bước.
+    # TODO: load_raw -> rename_columns -> recode_categories, gọi log_step sau mỗi bước.
+    #       KHÔNG bỏ 35 dòng trùng (nhóm đã chốt giữ lại, lý do ở docs/milestones/MILESTONE1.md).
     raise NotImplementedError

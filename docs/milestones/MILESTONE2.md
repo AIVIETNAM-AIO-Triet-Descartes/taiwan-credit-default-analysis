@@ -22,7 +22,7 @@
 ## TV1 — Q1 (A1) · Q4 (D-2)
 
 **Q1 — Quỹ đạo trả nợ 6 tháng** (D2, D3, D4, D5)
-- [ ] B0: định nghĩa 4 nhóm quỹ đạo từ `PAY_1…PAY_6` (cải thiện / xấu đi / ổn định tốt / ổn định xấu); quyết định cách xử lý mã −2/−1/0
+- [ ] B0: định nghĩa 4 nhóm quỹ đạo từ `PAY_4…PAY_9` (cải thiện / xấu đi / ổn định tốt / ổn định xấu); quyết định cách xử lý mã −2/−1/0
 - [ ] B1: chấm F1–F10; đặc biệt F3 (số khách và số default trong mỗi nhóm quỹ đạo)
 - [ ] B2: dùng `reshape.to_long()` (D2) và `features.repayment_trajectory()` (D3); báo số dòng
 - [ ] B3: tỉ lệ default theo quỹ đạo, rồi **so trong cùng trạng thái tháng gần nhất** bằng `stats.stratified_rate_table()` (D4)
@@ -43,7 +43,10 @@
 - [ ] B3–B4: tỉ lệ default theo nhóm hành vi, kèm CI (D5); xem hành vi có ổn định qua các tháng không
 
 **Q6 — Cảnh báo sớm theo số tháng quan sát** (ML)
-- [ ] `src/modeling.py`: `split_train_test()`, `feature_columns_for_months()`, `build_preprocessor()`, `build_models()` (TV3 dùng chung cho Q5)
+- [ ] `src/modeling.py` (TV3 dùng chung cho Q5):
+  - [ ] Chia dữ liệu: `split_train_test()`, `feature_columns_for_months()`
+  - [ ] Các bước Pipeline: `add_derived_features()`, `build_feature_step()`, `build_preprocessor()`, `build_pipeline()`
+  - [ ] Mô hình và tuning: `build_models()`, `recent_status_baseline()`, `param_grids()`, `tune_with_cv()`, `cv_results_table()`
 - [ ] B0–B1: chấm F và M1–M7; viết rõ danh sách cột dùng/loại cho từng cửa sổ tháng (M2)
 - [ ] B3: so sánh hiệu năng khi chỉ có 3, 4, 5, 6 tháng (CV trên train) cho baseline và ≥ 2 mô hình
 - [ ] Chưa dùng tập test
@@ -57,7 +60,7 @@
 - [ ] B4: CI cho các tỉ lệ (D5)
 
 **Q5 — Ngân sách gọi nhắc nợ top X%** (ML)
-- [ ] `src/evaluation.py`: `recall_at_top_fraction()`, `precision_at_top_fraction()`, `budget_curve()`, `error_rate_by_group()`
+- [ ] `src/evaluation.py`: `recall_at_top_fraction()`, `precision_at_top_fraction()`, `budget_curve()`, `make_top_fraction_scorer()`, `error_rate_by_group()`, `permutation_importance_table()`
 - [ ] B0–B1: chấm F và M1–M7; giải thích vì sao accuracy sai cho bài toán này (M5)
 - [ ] B3: baseline + ≥ 2 mô hình (dùng chung `modeling.py` với TV2), tuning bằng CV, đánh giá bằng recall ở top X% trên tập validation
 - [ ] Chưa dùng tập test

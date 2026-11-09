@@ -10,8 +10,8 @@ import pandas as pd
 from src import config
 
 
-def utilization_ratio(df, month_index=1):
-    """Tỉ lệ sử dụng hạn mức = BILL_AMT<month_index> / LIMIT_BAL.
+def utilization_ratio(df, month=9):
+    """Tỉ lệ sử dụng hạn mức = BILL_AMT_<month> / LIMIT_BAL (month là tháng thật, 4..9).
 
     Ghi trong docstring cách xử lý dư nợ âm (khách trả dư).
     """
@@ -19,10 +19,10 @@ def utilization_ratio(df, month_index=1):
     raise NotImplementedError
 
 
-def payment_ratio(df, month_index):
-    """Tỉ lệ trả nợ: số tiền trả so với dư nợ sao kê tháng trước đó.
+def payment_ratio(df, month):
+    """Tỉ lệ trả nợ: PAY_AMT_<month> so với dư nợ sao kê tháng trước đó (month là tháng thật, 5..9).
 
-    TODO (ghi rõ khi cài đặt): PAY_AMT tháng nào ghép với BILL_AMT tháng nào,
+    TODO (ghi rõ khi cài đặt): kiểm tra lại PAY_AMT tháng nào ghép với BILL_AMT tháng nào,
     và giá trị trả về khi dư nợ <= 0.
     """
     # TODO

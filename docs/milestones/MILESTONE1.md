@@ -7,9 +7,9 @@
 
 | Thành viên | Họ tên | Câu phụ trách | Mảng `src/` phụ trách |
 | ---------- | ------ | ------------- | --------------------- |
-| **TV1** | *(điền)* | Q1 (A1 – quỹ đạo trả nợ) · Q4 (D-2 – bối cảnh vĩ mô) | `config.py`, `data.py`, `reshape.py` |
-| **TV2** | *(điền)* | Q2 (B2 – mức trả nợ) · Q6 (M2 – cảnh báo sớm, ML) | `features.py`, `modeling.py` |
-| **TV3** | *(điền)* | Q3 (C4 – hạn mức vs rủi ro) · Q5 (M1 – ngân sách nhắc nợ, ML) | `stats.py`, `plotting.py`, `evaluation.py` |
+| **TV1** | Trường Quỳnh | Q1 (A1 – quỹ đạo trả nợ) · Q4 (D-2 – bối cảnh vĩ mô) | `config.py`, `data.py`, `reshape.py` |
+| **TV2** | Quang Triệu | Q2 (B2 – mức trả nợ) · Q6 (M2 – cảnh báo sớm, ML) | `features.py`, `modeling.py` |
+| **TV3** | Vỹ Triết | Q3 (C4 – hạn mức vs rủi ro) · Q5 (M1 – ngân sách nhắc nợ, ML) | `stats.py`, `plotting.py`, `evaluation.py` |
 
 Mỗi người có **1 câu nặng + 1 câu nhẹ hơn**: hai câu ML chia cho TV2 và TV3; TV1 nhận hai câu non-ML nhưng Q4 có rủi ro dữ liệu ngoài nên cần bắt đầu tìm nguồn ngay từ milestone này.
 
@@ -40,11 +40,36 @@ Mỗi người có **1 câu nặng + 1 câu nhẹ hơn**: hai câu ML chia cho T
 
 Các quyết định này ảnh hưởng mọi câu hỏi, nên phải thống nhất **trước khi TV1 viết `data.py`**. Ghi kết quả vào notebook 01 (phần 3.2 sẽ giải thích chi tiết).
 
-- [ ] Đổi tên cột: `PAY_0` → `PAY_1`, tên nhãn → `default` (hay giữ nguyên?)
-- [ ] Cách xử lý mã lạ: `EDUCATION` ∈ {0, 5, 6}, `MARRIAGE` = 0 (gộp vào "khác", hay tách nhóm "không rõ")
-- [ ] Cách hiểu mã `PAY_*` = −2, −1, 0 (giữ nguyên trong dữ liệu chung; từng câu tự quyết cách dùng)
-- [ ] 35 dòng trùng (khi bỏ `ID`): giữ hay bỏ
-- [ ] Quy ước commit/nhánh: mỗi người làm trên nhánh riêng `feature/<tên-module>`, mở PR, một người khác review
+**Đã chốt:**
+
+- [x] **Đổi tên cột theo tháng thật năm 2005**: bỏ số thứ tự cũ, thay bằng số tháng mà cột đại diện, dạng `<tên>_<tháng>`.
+
+  | Cột gốc | Tên mới |
+  | ------- | ------- |
+  | `PAY_0`, `PAY_2`, …, `PAY_6` | `PAY_9`, `PAY_8`, …, `PAY_4` |
+  | `BILL_AMT1`, …, `BILL_AMT6` | `BILL_AMT_9`, …, `BILL_AMT_4` |
+  | `PAY_AMT1`, …, `PAY_AMT6` | `PAY_AMT_9`, …, `PAY_AMT_4` |
+
+- [x] **Mã lạ** `EDUCATION` ∈ {0, 5, 6} và `MARRIAGE` = 0: tách thành nhóm riêng **"không rõ"** (không gộp vào "khác").
+- [x] **Ý nghĩa mã trạng thái `PAY_*`**:
+
+  | Mã | Ý nghĩa | Nguồn |
+  | -- | ------- | ----- |
+  | −1 | Trả đúng hạn (đủ) | Mô tả chính thức |
+  | 1–8 | Trễ hạn 1–8 tháng | Mô tả chính thức |
+  | 9 | Trễ hạn từ 9 tháng trở lên | Mô tả chính thức |
+  | 0 | Dùng thẻ theo kiểu dư nợ xoay vòng (chỉ trả khoản tối thiểu, không trễ hạn) | **Diễn giải của nhóm**, theo cách hiểu phổ biến trong cộng đồng |
+  | −2 | Không phát sinh giao dịch trong tháng | **Diễn giải của nhóm**, theo cách hiểu phổ biến trong cộng đồng |
+
+  Mã 0 và −2 không có trong mô tả chính thức: báo cáo (3.1.4 và 3.2.3) phải ghi rõ đây là cách diễn giải của nhóm.
+- [x] **Quy ước nhánh**: `feature/milestone_<1|2|3>/<TênThànhViên>`, ví dụ `feature/milestone_1/VyTriet`, `feature/milestone_1/QuangTrieu`, `feature/milestone_1/TruongQuynh`. Mở PR vào nhánh chính, một người khác review. Không tạo nhánh tên đúng `feature/milestone_1` (Git không cho nhánh này tồn tại cùng các nhánh con `feature/milestone_1/...`).
+- [x] **Cột nhãn giữ nguyên tên gốc** `default.payment.next.month` (không đổi tên).
+- [x] **Giữ lại 35 dòng trùng** (các dòng giống hệt nhau khi bỏ cột `ID`). Lý do:
+  - **Không giống lỗi nhập liệu:** có đúng 35 cặp, mỗi cặp 2 dòng, nhưng `ID` trong cặp cách xa nhau (ví dụ 1760 và 10251, 6786 và 28984). Bản ghi bị chép hai lần thường có `ID` liền nhau.
+  - **Trùng do hồ sơ quá "trống":** 60/70 dòng có mọi `BILL_AMT` bằng 0, tức tài khoản gần như không hoạt động. Khi các cột tiền đều bằng 0, chỉ còn vài cột nhân khẩu học phân biệt khách với nhau. Cả tập có 795 khách có mọi dư nợ và mọi khoản trả đều bằng 0, nên hai khách khác nhau trùng hồ sơ là chuyện dễ xảy ra.
+  - **Bỏ đi có thể gây lệch:** 795 khách "không hoạt động" nói trên có tỉ lệ default 37,6%, cao hơn hẳn mức chung 22,1%. Xoá dòng trùng sẽ cắt bớt đúng nhóm này mà không có căn cứ.
+  - **Ảnh hưởng không đáng kể và không xác minh được:** chỉ 0,12% dữ liệu, và dữ liệu không có thông tin nào giúp xác nhận đó là bản ghi lặp.
+  - **Cần làm tiếp:** trình bày lý do này ở notebook 01 mục 3.2.1 (TV1). Khuyến khích chạy lại một kết quả chính sau khi bỏ 35 dòng này, làm kiểm tra độ vững (D6).
 
 ---
 
