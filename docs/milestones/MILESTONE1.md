@@ -62,7 +62,20 @@ Các quyết định này ảnh hưởng mọi câu hỏi, nên phải thống n
   | −2 | Không phát sinh giao dịch trong tháng | **Diễn giải của nhóm**, theo cách hiểu phổ biến trong cộng đồng |
 
   Mã 0 và −2 không có trong mô tả chính thức: báo cáo (3.1.4 và 3.2.3) phải ghi rõ đây là cách diễn giải của nhóm.
-- [x] **Quy ước nhánh**: `feature/milestone_<1|2|3>/<TênThànhViên>`, ví dụ `feature/milestone_1/VyTriet`, `feature/milestone_1/QuangTrieu`, `feature/milestone_1/TruongQuynh`. Mở PR vào nhánh chính, một người khác review. Không tạo nhánh tên đúng `feature/milestone_1` (Git không cho nhánh này tồn tại cùng các nhánh con `feature/milestone_1/...`).
+- [x] **Quy tắc nhánh và commit**:
+
+  | Nhánh | Vai trò | Ai được merge vào |
+  | ----- | ------- | ----------------- |
+  | `main` | Bản nộp cuối cùng | Chỉ merge từ `feature/dev`, **một lần** ở milestone 3 khi đã kiểm tra xong và chuẩn bị nộp |
+  | `feature/dev` | Nhánh tích hợp ("pre-main"): gom việc của cả nhóm | Nhận PR từ các nhánh cá nhân, sau khi một người khác review |
+  | `feature/milestone_<1\|2\|3>/<TênThànhViên>` | Nhánh làm việc của từng người trong từng milestone | Mỗi người chỉ commit lên nhánh của mình |
+
+  - Tên nhánh cá nhân: `feature/milestone_1/VyTriet`, `feature/milestone_1/QuangTrieu`, `feature/milestone_1/TruongQuynh` (milestone 2, 3 tương tự).
+  - Bắt đầu milestone mới: tạo nhánh cá nhân mới **từ `feature/dev` mới nhất**.
+  - Trước khi mở PR: cập nhật nhánh của mình với `feature/dev` mới nhất và chạy lại notebook liên quan.
+  - Không commit thẳng lên `feature/dev` hay `main`.
+  - Không tạo nhánh tên đúng `feature/milestone_1` (Git không cho nhánh này tồn tại cùng các nhánh con `feature/milestone_1/...`).
+  - Mỗi người tự commit phần việc của mình, để lịch sử Git thể hiện đúng đóng góp (đề dùng lịch sử Git để chấm điểm cá nhân).
 - [x] **Cột nhãn giữ nguyên tên gốc** `default.payment.next.month` (không đổi tên).
 - [x] **Giữ lại 35 dòng trùng** (các dòng giống hệt nhau khi bỏ cột `ID`). Lý do:
   - **Không giống lỗi nhập liệu:** có đúng 35 cặp, mỗi cặp 2 dòng, nhưng `ID` trong cặp cách xa nhau (ví dụ 1760 và 10251, 6786 và 28984). Bản ghi bị chép hai lần thường có `ID` liền nhau.
