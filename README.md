@@ -40,7 +40,24 @@
 
 ### Các phân tích công khai đã có
 
-*(Sẽ bổ sung: danh sách notebook liên quan trên Kaggle và điểm khác biệt trong cách tiếp cận của nhóm.)*
+Bộ dữ liệu này rất phổ biến: trang Kaggle của dataset có khoảng 580 notebook công khai (xem ngày 13/11/2026). Dưới đây là 4 notebook được bình chọn nhiều nhất, sắp theo số lượt vote.
+
+| Notebook | Tác giả | Hướng tiếp cận |
+| -------- | ------- | -------------- |
+| [Credit Card Default: a very pedagogical notebook](https://www.kaggle.com/code/lucabasa/credit-card-default-a-very-pedagogical-notebook) | lucabasa | Notebook học tập: chạy cây quyết định trước khi xử lý dữ liệu, sau đó khám phá biến phân loại và biến số, làm sạch, tạo đặc trưng, thử các cách lấy mẫu để cân bằng nhãn, rồi so sánh Random Forest, AdaBoost và Gradient Boosting |
+| [Default of Credit Card Clients - Predictive Models](https://www.kaggle.com/code/gpreda/default-of-credit-card-clients-predictive-models) | gpreda | Khám phá ngắn (hạn mức, tương quan, giới tính/học vấn/hôn nhân theo hạn mức), trọng tâm là so sánh các mô hình cây (Random Forest, AdaBoost, CatBoost, XGBoost…) bằng AUC, feature importance và confusion matrix |
+| [Credit Card Default Prediction](https://www.kaggle.com/code/bansodesandeep/credit-card-default-prediction) | bansodesandeep | EDA theo từng biến, cân bằng nhãn bằng SMOTE, one-hot encoding, so sánh Logistic Regression, SVC, Decision Tree, Random Forest và XGBoost (có tuning) bằng ROC AUC |
+| [EDA and Logistic Regression](https://www.kaggle.com/code/fegadeharish/eda-and-logistic-regression) | fegadeharish | EDA mô tả rồi dự đoán default bằng Logistic Regression |
+
+**Điểm chung của các notebook trên:** mục tiêu là *dự đoán default cho chính xác nhất*; phần EDA mô tả từng biến một; mô hình được đánh giá bằng accuracy hoặc AUC trên toàn bộ tập kiểm tra.
+
+**Điểm khác của nhóm:**
+
+- **Câu hỏi non-ML là câu hỏi phân tích, không phải bước đệm cho mô hình.** Nhóm khai thác chiều thời gian 6 tháng (quỹ đạo trả nợ, mức trả so với dư nợ kỳ trước), kiểm soát biến gây nhiễu (so sánh trong từng tầng) và báo khoảng tin cậy cho mọi con số dùng để kết luận.
+- **Câu hỏi ML gắn với một quyết định cụ thể:** chọn top X% khách để gọi nhắc nợ trong giới hạn ngân sách, và cần quan sát bao nhiêu tháng thì cảnh báo sớm mới đủ tốt. Mô hình được đánh giá theo quyết định đó (recall trong top X%), không chỉ bằng một điểm AUC.
+- **Quy trình ML chặt hơn:** toàn bộ tiền xử lý nằm trong `Pipeline`, mô hình được so với baseline tầm thường, và tập test chỉ dùng một lần.
+
+*(Danh sách câu hỏi cụ thể: xem mục [Câu hỏi nghiên cứu](#câu-hỏi-nghiên-cứu).)*
 
 ---
 
