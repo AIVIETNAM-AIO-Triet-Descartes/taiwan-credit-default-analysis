@@ -32,21 +32,27 @@ MONTH_OF_INDEX = {1: 9, 2: 8, 3: 7, 4: 6, 5: 5, 6: 4}
 #   PAY_0, PAY_2..PAY_6        -> PAY_9, PAY_8..PAY_4
 #   BILL_AMT1..BILL_AMT6       -> BILL_AMT_9..BILL_AMT_4
 #   PAY_AMT1..PAY_AMT6         -> PAY_AMT_9..PAY_AMT_4
-# TODO (TV1): RENAME_MAP = {tên cũ: tên mới}, sinh từ MONTH_OF_INDEX, dùng trong data.rename_columns().
-RENAME_MAP = None
+RENAME_MAP = {
+    **{col: f"PAY_{MONTH_OF_INDEX[i]}"
+       for i, col in enumerate(RAW_PAY_STATUS_COLS, start=1)},
+    **{col: f"BILL_AMT_{MONTH_OF_INDEX[i]}"
+       for i, col in enumerate(RAW_BILL_COLS, start=1)},
+    **{col: f"PAY_AMT_{MONTH_OF_INDEX[i]}"
+       for i, col in enumerate(RAW_PAY_AMT_COLS, start=1)},
+}
 
-# TODO (TV1): danh sách tên mới, theo thứ tự thời gian tăng dần (tháng 4 -> 9).
-PAY_STATUS_COLS = None
-BILL_COLS = None
-PAY_AMT_COLS = None
+# Thứ tự thời gian tăng dần (tháng 4 -> 9).
+PAY_STATUS_COLS = [f"PAY_{month}" for month in range(4, 10)]
+BILL_COLS = [f"BILL_AMT_{month}" for month in range(4, 10)]
+PAY_AMT_COLS = [f"PAY_AMT_{month}" for month in range(4, 10)]
 
 # Nhãn giữ nguyên tên gốc.
 TARGET = RAW_TARGET
 
 # Mã lạ (EDUCATION 0, 5, 6; MARRIAGE 0) tách thành nhóm riêng "không rõ", KHÔNG gộp vào "khác".
-# TODO (TV1): EDUCATION_MAP, MARRIAGE_MAP dạng {mã cũ: mã mới} theo quy tắc trên.
-EDUCATION_MAP = None
-MARRIAGE_MAP = None
+# Mã 0 sau xử lý = "không rõ", là nhãn phân loại, không phải thứ bậc.
+EDUCATION_MAP = {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 0, 6: 0}
+MARRIAGE_MAP = {0: 0, 1: 1, 2: 2, 3: 3}
 
 # Ý nghĩa mã trạng thái PAY_*. Mã 0 và -2 không có trong mô tả chính thức:
 # đây là diễn giải của nhóm, phải ghi rõ trong báo cáo (3.1.4, 3.2.3).
