@@ -6,7 +6,7 @@
 
 | Họ tên | MSSV | Câu hỏi phụ trách |
 |---|---|---|
-| | | |
+| Thân Nguyễn Quang Triệu | 24120475 | Q2 (B2), Q6 (M2) |
 | | | |
 | | | |
 
