@@ -1,0 +1,52 @@
+{
+  "title": "Important Credit Card Business and Financial Information",
+  "publisher": "Financial Supervisory Commission, Taiwan",
+  "retrieved_on": "2026-11-14",
+  "verification": "Each one-page PDF: month header, Total row and definitions visually checked.",
+  "license": "OGDL-Taiwan-1.0 under FSC website declaration, subject to stated exceptions; attribution required.",
+  "license_url": "https://www.fsc.gov.tw/en/main.jsp?websitelink=artsublink.jsp&dataserno=201605030001&mtitle=Government%20Website%20Open%20Information%20Announcement",
+  "reports": [
+    {
+      "period": "2005-04",
+      "filename": "fsc_credit_card_2005_04.pdf",
+      "url": "https://www.fsc.gov.tw/fckdowndoc?file=/9404_Credit+Card.pdf&flag=doc",
+      "bytes": 82774,
+      "sha256": "3971b834aef74c2a977795d3fba43ee32e6aa2663d7a83fe5923c31950f94d97"
+    },
+    {
+      "period": "2005-05",
+      "filename": "fsc_credit_card_2005_05.pdf",
+      "url": "https://www.fsc.gov.tw/fckdowndoc?file=/9405_Credit+Card.pdf&flag=doc",
+      "bytes": 82765,
+      "sha256": "bb9a3a7a9fbd4a293fb02c278e75d20d2a07948b2cde5171c875edd9470ba28c"
+    },
+    {
+      "period": "2005-06",
+      "filename": "fsc_credit_card_2005_06.pdf",
+      "url": "https://www.fsc.gov.tw/fckdowndoc?file=/9406_Credit+Card.pdf&flag=doc",
+      "bytes": 82765,
+      "sha256": "e826a4326ddf5e2c5ba9a585f0c656c670ad5d8efc696e06bfd75105b00879f4"
+    },
+    {
+      "period": "2005-07",
+      "filename": "fsc_credit_card_2005_07.pdf",
+      "url": "https://www.fsc.gov.tw/fckdowndoc?file=/9407_Credit+Card.pdf&flag=doc",
+      "bytes": 82792,
+      "sha256": "74c335712f684b4de06ac4c3ed0758ccb8bca09ca48ff6bb7ada73acdc12bc1a"
+    },
+    {
+      "period": "2005-08",
+      "filename": "fsc_credit_card_2005_08.pdf",
+      "url": "https://www.fsc.gov.tw/fckdowndoc?file=/9408_Credit+Card.pdf&flag=doc",
+      "bytes": 82803,
+      "sha256": "fee5bd75bd86d9b2de683ad963b34ef916093fc6edd3e92994904adaaec24a6c"
+    },
+    {
+      "period": "2005-09",
+      "filename": "fsc_credit_card_2005_09.pdf",
+      "url": "https://www.fsc.gov.tw/fckdowndoc?file=/9409_Credit+Card.pdf&flag=doc",
+      "bytes": 82773,
+      "sha256": "99272f0506ece083f5b094a7aeb0e31df6f9df5752ac0265cde543638a54b596"
+    }
+  ]
+}

@@ -78,6 +78,19 @@ data/raw/UCI_Credit_Card.csv
 
 > Thư mục `data/` không được commit lên Git.
 
+**Dữ liệu ngoài đề xuất cho Q4 (FSC, tháng 4–9/2005)**
+
+Từ thư mục gốc repo:
+
+```bash
+python scripts/download_q4_sources.py
+python scripts/download_q4_sources.py --verify-only
+```
+
+Các PDF được lưu tại `data/raw/q4_fsc/` và không commit. Xem
+[nguồn, định nghĩa, giấy phép và đánh giá E1–E4](docs/Q4_SOURCES.md).
+Nguồn/chỉ báo chờ nhóm review; phép ghép và phân tích Q4 chưa thực hiện.
+
 **4. Chạy notebook**
 
 ```bash
@@ -119,3 +132,9 @@ taiwan-credit-default-analysis/
 ## Kết quả chính
 
 *(Sẽ bổ sung khi hoàn thành phân tích.)*
+
+## Bộ xử lý dữ liệu chung
+
+Xem [hướng dẫn phần B](docs/DATA_WORKFLOW.md) để dùng `load_clean()`, quy ước
+tên cột/mã phân loại và cách chuyển bảng sáu tháng sang dạng dài.
+Trong môi trường dự án, chạy kiểm tra bằng `python -m unittest discover -s tests -v`.
