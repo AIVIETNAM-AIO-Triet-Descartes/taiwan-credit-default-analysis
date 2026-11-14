@@ -119,3 +119,9 @@ taiwan-credit-default-analysis/
 ## Kết quả chính
 
 *(Sẽ bổ sung khi hoàn thành phân tích.)*
+
+## Bộ xử lý dữ liệu chung
+
+Xem [hướng dẫn phần B](docs/DATA_WORKFLOW.md) để dùng `load_clean()`, quy ước
+tên cột/mã phân loại và cách chuyển bảng sáu tháng sang dạng dài.
+Trong môi trường dự án, chạy kiểm tra bằng `python -m unittest discover -s tests -v`.
