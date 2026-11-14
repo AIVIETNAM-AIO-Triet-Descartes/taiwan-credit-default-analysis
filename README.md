@@ -78,6 +78,19 @@ data/raw/UCI_Credit_Card.csv
 
 > Thư mục `data/` không được commit lên Git.
 
+**Dữ liệu ngoài đề xuất cho Q4 (FSC, tháng 4–9/2005)**
+
+Từ thư mục gốc repo:
+
+```bash
+python scripts/download_q4_sources.py
+python scripts/download_q4_sources.py --verify-only
+```
+
+Các PDF được lưu tại `data/raw/q4_fsc/` và không commit. Xem
+[nguồn, định nghĩa, giấy phép và đánh giá E1–E4](docs/Q4_SOURCES.md).
+Nguồn/chỉ báo chờ nhóm review; phép ghép và phân tích Q4 chưa thực hiện.
+
 **4. Chạy notebook**
 
 ```bash
