@@ -35,6 +35,20 @@ Tài liệu này ghi lại các lần sử dụng công cụ AI/LLM đáng kể 
   - Đưa code vào `notebooks/01_collection_exploration.ipynb`, thêm cơ chế `try ... except NotImplementedError` để notebook vẫn chạy độc lập được trong khi chờ `src/data.py` của TV1 hoàn thiện.
   - Chạy thực thi toàn bộ notebook trên tập dữ liệu thật 30.000 dòng và đối chiếu, hiệu chỉnh lại toàn bộ con số trong phần nhận xét Markdown (độ lệch skewness, số lượng ngoại lai IQR/$|Z|>3$, tỉ lệ 86,46% khách có mã `PAY_*` $\in \{-2, 0\}$ và tỉ lệ default 37,61% của 795 tài khoản không hoạt động) để khớp chính xác với kết quả tính toán thực tế từ dữ liệu.
 
+### 3. Thiết kế Pipeline học máy trong `src/modeling.py` và phân tích sơ bộ Q2, Q6 (Milestone 2)
+
+- **Ngày:** 2026-11-22
+- **Công cụ:** Google Antigravity (Gemini)
+- **Nội dung đã hỏi:**
+  - Hỏi cách cài đặt 11 hàm trong `src/modeling.py` sao cho bước tạo biến dẫn xuất (`FunctionTransformer`) và bước tiền xử lý (`ColumnTransformer`: impute, scale, one-hot) nằm hoàn toàn trong một `sklearn.pipeline.Pipeline` và không bị rò rỉ thông tin từ các tháng tương lai khi cắt cửa sổ $k \in \{3, 4, 5, 6\}$ tháng cho câu Q6.
+  - Nhờ gợi ý khung trình bày B0–B4 (định nghĩa vận hành, bảng khả thi F1–F10 / M1–M7, tiền xử lý có `log_step`, kiểm tra độ vững D6 cho Q2 và chạy 5-fold Stratified CV trên `X_train` cho Q6).
+- **Tóm tắt câu trả lời của LLM:**
+  - Thiết kế `feature_columns_for_months(n_months)` và `add_derived_features(X)` tạo biến dẫn xuất theo từng tháng có mặt trong cửa sổ (`utilization_ratio_4..M`, `payment_ratio_5..M`, `payment_behavior_5..M`, `repayment_trajectory_M` chỉ tính trên `PAY_4..PAY_M`), kết hợp `ColumnTransformer(remainder="drop")` để loại bỏ triệt để mọi cột của các tháng $> M$.
+  - Cung cấp code kiểm증이 cho câu Q2 (`02_analysis.ipynb`) và chạy 5-fold `GridSearchCV` trên `X_train` (24.000 dòng) cho câu Q6 (`03_ml_question.ipynb`) với 2 baseline (`DummyClassifier`, `recent_status_baseline`) và 3 mô hình (`LogisticRegression`, `RandomForest`, `HistGradientBoosting`).
+- **Cách đã dùng / chỉnh sửa:**
+  - Đưa code vào `src/modeling.py`, thu gọn lưới tham số của `RandomForest` và `HistGradientBoosting` để thời gian chạy 5-fold CV qua 4 cửa sổ tháng nhanh và ổn định, đồng thời kiểm tra `assert` không có cột tương lai nào lọt vào từng cửa sổ $k = 3, 4, 5$ tháng.
+  - Kiểm chứng toàn bộ số liệu thực tế của Q2 (tỉ lệ default theo hành vi chủ đạo: `full` 14,69%, `partial` 20,53%, `minimal` 27,77%, `no_bill` 31,15%; độ vững D6 ở ngưỡng `< 3%` đạt 46,16%) và kết quả 5-fold CV của Q6 trên `X_train` (`ROC-AUC` tăng từ `0.7200` ở 3 tháng lên `0.7355` ở 4 tháng, `0.7558` ở 5 tháng và `0.7868` ở 6 tháng; tuyệt đối chưa chạm vào `X_test`).
+
 ## 2026-11-13 — Hỗ trợ phần B, TV1 (Trường Quỳnh)
 
 - Công cụ: Codex.
