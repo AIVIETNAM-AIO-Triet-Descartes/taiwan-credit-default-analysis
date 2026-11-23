@@ -101,3 +101,19 @@ Tài liệu này ghi lại các lần sử dụng công cụ AI/LLM đáng kể 
   làm chỉ báo bổ sung. E3 vẫn chờ chạy phép ghép và kiểm tra trong milestone 2;
   việc chọn nguồn/chỉ báo cuối cùng chờ nhóm review.
 - Trạng thái tại thời điểm cập nhật nhật ký: chưa commit/push phần bàn giao nguồn Q4.
+
+## 2026-11-23 — Rà soát và sửa các điểm còn lại của milestone 1
+
+- Công cụ: Codex.
+- Yêu cầu: đồng bộ nhánh cá nhân với nhánh tích hợp, rà trạng thái milestone 1
+  và sửa các lỗi đã xác nhận. Mục Summary 3.2.6 chờ leader thông báo.
+- Cách dùng: Codex kiểm tra nhánh Git và cập nhật bằng fast-forward, sửa đường
+  dẫn manifest Q4 và các liên kết tài liệu, điền thông tin thành viên và tóm tắt
+  sáu câu hỏi từ phân công hiện có. Codex đối chiếu UCI và trang nhà xuất bản
+  để hiệu chỉnh DOI, giới hạn nguồn và chú thích mã PAY −2/0 trong Markdown
+  của notebook 01. Các ô code và kết quả đã lưu của notebook được giữ nguyên.
+- Kiểm chứng: 6/6 unittest đạt trên CSV thật, 25/25 ô code của notebook 01
+  chạy bằng kernel mới và kiểm tra tính toàn vẹn dữ liệu đạt. Script xác minh
+  6/6 PDF local và tải lại 6/6 PDF vào thư mục tạm, sau đó xác minh lại SHA-256.
+  Các liên kết nội bộ trong tài liệu đã sửa trỏ tới đích tồn tại.
+- Trạng thái: thay đổi đang ở local, chờ người dùng xem xét trước khi commit.

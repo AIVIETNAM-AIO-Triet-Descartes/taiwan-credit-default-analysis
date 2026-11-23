@@ -1,7 +1,7 @@
 # Milestone 1 — Nền tảng code chung, mô tả & khám phá dữ liệu (phần 3.1, 3.2)
 
-> Hạn: **cuối tuần 1**. Quy trình phân tích và tiêu chuẩn đánh giá: xem [../ANALYSIS.md](../ANALYSIS.md).
-> Đã xong trước milestone này: cấu trúc repo, `environment.yml`, chốt 6 câu hỏi ([BLUEPRINT.md](../BLUEPRINT.md) mục 4.1).
+> Hạn: **cuối tuần 1**. Quy trình phân tích và tiêu chuẩn đánh giá: xem [ANALYSIS.md](../contracts/ANALYSIS.md).
+> Đã xong trước milestone này: cấu trúc repo, `environment.yml`, chốt 6 câu hỏi ([BLUEPRINT.md](../contracts/BLUEPRINT.md) mục 4.1).
 
 ## Phân công câu hỏi (dùng cho cả 3 milestone)
 
@@ -58,10 +58,10 @@ Các quyết định này ảnh hưởng mọi câu hỏi, nên phải thống n
   | −1 | Trả đúng hạn (đủ) | Mô tả chính thức |
   | 1–8 | Trễ hạn 1–8 tháng | Mô tả chính thức |
   | 9 | Trễ hạn từ 9 tháng trở lên | Mô tả chính thức |
-  | 0 | Dùng thẻ theo kiểu dư nợ xoay vòng (chỉ trả khoản tối thiểu, không trễ hạn) | **Diễn giải của nhóm**, theo cách hiểu phổ biến trong cộng đồng |
+  | 0 | Dư nợ xoay vòng | **Diễn giải của nhóm**, theo cách hiểu phổ biến trong cộng đồng |
   | −2 | Không phát sinh giao dịch trong tháng | **Diễn giải của nhóm**, theo cách hiểu phổ biến trong cộng đồng |
 
-  Mã 0 và −2 không có trong mô tả chính thức: báo cáo (3.1.4 và 3.2.3) phải ghi rõ đây là cách diễn giải của nhóm.
+  UCI chưa mô tả mã 0 và −2. Trong báo cáo, ghi rõ ý nghĩa hai mã là diễn giải của nhóm và chưa xác minh được việc chỉ trả khoản tối thiểu với mã 0.
 - [x] **Quy tắc nhánh và commit**:
 
   | Nhánh | Vai trò | Ai được merge vào |

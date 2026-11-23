@@ -26,7 +26,8 @@ def main():
     parser.add_argument("--verify-only", action="store_true", help="Chỉ kiểm tra file local, không dùng mạng")
     parser.add_argument("--output-dir", type=Path, default=ROOT / "data/raw/q4_fsc")
     args = parser.parse_args()
-    manifest = json.loads((ROOT / "docs/q4_fsc_manifest.json").read_text(encoding="utf-8"))
+    manifest_path = ROOT / "docs" / "member_docs" / "quynh" / "q4_fsc_manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     entries = manifest["reports"]
     if [entry["period"] for entry in entries] != [f"2005-{m:02d}" for m in range(4, 10)]:
         raise ValueError("Manifest phải chứa đúng sáu tháng, thứ tự 2005-04..2005-09")
