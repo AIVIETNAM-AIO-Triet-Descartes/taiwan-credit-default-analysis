@@ -117,3 +117,21 @@ Tài liệu này ghi lại các lần sử dụng công cụ AI/LLM đáng kể 
   6/6 PDF local và tải lại 6/6 PDF vào thư mục tạm, sau đó xác minh lại SHA-256.
   Các liên kết nội bộ trong tài liệu đã sửa trỏ tới đích tồn tại.
 - Trạng thái: thay đổi đang ở local, chờ người dùng xem xét trước khi commit.
+
+## 2026-11-24 — Hỗ trợ thực hiện và kiểm tra Q1 và Q4 của TV1
+
+- **Công cụ.** Codex.
+- **Nội dung hỗ trợ.** Quỳnh yêu cầu giải thích cách phân nhóm quỹ đạo,
+  so sánh trong cùng mã trả nợ tháng 9, ghép số liệu theo tháng và đọc
+  khoảng tin cậy. Codex hỗ trợ viết các ô tính toán, kiểm tra nguồn FSC,
+  xây dựng bảng và biểu đồ, đồng thời đề xuất cách diễn đạt cho câu hỏi,
+  động lực, phương pháp và nhận xét.
+- **Cách sử dụng.** Quỳnh đọc và trao đổi theo từng mục, góp ý để làm rõ
+  tên nhóm, phạm vi so sánh và ý nghĩa của các ký hiệu trên biểu đồ.
+  Quỳnh duyệt câu hỏi Q1 và các đoạn trả lời Q1.5, Q4.5 trước khi Codex
+  đưa vào notebook. Các kỳ vọng viết sau lần chạy sơ bộ được ghi rõ
+  thời điểm trong notebook.
+- **Kiểm chứng.** Codex chạy lại notebook 02 từ kernel mới và đối chiếu
+  các kết quả Q1, Q4 với dữ liệu. Cả 6 kiểm thử dữ liệu và 6 kiểm tra
+  SHA-256 của PDF FSC đều đạt. Phép ghép giữ đủ sáu tháng và không có
+  tháng nào chỉ xuất hiện ở một nguồn.
