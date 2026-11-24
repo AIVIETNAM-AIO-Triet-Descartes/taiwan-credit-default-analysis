@@ -86,14 +86,16 @@ manifest [trong thư mục bàn giao Q4](q4_fsc_manifest.json) mà script đọc
 
 | Tiêu chí | Trạng thái | Bằng chứng / điều còn lại |
 |---|---|---|
-| E1 — nguồn, URL, giấy phép | Có cơ sở đáp ứng, chờ nhóm review | FSC chính thức, sáu URL, tuyên bố cấp phép và hướng dẫn ghi công |
+| E1 — nguồn, URL, giấy phép | Đạt | FSC chính thức, sáu URL, tuyên bố OGDL-Taiwan-1.0 và hướng dẫn ghi công ở mục 3 |
 | E2 — độ phân giải tương ứng | Đạt cho hướng mô tả theo tháng | Đủ sáu tháng 4–9/2005; phạm vi ngành khác mẫu khách UCI, cần nêu khi so sánh |
-| E3 — ghép có kiểm chứng | Khả thi, **chưa hoàn thành** | Có khóa năm-tháng; phải chạy phép ghép, báo số dòng và khóa không khớp ở milestone 2 |
+| E3 — ghép có kiểm chứng | Đã kiểm tra trong notebook 02 | UCI 6 dòng, FSC 6 dòng, ghép một-một còn 6 dòng; 0 khóa chỉ có ở UCI và 0 khóa chỉ có ở FSC |
 | E4 — tải lại / snapshot | Có | PDF đã lưu local; manifest có hash; script tải/kiểm tra tái lập |
 
-Hướng ghép dự kiến: tổng hợp UCI thành sáu dòng theo `year_month`, lấy dòng Total
-FSC theo sáu tháng, ghép một-một. Kiểm tra mỗi bên có sáu khóa duy nhất, không
-khóa không khớp, đầu ra vẫn sáu dòng. Tài liệu này **không tuyên bố đã chạy phép ghép**.
+**Bảng trích dùng trong milestone 2.** [Sáu giá trị Revolving balance](q4_fsc_revolving_balance.csv)
+lấy từ dòng Total, theo nghìn NT$, kèm tên báo cáo và URL mỗi tháng. Khi tái lập,
+chạy lệnh xác minh PDF ở mục 4, đối chiếu tiêu đề tháng và đọc giao điểm dòng Total
+với cột Revolving balance. Notebook 02 kiểm tra bảng trích khớp manifest, tổng hợp
+UCI theo năm–tháng và ghép một-một với sáu kỳ FSC.
 
 ## 6. Giới hạn và việc tiếp theo
 
@@ -102,7 +104,7 @@ khóa không khớp, đầu ra vẫn sáu dòng. Tài liệu này **không tuyê
 - Total phản ánh tập đơn vị báo cáo từng tháng; chưa xác minh tập này cố định.
 - Chưa dùng các bảng để khẳng định nguyên nhân/bối cảnh khủng hoảng; cách gọi đó
   cần tài liệu lịch sử bổ sung nếu nhóm giữ trong phát biểu Q4.
-- Cần nhóm review nguồn và chọn chỉ báo, sau đó mới triển khai Q4 trong notebook 02.
+- Bản M2 trong notebook 02 dùng Total Revolving balance làm chỉ báo FSC. Nhóm review nguồn và phạm vi diễn giải.
 - Không thay phát biểu câu hỏi, ma trận D hoặc đánh dấu hoàn thành milestone thay nhóm.
 
 Thông tin bàn giao cho leader: đã có nguồn chính thức đủ sáu tháng và snapshot
