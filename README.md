@@ -6,21 +6,21 @@
 
 | Họ tên | MSSV | Câu hỏi phụ trách |
 |---|---|---|
+| Phạm Trường Quỳnh | 24120426 | Q1 (A1), Q4 (D-2) |
 | Thân Nguyễn Quang Triệu | 24120475 | Q2 (B2), Q6 (M2) |
-| | | |
-| | | |
+| Trịnh Vỹ Triết | 24120474 | Q3 (C4), Q5 (M1) |
 
 ---
 
 ## Dataset
 
-**Default of Credit Card Clients**: thông tin tín dụng, nhân khẩu học, lịch sử thanh toán và sao kê thẻ tín dụng của khách hàng một ngân hàng tại Đài Loan, trong 6 tháng từ **tháng 4 đến tháng 9 năm 2005**.
+**Default of Credit Card Clients**: thông tin tín dụng, nhân khẩu học, lịch sử thanh toán và sao kê thẻ tín dụng của khách hàng thẻ tín dụng tại Đài Loan, trong 6 tháng từ **tháng 4 đến tháng 9 năm 2005**.
 
 | Thông tin          | Chi tiết                                                                                                                                                                                                                           |
 | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Nguồn              | [Kaggle – UCI Machine Learning](https://www.kaggle.com/datasets/uciml/default-of-credit-card-clients-dataset) (bản gốc: [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients)) |
 | Tác giả           | I-Cheng Yeh (Department of Information Management, Chung Hua University, Taiwan)                                                                                                                                                    |
-| Bài báo gốc      | Yeh, I. C., & Lien, C. H. (2009). *The comparisons of data mining techniques for the predictive accuracy of probability of default of credit card clients.* Expert Systems with Applications, 36(2), 2473–2480.                  |
+| Bài báo gốc      | Yeh, I. C., & Lien, C. H. (2009). *The comparisons of data mining techniques for the predictive accuracy of probability of default of credit card clients.* Expert Systems with Applications, 36(2), 2473–2480. [DOI](https://doi.org/10.1016/j.eswa.2007.12.020) |
 | Giấy phép         | Kaggle: CC0 Public Domain · UCI: CC BY 4.0                                                                                                                                                                                         |
 | Kích thước       | 30.000 dòng × 25 cột; mỗi dòng là **một khách hàng**                                                                                                                                                                 |
 | Định dạng        | `UCI_Credit_Card.csv`                                                                                                                                                                                                             |
@@ -105,7 +105,7 @@ python scripts/download_q4_sources.py --verify-only
 ```
 
 Các PDF được lưu tại `data/raw/q4_fsc/` và không commit. Xem
-[nguồn, định nghĩa, giấy phép và đánh giá E1–E4](docs/Q4_SOURCES.md).
+[nguồn, định nghĩa, giấy phép và đánh giá E1–E4](docs/member_docs/quynh/Q4_SOURCES.md).
 Nguồn/chỉ báo chờ nhóm review; phép ghép và phân tích Q4 chưa thực hiện.
 
 **4. Chạy notebook**
@@ -144,7 +144,16 @@ taiwan-credit-default-analysis/
 
 ## Câu hỏi nghiên cứu
 
-*(Sẽ bổ sung sau khi nhóm chốt 6 câu hỏi.)*
+| Câu | Chủ đề | Người phụ trách |
+| --- | --- | --- |
+| Q1 | Quỹ đạo trả nợ sáu tháng và tỷ lệ default trong cùng nhóm trạng thái trả nợ tháng gần nhất | Phạm Trường Quỳnh |
+| Q2 | Rủi ro default theo nhóm trả toàn bộ, trả một phần hoặc gần như không trả | Thân Nguyễn Quang Triệu |
+| Q3 | Mối liên hệ giữa hạn mức tín dụng được cấp và rủi ro default | Trịnh Vỹ Triết |
+| Q4 | Diễn biến trễ hạn và dư nợ trong mẫu Đài Loan theo tháng, đối chiếu với số liệu ngành thẻ tín dụng | Phạm Trường Quỳnh |
+| Q5 | Khả năng phát hiện khách hàng default khi chỉ có ngân sách gọi nhắc nợ cho một tỷ lệ khách nhất định | Trịnh Vỹ Triết |
+| Q6 | Mức thay đổi khả năng dự báo default khi chỉ quan sát ba tháng đầu và số tháng tối thiểu cần có | Thân Nguyễn Quang Triệu |
+
+Xem [Blueprint, mục 4.1](docs/contracts/BLUEPRINT.md#41-bộ-6-câu-nhóm-đã-chốt) để biết phạm vi và tiêu chí của từng câu.
 
 ## Kết quả chính
 
@@ -152,6 +161,6 @@ taiwan-credit-default-analysis/
 
 ## Bộ xử lý dữ liệu chung
 
-Xem [hướng dẫn phần B](docs/DATA_WORKFLOW.md) để dùng `load_clean()`, quy ước
+Xem [hướng dẫn phần B](docs/member_docs/quynh/DATA_WORKFLOW.md) để dùng `load_clean()`, quy ước
 tên cột/mã phân loại và cách chuyển bảng sáu tháng sang dạng dài.
 Trong môi trường dự án, chạy kiểm tra bằng `python -m unittest discover -s tests -v`.

@@ -71,7 +71,7 @@ python scripts/download_q4_sources.py --verify-only
 
 Mặc định file được đặt trong `data/raw/q4_fsc/`. Bản tải local đã có thêm
 `download_manifest.json` là bản sao manifest; bản có thể tái lập trong Git là
-`docs/q4_fsc_manifest.json` mà script đọc.
+manifest [trong thư mục bàn giao Q4](q4_fsc_manifest.json) mà script đọc.
 
 - File đã có và đúng hash được tái sử dụng; không tự ghi đè file khác snapshot.
 - Script kiểm tra dấu PDF, số byte, SHA-256 và sáu kỳ báo cáo trong manifest.
