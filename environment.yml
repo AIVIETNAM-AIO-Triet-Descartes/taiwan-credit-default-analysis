@@ -1,0 +1,17 @@
+name: credit-default
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  # Core
+  - numpy
+  - pandas
+  - scipy            # kiểm định thống kê, khoảng tin cậy (D5)
+  # Visualization
+  - matplotlib
+  - seaborn
+  # Machine learning
+  - scikit-learn
+  # Notebook
+  - jupyterlab
+  - ipykernel
