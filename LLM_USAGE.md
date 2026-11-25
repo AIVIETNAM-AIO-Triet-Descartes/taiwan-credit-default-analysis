@@ -135,3 +135,39 @@ Tài liệu này ghi lại các lần sử dụng công cụ AI/LLM đáng kể 
   các kết quả Q1, Q4 với dữ liệu. Cả 6 kiểm thử dữ liệu và 6 kiểm tra
   SHA-256 của PDF FSC đều đạt. Phép ghép giữ đủ sáu tháng và không có
   tháng nào chỉ xuất hiện ở một nguồn.
+
+## 2026-11-25 — Rà soát và hoàn thiện cách trình bày Q1 cho M3
+
+- **Công cụ.** Codex.
+- **Nội dung đã hỏi (tóm tắt).** Quỳnh nhờ Codex hỗ trợ đối chiếu Q1
+  trên bản M2 với tiêu chí R1–R10, giải thích cách đọc kết quả bằng
+  số liệu trong notebook và trình phương án chỉnh để Quỳnh xem trước.
+- **Cách sử dụng.** Codex chạy lại notebook, trình bằng chứng và
+  đề xuất cách diễn đạt. Quỳnh xem bản rà và duyệt phương án chỉnh
+  Q1.3, Q1.5 và Q1.6. Theo phương án đã duyệt, Codex biên tập ba ô
+  Markdown để làm rõ cỡ mẫu, thứ hạng quan sát được, cách đọc chênh
+  lệch, ý nghĩa thực tế và giới hạn. Phần chỉnh sửa chỉ nằm ở nội dung
+  trình bày.
+- **Kiểm chứng.** Notebook 02 chạy đủ 12 ô code trong kernel mới và tạo
+  lại hai hình Q1. Codex đối chiếu cỡ mẫu, thứ hạng, số ca, khoảng tin cậy
+  và kết quả D6. Diff xác nhận notebook chỉ đổi ba ô Markdown của Q1.
+- **Trạng thái.** Bản chỉnh ở nhánh M3 cá nhân tại local, chờ Quỳnh xem
+  phần đã chỉnh và chờ đọc chéo. Lượt này chưa commit.
+
+## 2026-11-25 — Rà soát và hoàn thiện cách trình bày Q4 cho M3
+
+- **Công cụ.** Codex.
+- **Nội dung đã hỏi (tóm tắt).** Quỳnh nhờ Codex hỗ trợ đối chiếu Q4
+  với tiêu chí R1–R10, kiểm tra phép ghép UCI–FSC và đọc hai biểu đồ
+  cùng bảng kết quả. Codex trình các điểm cần xem lại và đề xuất sửa
+  để Quỳnh duyệt trước khi áp dụng.
+- **Cách sử dụng.** Quỳnh xem bản rà và duyệt phương án chỉnh Q4.
+  Theo phương án đã duyệt, Codex biên tập Q4.3 và Q4.5 để ghi công FSC,
+  minh họa diễn biến tháng 7–8 và diễn giải cách chọn kỳ cần xem kỹ hơn.
+  Codex cũng chỉnh định dạng nhãn trục FSC ở biểu đồ 1 và lưu ảnh chạy lại.
+- **Kiểm chứng.** Codex đối chiếu sáu số tổng với PDF FSC và xác minh
+  6/6 PDF khớp SHA-256. Notebook 02 chạy đủ 12 ô code trong kernel
+  mới sau khi chỉnh. Kết quả kiểm tra sáu khóa ghép, chênh lệch UCI/FSC
+  và cả hai biểu đồ đạt. Sáu kiểm thử dữ liệu đều đạt.
+- **Trạng thái.** Bản chỉnh ở nhánh M3 cá nhân tại local, chờ Quỳnh xem
+  phần đã chỉnh và chờ đọc chéo. Lượt này chưa commit.
