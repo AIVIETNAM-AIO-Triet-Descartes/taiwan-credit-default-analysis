@@ -95,7 +95,7 @@ data/raw/UCI_Credit_Card.csv
 
 > Thư mục `data/` không được commit lên Git.
 
-**Dữ liệu ngoài đề xuất cho Q4 (FSC, tháng 4–9/2005)**
+**Dữ liệu ngoài cho Q4 (FSC, tháng 4–9/2005)**
 
 Từ thư mục gốc repo:
 
@@ -106,7 +106,7 @@ python scripts/download_q4_sources.py --verify-only
 
 Các PDF được lưu tại `data/raw/q4_fsc/` và không commit. Xem
 [nguồn, định nghĩa, giấy phép và đánh giá E1–E4](docs/member_docs/quynh/Q4_SOURCES.md).
-Nguồn/chỉ báo chờ nhóm review; phép ghép và phân tích Q4 chưa thực hiện.
+Notebook Q4 dùng bảng trích FSC để ghép số liệu theo tháng. [Xem kết quả chính của Q4](#kết-quả-chính).
 
 **4. Chạy notebook**
 
@@ -168,7 +168,25 @@ Xem [Blueprint, mục 4.1](docs/contracts/BLUEPRINT.md#41-bộ-6-câu-nhóm-đã
 
 ## Kết quả chính
 
-*(Sẽ bổ sung khi hoàn thành phân tích.)*
+### Q1 · Lịch sử trả nợ và tỷ lệ vỡ nợ tháng sau
+
+Hai khách có thể có cùng mã trả nợ tháng 9 nhưng có lịch sử trễ hạn khác nhau. Q1 so số tháng trễ trong **tháng 4–6** với **tháng 7–9/2005** để xếp khách vào bốn nhóm: *cải thiện*, *xấu đi*, *ổn định tốt* và *ổn định xấu*. Phần so sánh chính gồm **20.423 khách** có mã tháng 9 bằng **−1 hoặc 0**, vì mỗi mã có đủ khách và ca vỡ nợ ở cả bốn nhóm.
+
+Trong cả hai mã, nhóm *ổn định tốt* có tỷ lệ vỡ nợ tháng 10 thấp nhất. Nhóm có tỷ lệ cao nhất quan sát được thay đổi theo mã: *xấu đi* ở mã −1 (**33,83%**) và *ổn định xấu* ở mã 0 (**28,64%**).
+
+Ví dụ, trong số khách cùng mã **−1**, có **180/532** khách nhóm *xấu đi* vỡ nợ vào tháng 10 (**33,83%**), so với **653/4.746** khách nhóm *ổn định tốt* (**13,76%**). Chênh lệch là **20,08 điểm phần trăm** (khoảng tin cậy 95% từ **15,94 đến 24,04 điểm phần trăm**). Ở mã **0**, chênh lệch giữa hai nhóm này là **12,51 điểm phần trăm** (khoảng tin cậy 95% từ **8,59 đến 16,51 điểm phần trăm**). Trong mẫu này, lịch sử trả nợ giúp nhận ra những nhóm có tỷ lệ vỡ nợ khác nhau ngay cả khi họ có cùng mã tháng gần nhất.
+
+[Xem bảng, biểu đồ và phương pháp của Q1](notebooks/02_q1_repayment_trajectory.ipynb).
+
+### Q4 · Diễn biến trễ hạn và dư nợ trong mẫu UCI và toàn ngành thẻ
+
+Q4 ghép dữ liệu theo **sáu tháng từ tháng 4 đến tháng 9/2005**. Mỗi tháng, UCI cho biết tỷ lệ trễ hạn và dư nợ sao kê trung bình của **30.000 khách trong mẫu**. FSC công bố **tổng dư nợ xoay vòng toàn ngành thẻ tín dụng Đài Loan**. Phép ghép giữ đủ sáu tháng, với **0 tháng lệch** giữa hai nguồn.
+
+So với tháng 4, đến tháng 9 cả ba chỉ tiêu đều cao hơn. Tỷ lệ khách trễ hạn trong mẫu tăng **12,46 điểm phần trăm**, dư nợ sao kê trung bình tăng **12.351,57 NT$ mỗi khách**, và tổng dư nợ xoay vòng toàn ngành tăng **14.665.900 nghìn NT$**.
+
+Riêng từ **tháng 7 sang tháng 8**, số khách trễ hạn trong mẫu tăng từ **4.213 lên 4.438 trên cùng 30.000 khách**, tương ứng từ **14,04% lên 14,79%**. Dư nợ sao kê trung bình cũng tăng **2.165,92 NT$ mỗi khách**, trong khi tổng dư nợ xoay vòng FSC giảm **2.765.589 nghìn NT$**. Đây là một cặp tháng đáng xem kỹ hơn ở cấp khách hàng, vì hai chỉ tiêu của mẫu và chỉ tiêu toàn ngành đi khác hướng. Kết quả mô tả diễn biến trong sáu tháng quan sát được.
+
+[Xem bảng, biểu đồ và phương pháp của Q4](notebooks/02_q4_macro_context.ipynb).
 
 ## Bộ xử lý dữ liệu chung
 
