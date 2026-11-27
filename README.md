@@ -114,11 +114,18 @@ Nguồn/chỉ báo chờ nhóm review; phép ghép và phân tích Q4 chưa th�
 jupyter lab
 ```
 
-Chạy các notebook trong `notebooks/` theo thứ tự số:
+Chạy `01_collection_exploration.ipynb` trước. Sau đó mỗi câu hỏi có một notebook riêng, chạy độc lập với nhau:
 
-1. `01_collection_exploration.ipynb`
-2. `02_analysis.ipynb`
-3. `03_ml_question.ipynb`
+| Notebook | Câu hỏi |
+| --- | --- |
+| `02_q1_repayment_trajectory.ipynb` | Q1 — quỹ đạo trả nợ (non-ML) |
+| `02_q2_payment_behavior.ipynb` | Q2 — trả toàn bộ / một phần / gần như không trả (non-ML) |
+| `02_q3_limit_vs_risk.ipynb` | Q3 — hạn mức và rủi ro (non-ML) |
+| `02_q4_macro_context.ipynb` | Q4 — bối cảnh ngành thẻ (non-ML) |
+| `03_q5_call_budget.ipynb` | Q5 — ngân sách gọi nhắc nợ (ML) |
+| `03_q6_early_warning.ipynb` | Q6 — cảnh báo sớm (ML) |
+
+Hai notebook ML chia train/test bằng cùng `random_state`, nên dùng đúng một tập test.
 
 ---
 
@@ -135,8 +142,12 @@ taiwan-credit-default-analysis/
 ├── src/              # module Python dùng lại
 ├── notebooks/
 │   ├── 01_collection_exploration.ipynb
-│   ├── 02_analysis.ipynb
-│   └── 03_ml_question.ipynb
+│   ├── 02_q1_repayment_trajectory.ipynb   # câu hỏi non-ML, mỗi câu một notebook
+│   ├── 02_q2_payment_behavior.ipynb
+│   ├── 02_q3_limit_vs_risk.ipynb
+│   ├── 02_q4_macro_context.ipynb
+│   ├── 03_q5_call_budget.ipynb            # câu hỏi ML
+│   └── 03_q6_early_warning.ipynb
 └── slides.pdf
 ```
 
