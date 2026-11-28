@@ -37,3 +37,40 @@
   - Các file trong `src/` chỉ chứa mảnh ghép; `build_models()` lắp chúng thành **một `Pipeline` cho mỗi mô hình**.
   - Bước có học tham số từ dữ liệu (scale, impute, one-hot, chọn đặc trưng) **bắt buộc** nằm trong Pipeline. Bước chỉ sửa lỗi dữ liệu (đổi tên cột, gộp mã) làm trước được. Biến dẫn xuất nên bọc bằng `FunctionTransformer` để đưa vào Pipeline.
 - **Cách nhóm đã dùng / chỉnh sửa:** *(điền)*
+
+## 4. Phân tích hành vi khách hàng (`ID == 2`) và bản chất biến động dư nợ
+
+- **Ngày:** 2026-11-27
+- **Công cụ:** Antigravity IDE (Gemini 3.8 Flash)
+- **Câu hỏi:**
+  - Thử phân tích vị khách ở dòng thứ 2 trong dataset (ID == 2), các giá trị ở cột có đánh số thứ tự 6, tương đương với tháng 4 của vị khách đó nói lên điều gì?
+  - Dư nợ là số tiền còn lại mà khách phải trả sao? Vậy thì dư nợ từ tháng 4 đến tháng 9 phải càng giảm nhưng mình đọc thì lại thấy nó tăng nhỉ?
+- **Tóm tắt câu trả lời:**
+  - Phân tích khách `ID == 2` tại tháng 4 (`PAY_6 = 2`, `BILL_AMT6 = 3261`, `PAY_AMT6 = 2000` trên hạn mức 120.000): Nợ rất nhỏ (~2,7% hạn mức) nhưng đã trễ hạn 2 tháng. Khoản trả 2.000 NT$ giúp đưa trạng thái nợ tháng 5 về bình thường (`PAY_5 = 0`). Tuy nhiên, lịch sử trễ hạn sớm cho thấy thói quen thanh toán xấu/dòng tiền thất thường, là tín hiệu cảnh báo sớm dẫn đến vỡ nợ ở tháng 10 (`default = 1`).
+  - Thẻ tín dụng là **tín dụng xoay vòng (revolving credit)**, không phải vay trả góp. Hằng tháng khách vừa trả nợ cũ vừa tiếp tục quẹt thẻ chi tiêu mới, nên dư nợ sao kê (`BILL_AMT`) giữa các tháng hoàn toàn có thể tăng lên nếu chi tiêu mới nhiều hơn số tiền trả.
+  - Lưu ý thêm về thứ tự cột: tên cột gốc trong file CSV đi ngược thời gian (`BILL_AMT1` là tháng 9, `BILL_AMT6` là tháng 4).
+- **Cách nhóm đã dùng / chỉnh sửa:** *(điền)*
+
+## 5. Giới hạn về mốc thời gian và độ lệch pha chu kỳ thanh toán
+
+- **Ngày:** 2026-11-27
+- **Công cụ:** Antigravity IDE (Gemini 3.8 Flash)
+- **Câu hỏi:**
+  - Trong dataset này mình có được biết là thời gian được ghi là vào đầu hay cuối tháng không? Kiểu dư nợ vào tháng 4 và số tiền đã trả vào tháng 4 là đầu tháng hay cuối tháng?
+  - Vậy là khi nói tới cột `PAY_6` / `PAY_AMT6` thì cũng không chắc được là đó là đơn trả cho dư nợ vào trong tháng 4 đó luôn hay là trả cho dư nợ vào trong tháng 3 trước đó sao? Và ta cũng không được biết là mức tín dụng được cấp ban đầu là cấp vào thời điểm nào sao?
+- **Tóm tắt câu trả lời:**
+  - Dataset hoàn toàn không có trường ngày (day) hay timestamp; toàn bộ dữ liệu là ảnh chụp tổng hợp theo tháng (*monthly snapshot*). Ngày chốt sao kê (*statement date*) và ngày đến hạn (*due date*) thực tế phụ thuộc từng ngân hàng/khách hàng.
+  - Về độ lệch pha: theo nghiệp vụ chuẩn, khoản tiền trả ở tháng 4 (`PAY_AMT6`) thực chất là để trả cho hóa đơn sao kê của tháng 3 trước đó (vốn không có trong dataset). Đây là sự mập mờ kinh điển về mặt tài liệu (*documentation ambiguity*) của UCI.
+  - Hạn mức `LIMIT_BAL` chỉ là một con số tĩnh: ta không biết thời điểm mở thẻ (tuổi thọ tài khoản / *account tenure*), và không biết hạn mức này có từng được nâng/hạ trong quá khứ hay không.
+- **Cách nhóm đã dùng / chỉnh sửa:** *(điền)*
+
+## 6. Phân biệt "chưa trả hết dư nợ" và "nhãn vỡ nợ (default)"
+
+- **Ngày:** 2026-11-27
+- **Công cụ:** Antigravity IDE (Gemini 3.8 Flash)
+- **Câu hỏi:** Nhãn vỡ nợ có liên quan gì tới PAY của tháng cuối trừ cho BILL_AMT của tháng cuối không? Nếu PAY - BILL_AMT của tháng cuối ra âm thì mình thử kết luận là tới tháng 10 họ vẫn chưa trả hết dư nợ, nhưng quan sát trên dataset thì thấy có vẻ chưa trả hết dư nợ không đồng nghĩa với việc vỡ nợ thì phải?
+- **Tóm tắt câu trả lời:**
+  - Nhận định chính xác: **Chưa trả hết dư nợ không đồng nghĩa với vỡ nợ**. Ngân hàng chỉ yêu cầu khách trả khoản thanh toán tối thiểu (*minimum payment*, thường từ 5%–10% dư nợ) để duy trì tài khoản ở trạng thái hợp lệ (`PAY = 0`).
+  - Số liệu thực nghiệm trên dataset: có tới 78,4% khách hàng (23.531 người) chưa trả hết nợ ở tháng 9 (`PAY_AMT1 < BILL_AMT1`), nhưng trong số đó có đến 77,1% người hoàn toàn không vỡ nợ ở tháng 10.
+  - Vỡ nợ (`default = 1`) xảy ra khi khách hàng không trả nổi ngay cả khoản tối thiểu đến hạn. Hiệu số hoặc tỷ lệ `PAY_AMT / BILL_AMT` là đặc trưng dự báo rủi ro tốt, nhưng không phải là công thức quy định trực tiếp nhãn.
+- **Cách nhóm đã dùng / chỉnh sửa:** *(điền)*
