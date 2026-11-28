@@ -44,7 +44,7 @@ Tài liệu này ghi lại các lần sử dụng công cụ AI/LLM đáng kể 
   - Nhờ gợi ý khung trình bày B0–B4 (định nghĩa vận hành, bảng khả thi F1–F10 / M1–M7, tiền xử lý có `log_step`, kiểm tra độ vững D6 cho Q2 và chạy 5-fold Stratified CV trên `X_train` cho Q6).
 - **Tóm tắt câu trả lời của LLM:**
   - Thiết kế `feature_columns_for_months(n_months)` và `add_derived_features(X)` tạo biến dẫn xuất theo từng tháng có mặt trong cửa sổ (`utilization_ratio_4..M`, `payment_ratio_5..M`, `payment_behavior_5..M`, `repayment_trajectory_M` chỉ tính trên `PAY_4..PAY_M`), kết hợp `ColumnTransformer(remainder="drop")` để loại bỏ triệt để mọi cột của các tháng $> M$.
-  - Cung cấp code kiểm증이 cho câu Q2 (`02_analysis.ipynb`) và chạy 5-fold `GridSearchCV` trên `X_train` (24.000 dòng) cho câu Q6 (`03_ml_question.ipynb`) với 2 baseline (`DummyClassifier`, `recent_status_baseline`) và 3 mô hình (`LogisticRegression`, `RandomForest`, `HistGradientBoosting`).
+  - Cung cấp code kiểm tra cho câu Q2 (`02_analysis.ipynb`) và chạy 5-fold `GridSearchCV` trên `X_train` (24.000 dòng) cho câu Q6 (`03_ml_question.ipynb`) với 2 baseline (`DummyClassifier`, `recent_status_baseline`) và 3 mô hình (`LogisticRegression`, `RandomForest`, `HistGradientBoosting`).
 - **Cách đã dùng / chỉnh sửa:**
   - Đưa code vào `src/modeling.py`, thu gọn lưới tham số của `RandomForest` và `HistGradientBoosting` để thời gian chạy 5-fold CV qua 4 cửa sổ tháng nhanh và ổn định, đồng thời kiểm tra `assert` không có cột tương lai nào lọt vào từng cửa sổ $k = 3, 4, 5$ tháng.
   - Kiểm chứng toàn bộ số liệu thực tế của Q2 (tỉ lệ default theo hành vi chủ đạo: `full` 14,69%, `partial` 20,53%, `minimal` 27,77%, `no_bill` 31,15%; độ vững D6 ở ngưỡng `< 3%` đạt 46,16%) và kết quả 5-fold CV của Q6 trên `X_train` (`ROC-AUC` tăng từ `0.7200` ở 3 tháng lên `0.7355` ở 4 tháng, `0.7558` ở 5 tháng và `0.7868` ở 6 tháng; tuyệt đối chưa chạm vào `X_test`).
@@ -198,3 +198,14 @@ Tài liệu này ghi lại các lần sử dụng công cụ AI/LLM đáng kể 
   dẫn bản đọc chéo của Vỹ Triết làm bằng chứng. Mục R10 ghi theo
   xác nhận của Quỳnh rằng có thể giải thích phương pháp và kết quả.
   Codex chạy lại Q1 và Q4 trong kernel riêng để kiểm tra phần chữ.
+
+## 2026-11-28 — Hoàn thiện Milestone 3 cho Q2 và Q6, phản biện chéo Q3 & Q5 và cập nhật slide — TV2 (Quang Triệu)
+
+- **Công cụ:** Google Antigravity (Gemini)
+- **Nội dung đã hỏi:**
+  - Nhờ hướng dẫn bổ sung bootstrap 95% CI cho các cặp hiệu số tỉ lệ vỡ nợ (`partial vs full`, `minimal vs full`, `minimal vs partial`, `no_bill vs full`) và bảng tự đánh giá `R1–R10` trong `notebooks/02_q2_payment_behavior.ipynb`.
+  - Nhờ gợi ý cấu trúc đoạn code chốt mô hình cuối (`M6`), đánh giá một lần duy nhất trên tập `X_test, y_test` (6.000 khách) kèm bootstrap 95% CI (2.000 mẫu) qua 4 cửa sổ quan sát $k \in \{3, 4, 5, 6\}$ tháng, phân tích lỗi theo nhóm khách (`evaluation.error_rate_by_group`) và diễn giải mức độ quan trọng của biến gốc (`evaluation.permutation_importance_table`) cho mục `Q6.4–Q6.7` trong `notebooks/03_q6_early_warning.ipynb`.
+  - Nhờ rà soát số liệu và định dạng để viết phản biện chéo `R1–R10` cho Q3 và Q5 (`docs/member_docs/trieu/review_Q3_Q5.md`), dàn ý slide thuyết trình Q2 và Q6 (`docs/member_docs/trieu/slides_Q2_Q6.md`), tóm tắt kết quả Q2 và Q6 trong `README.md`, và cập nhật ô kết quả Q6 cùng bảng phản tư trong `slides/slides.html`.
+- **Cách đã dùng / chỉnh sửa:**
+  - Chạy thực thi toàn bộ code trên dữ liệu thật (`X_train` 24.000 dòng, `X_test` 6.000 dòng với `random_state = 42`), kiểm tra đối chiếu từng con số (`ROC-AUC`, `PR-AUC`, khoảng tin cậy 95% bootstrap, `miss_rate` của nhóm phát sinh trễ muộn sau tháng 6, và thứ hạng `permutation_importance` giữa `PAY_6` ở 3 tháng và `PAY_9` ở 6 tháng) trước khi đưa vào `notebooks/02_q2_payment_behavior.ipynb`, `notebooks/03_q6_early_warning.ipynb`, `README.md` và `slides/slides.html`.
+  - Tự đọc và kiểm chứng chéo hai notebook `02_q3_limit_vs_risk.ipynb` và `03_q5_call_budget.ipynb` của TV3 để hoàn thiện biên bản phản biện `docs/member_docs/trieu/review_Q3_Q5.md`.

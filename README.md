@@ -191,6 +191,16 @@ Ví dụ, trong số khách cùng mã **−1**, có **180/532** khách nhóm *x�
 
 [Xem bảng, biểu đồ và phương pháp của Q1](notebooks/02_q1_repayment_trajectory.ipynb).
 
+### Q2 · Hành vi trả toàn bộ, trả một phần và gần như không trả
+
+Q2 đo tỷ lệ thực trả trên dư nợ sao kê kỳ trước (`PAY_AMT_t / BILL_AMT_{t-1}` qua 5 kỳ thanh toán từ tháng 5 đến tháng 9/2005) và phân loại **30.000 khách** theo trung vị tỷ lệ trả nợ thành ba nhóm hành vi chủ đạo: *trả toàn bộ* (`full`, $\ge 100\%$ sao kê, **7.926 khách**), *trả một phần* (`partial`, $5\% - <100\%$, **9.739 khách**), *gần như không trả* (`minimal`, $< 5\%$, **10.929 khách**), cùng nhóm riêng *không phát sinh dư nợ dương* (`no_bill`, $\text{BILL\_AMT}_{t-1} \le 0$, **1.406 khách**).
+
+Tỷ lệ vỡ nợ tháng 10/2005 tăng bậc thang rõ rệt và tách biệt hoàn toàn: từ **14,69%** ở nhóm *trả toàn bộ* (khoảng tin cậy 95% từ **13,92% đến 15,48%**) lên **20,53%** ở nhóm *trả một phần* (**+5,84 điểm phần trăm**, khoảng tin cậy 95% từ **+4,69 đến +6,96**) và **27,77%** ở nhóm *gần như không trả* (**+13,08 điểm phần trăm** so với trả đủ, khoảng tin cậy 95% từ **+11,93 đến +14,20**, gấp **1,89 lần**). Thứ tự rủi ro `full < partial < minimal` giữ nguyên ở cả 5 tháng riêng lẻ, và **92,83%** khách có từ 2 kỳ sao kê dương trở lên chỉ giữ cố định 1 hành vi (**37,74%**) hoặc dao động giữa 2 nhóm (**55,09%**).
+
+Khi siết ngưỡng `minimal` xuống **dưới 3% sao kê** (kiểm tra độ vững D6), tỷ lệ vỡ nợ của **1.341 khách** này vọt lên **46,16%** (gấp **3,14 lần** nhóm trả đủ). Phát hiện bất ngờ là nhóm `no_bill` có tỷ lệ vỡ nợ lên tới **31,15%** (cao hơn nhóm trả đủ **+16,47 điểm phần trăm**), do bao gồm **795 tài khoản ngưng giao dịch** suốt 6 tháng có tỷ lệ vỡ nợ **37,61%**.
+
+[Xem bảng, biểu đồ và phương pháp của Q2](notebooks/02_q2_payment_behavior.ipynb).
+
 ### Q4 · Diễn biến trễ hạn và dư nợ trong mẫu UCI và toàn ngành thẻ
 
 Q4 ghép dữ liệu theo **sáu tháng từ tháng 4 đến tháng 9/2005**. Mỗi tháng, UCI cho biết tỷ lệ trễ hạn và dư nợ sao kê trung bình của **30.000 khách trong mẫu**. FSC công bố **tổng dư nợ xoay vòng toàn ngành thẻ tín dụng Đài Loan**. Phép ghép giữ đủ sáu tháng, với **0 tháng lệch** giữa hai nguồn.
@@ -220,6 +230,16 @@ Trên tập test, gọi 600 khách theo mô hình bắt được **31,7%** số 
 Phân tích lỗi cho thấy ở ngân sách 10%, mô hình chỉ chọn khách đang trễ ở tháng 9, và gần như toàn bộ thứ hạng đến từ cột `PAY_9`. Vì vậy **667 ca vỡ nợ ở khách đang trả đúng hạn** (73,6% số ca bị bỏ sót) không được gọi.
 
 [Xem bảng, biểu đồ và phương pháp của Q5](notebooks/03_q5_call_budget.ipynb).
+
+### Q6 · Cảnh báo sớm rủi ro vỡ nợ theo số tháng quan sát
+
+Q6 đặt bài toán cho hệ thống cảnh báo sớm: nếu chỉ quan sát **$k$ tháng đầu tiên** ($k \in \{3, 4, 5\}$, tương ứng tháng 4–6, 4–7 và 4–8/2005) thay vì đợi đủ 6 tháng (tháng 4–9/2005) để dự báo vỡ nợ tháng 10, thì năng lực xếp hạng rủi ro (`ROC-AUC` và `PR-AUC`) suy giảm bao nhiêu. Tại mỗi cửa sổ $k$, Pipeline loại bỏ triệt để mọi cột gốc và biến dẫn xuất của các tháng $> 3 + k$ để chống rò rỉ tương lai, chọn mô hình tốt nhất bằng 5-fold CV trên tập train (**24.000 khách**), rồi mở tập test (**6.000 khách, 1.327 ca vỡ nợ**) đánh giá **một lần duy nhất**.
+
+Trên tập test, `ROC-AUC` tăng từ **0,7114** ở 3 tháng (khoảng tin cậy 95% từ **0,6957 đến 0,7281**) lên **0,7284** ở 4 tháng, **0,7478** ở 5 tháng và **0,7807** ở đủ 6 tháng (khoảng tin cậy 95% từ **0,7665 đến 0,7954**). Chỉ với **3 tháng đầu**, mô hình đã giữ được **91,12% tổng ROC-AUC** (**75,29%** phần hiệu năng vượt ngẫu nhiên `AUC - 0,5`) và vượt qua cả quy tắc đơn giản khi đợi đủ 6 tháng (`PAY_9` đạt **0,6762**) tới **+3,51 điểm phần trăm** (khoảng tin cậy 95% theo cặp từ **+1,62 đến +5,55**). Ở mốc **5 tháng**, mô hình giữ được **95,79% tổng ROC-AUC** và **88,29%** (khoảng tin cậy 95% từ **85,27% đến 91,18%**, chạm ngưỡng 90%) phần hiệu năng vượt ngẫu nhiên, cho phép ngân hàng can thiệp hạn mức sớm hơn một kỳ sao kê.
+
+Phân tích lỗi ở danh sách cảnh báo top 20% rủi ro trên tập test chỉ ra rằng mô hình 3 tháng bắt được **100%** (`miss_rate = 0,0%`) số ca vỡ nợ của nhóm khách trễ hạn kéo dài cả ở tháng 6 và tháng 9 (**307 ca**), nhưng bỏ sót **73,7%** ở nhóm **852 khách đến tháng 6 vẫn đúng hạn rồi mới phát sinh trễ hạn muộn vào tháng 7–9** (khi có đủ 6 tháng, tỷ lệ bỏ sót nhóm này giảm xuống còn **19,5%**). Permutation importance xác nhận khi chưa có dữ liệu tháng 7–9, mô hình chuyển từ chỗ phụ thuộc vào `PAY_9` (**0,0824** AUC ở mốc 6 tháng) sang kết hợp nền tảng hạn mức `LIMIT_BAL` (**0,0338**), trạng thái `PAY_6` (**0,0297**) và dư nợ sao kê `BILL_AMT_6` (**0,0195**).
+
+[Xem bảng, biểu đồ và phương pháp của Q6](notebooks/03_q6_early_warning.ipynb).
 
 ## Bộ xử lý dữ liệu chung
 
