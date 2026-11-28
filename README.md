@@ -127,6 +127,16 @@ Chạy `01_collection_exploration.ipynb` trước. Sau đó mỗi câu hỏi có
 
 Hai notebook ML chia train/test bằng cùng `random_state`, nên dùng đúng một tập test.
 
+**5. Cập nhật slide**
+
+Slide được viết bằng HTML trong `slides/slides.html` (mở bằng trình duyệt, dùng ← → để chuyển slide). Sau khi chạy lại notebook, xuất lại biểu đồ dùng trong slide:
+
+```bash
+python scripts/export_slide_figures.py
+```
+
+Rồi in `slides/slides.html` ra `slides.pdf` ở thư mục gốc: mở bằng Chrome, Ctrl+P → *Save as PDF*, khổ giấy mặc định của trang (1920 × 1080), lề *None*, bật *Background graphics*.
+
 ---
 
 ## Cấu trúc thư mục

@@ -1,0 +1,460 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>Taiwan Credit Card Default — Slides</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!--
+  Slide đồ án CSC17104 — Taiwan Credit Card Default Analysis.
+  - Xem: mở file này bằng trình duyệt, dùng ← → (hoặc click trái/phải) để chuyển slide.
+  - Hình: lấy từ slides/figures/, xuất bằng `python scripts/export_slide_figures.py` sau khi chạy lại notebook.
+  - Xuất PDF: in trang (Ctrl+P → Save as PDF, khổ 1920×1080, không lề) hoặc lệnh headless ghi trong README; file nộp là slides.pdf ở thư mục gốc.
+  - Phong cách màu: teal = câu non-ML, tím = câu ML, xanh dương = định nghĩa, cam = giới hạn / lưu ý.
+-->
+<style>
+html,body{margin:0;height:100%;background:#2B2C30;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
+#stage>section{position:absolute;inset:0;width:1920px;height:1080px;display:none}
+#stage>section.on{display:flex}
+aside{display:none}
+#nav{position:fixed;bottom:14px;right:18px;color:#ddd;font:14px Inter,sans-serif;opacity:.7}
+@media print{
+  html,body{overflow:visible;background:#fff;height:auto}
+  #stage{position:static;transform:none!important;width:1920px;height:auto}
+  #stage>section{display:flex!important;position:relative;page-break-after:always;break-after:page}
+  #nav{display:none}
+  .box{animation:none!important}
+  @page{size:1920px 1080px;margin:0}
+}
+section{background:#F6F5F1;color:#1C1D21;font-family:'Inter',sans-serif;padding:96px 112px;display:flex;flex-direction:column;gap:32px;box-sizing:border-box;overflow:hidden}
+section.dark{background:#17181B;color:#F2F1EC;justify-content:center}
+section.light{background:#FFFFFF;justify-content:center}
+.head{display:flex;align-items:center;gap:28px;background:#FFFFFF;border:2px solid #DDD9CF;border-radius:20px;padding:20px 32px}
+.chip{margin:0;background:#1C1D21;color:#F6F5F1;border-radius:12px;padding:8px 18px;font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:700;white-space:nowrap}
+.chip.nonml{background:#2E6F66}
+.chip.ml{background:#6B4FB3}
+.title{margin:0;font-size:48px;line-height:1.1;font-weight:700;letter-spacing:-0.01em}
+.hint{margin:0 0 0 auto;font-size:26px;font-weight:600;color:#5B5F66;white-space:nowrap}
+.box{background:#F3EFE6;border:2px solid #8C8576;border-radius:16px;padding:26px 30px;display:flex;flex-direction:column;gap:10px;box-sizing:border-box}
+.white{background:#FFFFFF;border-color:#DDD9CF}
+.rag{background:#E2F2EE;border-color:#3E8E80}
+.agent{background:#EFE9FB;border-color:#8B6CCF}
+.plat{background:#E5EEF9;border-color:#4C7CC4}
+.warn{background:#FBEEDB;border-color:#C27C22}
+.ink{background:#1C1D21;border-color:#1C1D21;color:#F6F5F1}
+.ink .bd,.ink .bdl{color:#C9CBCF}
+.ink .mono{color:#5EEAD4}
+.ph{background:#FFFFFF;border:2px dashed #B9B4A8;justify-content:center;align-items:center;text-align:center}
+.bt{margin:0;font-size:38px;line-height:1.22;font-weight:700}
+.bts{margin:0;font-size:31px;line-height:1.22;font-weight:700}
+.bd{margin:0;font-size:30px;line-height:1.4;color:#3A3D42}
+.bd b{color:#1C1D21}
+.ink b,.ink .bd b{color:#F2F1EC}
+.small{font-size:24px}
+.mono{margin:0;font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:700;letter-spacing:0.04em;color:#5B5F66}
+.code{font-family:'JetBrains Mono',monospace;font-size:.88em;background:rgba(28,29,33,.07);border-radius:6px;padding:1px 7px}
+ul.bl{margin:0;padding-left:30px;display:flex;flex-direction:column;gap:6px}
+ul.bl{gap:10px}
+ul.bl li{font-size:29px;line-height:1.38;color:#3A3D42}
+ul.bl li::marker{color:#8C8576}
+.row{display:flex;gap:24px}
+.grow{flex:1;min-width:0}
+.fill{flex:1;min-height:0}
+.stack{display:flex;flex-direction:column;gap:20px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.stat{margin:0;font-size:72px;line-height:1;font-weight:800;letter-spacing:-0.02em}
+.stat.sm{font-size:56px}
+.stat .u{font-size:.5em;font-weight:700;color:#5B5F66;margin-left:6px}
+.fig{background:#FFFFFF;border:2px solid #DDD9CF;border-radius:16px;padding:18px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:0}
+.fig img{width:100%;height:100%;object-fit:contain;display:block}
+.cap{margin:0;font-size:20px;color:#5B5F66}
+.tag{margin:0;align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:700;border-radius:10px;padding:6px 14px;border:2px solid}
+.tag.t1{color:#2E6F66;border-color:#3E8E80}
+.tag.t2{color:#6B4FB3;border-color:#8B6CCF}
+.cover-boxl{background:#FFFFFF;border:2px solid #DDD9CF;border-radius:24px;padding:56px 64px;display:flex;flex-direction:column;gap:22px}
+.cover-titlel{margin:0;font-size:96px;line-height:1.05;font-weight:800;letter-spacing:-0.02em;color:#1C1D21}
+.cover-subl{margin:0;font-size:32px;color:#5B5F66}
+.tagl{margin:0;align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:700;color:#2E6F66;border:2px solid #3E8E80;border-radius:12px;padding:8px 18px}
+.cover-title{margin:0;font-size:104px;line-height:1.05;font-weight:800;letter-spacing:-0.02em;color:#F2F1EC}
+.cover-sub{margin:0;font-size:32px;color:#C9CBCF}
+table.tb{border-collapse:separate;border-spacing:0;width:100%;font-size:24px;background:#FFFFFF;border:2px solid #DDD9CF;border-radius:16px;overflow:hidden}
+table.tb th{background:#1C1D21;color:#F6F5F1;text-align:left;padding:16px 20px;font-weight:700}
+table.tb td{padding:14px 20px;border-top:2px solid #EEEAE0;vertical-align:top;color:#3A3D42}
+table.tb td.num{font-family:'JetBrains Mono',monospace;font-weight:700;color:#1C1D21}
+table.refl td{height:150px}
+table.refl td:first-child{width:300px;font-weight:700;color:#1C1D21}
+.box{animation:rise .45s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+</style></head><body><div id="stage">
+
+<!-- ======================================================== COVER -->
+<section id="cover" class="light">
+<div class="cover-boxl">
+<p class="tagl">CSC17104 · Programming for Data Science · FIT@HCMUS</p>
+<h1 class="cover-titlel">Taiwan Credit Card Default</h1>
+<p class="cover-subl">Rủi ro vỡ nợ thẻ tín dụng — 6 câu hỏi, từ phân tích mô tả đến bài toán gọi nhắc nợ</p>
+</div>
+<div class="row">
+<div class="box rag grow"><p class="mono">THÀNH VIÊN · 24120426</p><h3 class="bt">Phạm Trường Quỳnh</h3><p class="bd">Q1 · Q4</p></div>
+<div class="box rag grow"><p class="mono">THÀNH VIÊN · 24120475</p><h3 class="bt">Thân Nguyễn Quang Triệu</h3><p class="bd">Q2 · Q6</p></div>
+<div class="box rag grow"><p class="mono">THÀNH VIÊN · 24120474</p><h3 class="bt">Trịnh Vỹ Triết</h3><p class="bd">Q3 · Q5</p></div>
+</div>
+<aside>15 phút trình bày: mỗi người trình bày 2 câu của mình (khoảng 4 phút/người), phần mở đầu và tổng kết khoảng 2 phút.</aside>
+</section>
+
+<!-- ======================================================== DATASET -->
+<section id="dataset">
+<div class="head"><p class="chip">00</p><h2 class="title">Dataset · Default of Credit Card Clients</h2><p class="hint">UCI #350 · bản CSV trên Kaggle</p></div>
+<div class="grid4">
+<div class="box white"><p class="mono">KHÁCH HÀNG</p><p class="stat">30.000</p><p class="bd small">mỗi dòng một khách</p></div>
+<div class="box white"><p class="mono">CỘT</p><p class="stat">25</p><p class="bd small">23 đặc trưng, 1 ID, 1 nhãn</p></div>
+<div class="box white"><p class="mono">LỊCH SỬ</p><p class="stat sm">4 → 9/2005</p><p class="bd small">6 tháng liên tiếp</p></div>
+<div class="box rag"><p class="mono">VỠ NỢ THÁNG 10</p><p class="stat">22,1<span class="u">%</span></p><p class="bd small">nhãn lệch vừa phải</p></div>
+</div>
+<div class="row fill">
+<div class="box plat grow"><p class="mono">CÁC NHÓM CỘT</p>
+<ul class="bl">
+<li><b>Hạn mức</b> <span class="code">LIMIT_BAL</span> (NT$)</li>
+<li><b>Nhân khẩu học</b>: giới tính, học vấn, hôn nhân, tuổi</li>
+<li><b>Trạng thái trả nợ</b> <span class="code">PAY_4…PAY_9</span></li>
+<li><b>Dư nợ sao kê</b> <span class="code">BILL_AMT_4…9</span></li>
+<li><b>Số tiền đã trả</b> <span class="code">PAY_AMT_4…9</span></li>
+</ul></div>
+<div class="box white grow"><p class="mono">NGUỒN &amp; GIẤY PHÉP</p>
+<ul class="bl">
+<li>Yeh &amp; Lien (2009), ngân hàng tại Đài Loan</li>
+<li>UCI: CC BY 4.0 · Kaggle: CC0</li>
+<li>Đã ẩn danh, chỉ có mã <span class="code">ID</span></li>
+<li>Tên cột đã đổi theo tháng thật (<span class="code">PAY_0</span> → <span class="code">PAY_9</span>)</li>
+</ul></div>
+<div class="box warn grow"><p class="mono">VẤN ĐỀ DỮ LIỆU</p>
+<ul class="bl">
+<li>Mã lạ: <span class="code">EDUCATION</span> 0/5/6, <span class="code">MARRIAGE</span> 0 → nhóm "không rõ"</li>
+<li>Mã <span class="code">PAY</span> −2 và 0 không có trong mô tả</li>
+<li>35 cặp hồ sơ trùng → giữ lại</li>
+<li>Không có ngày sao kê, thâm niên tài khoản</li>
+</ul></div>
+</div>
+</section>
+
+<!-- ======================================================== ROADMAP -->
+<section id="roadmap">
+<div class="head"><p class="chip">01</p><h2 class="title">6 câu hỏi · 3 người</h2><p class="hint">4 câu phân tích · 2 câu học máy</p></div>
+<div class="grid3 fill">
+<div class="box rag"><p class="tag t1">Q1 · NON-ML</p><h3 class="bts">Quỹ đạo trả nợ 6 tháng có cho biết thêm rủi ro khi cùng trạng thái tháng 9?</h3><p class="bd">Phạm Trường Quỳnh</p></div>
+<div class="box rag"><p class="tag t1">Q2 · NON-ML</p><h3 class="bts">Trả toàn bộ, trả một phần hay gần như không trả: rủi ro khác nhau bao nhiêu?</h3><p class="bd">Thân Nguyễn Quang Triệu</p></div>
+<div class="box rag"><p class="tag t1">Q3 · NON-ML</p><h3 class="bts">Hạn mức tín dụng có tương xứng với rủi ro không?</h3><p class="bd">Trịnh Vỹ Triết</p></div>
+<div class="box rag"><p class="tag t1">Q4 · NON-ML</p><h3 class="bts">Trễ hạn và dư nợ trong mẫu đi cùng số liệu toàn ngành thẻ ra sao?</h3><p class="bd">Phạm Trường Quỳnh</p></div>
+<div class="box agent"><p class="tag t2">Q5 · ML</p><h3 class="bts">Chỉ gọi được 10% khách: gọi ai để bắt nhiều ca vỡ nợ nhất?</h3><p class="bd">Trịnh Vỹ Triết</p></div>
+<div class="box agent"><p class="tag t2">Q6 · ML</p><h3 class="bts">Cần quan sát bao nhiêu tháng để cảnh báo sớm đủ tốt?</h3><p class="bd">Thân Nguyễn Quang Triệu</p></div>
+</div>
+<div class="box white"><p class="bd">Mỗi câu theo cùng quy trình: định nghĩa → kiểm tra khả thi → tiền xử lý → phân tích → khoảng tin cậy &amp; độ vững → trả lời bằng số</p></div>
+</section>
+
+<!-- ======================================================== Q1 -->
+<section id="q1-question">
+<div class="head"><p class="chip nonml">Q1</p><h2 class="title">Quỹ đạo trả nợ 6 tháng</h2><p class="hint">Phạm Trường Quỳnh</p></div>
+<div class="box rag"><p class="mono">CÂU HỎI</p><p class="bt">Hai khách có cùng mã trả nợ tháng 9 — lịch sử 6 tháng có làm tỷ lệ vỡ nợ tháng 10 khác nhau?</p></div>
+<div class="row fill">
+<div class="box plat grow"><p class="mono">4 QUỸ ĐẠO</p>
+<ul class="bl">
+<li>Đếm số tháng trễ (PAY ≥ 1) ở tháng 4–6 và 7–9</li>
+<li><b>Cải thiện</b> · <b>Xấu đi</b> · <b>Ổn định tốt</b> · <b>Ổn định xấu</b></li>
+</ul></div>
+<div class="box white grow"><p class="mono">CÁCH SO SÁNH</p>
+<ul class="bl">
+<li>Chỉ so khách có <b>cùng mã tháng 9</b> (−1 và 0)</li>
+<li>Mốc: nhóm <b>ổn định tốt</b> của chính mã đó</li>
+<li>20.423 khách, cả 4 nhóm đủ mẫu</li>
+</ul></div>
+<div class="box white grow"><p class="mono">TIÊU CHÍ</p>
+<ul class="bl">
+<li>D2 chuyển dạng khách–tháng</li>
+<li>D3 tạo quỹ đạo · D4 so trong tầng</li>
+<li>D5 CI · D6 thử lại với tháng 4–8</li>
+</ul></div>
+</div>
+</section>
+
+<section id="q1-chart">
+<div class="head"><p class="chip nonml">Q1</p><h2 class="title">Cùng mã tháng 9, "ổn định tốt" luôn ít vỡ nợ nhất</h2><p class="hint">Phạm Trường Quỳnh</p></div>
+<div class="fig fill"><img src="figures/q1_trajectory_2.png" alt="Tỷ lệ vỡ nợ theo quỹ đạo trong từng mã tháng 9"></div>
+<div class="box rag"><p class="bd">Ba nhóm từng trễ hạn đều vỡ nợ nhiều hơn rõ rệt so với nhóm <b>ổn định tốt</b>, kể cả khi tháng 9 đang trả đúng hạn.</p></div>
+</section>
+
+<section id="q1-answer">
+<div class="head"><p class="chip nonml">Q1</p><h2 class="title">Lịch sử trả nợ vẫn quan trọng</h2><p class="hint">Phạm Trường Quỳnh</p></div>
+<div class="grid2">
+<div class="box rag"><p class="mono">MÃ THÁNG 9 = −1 · XẤU ĐI vs ỔN ĐỊNH TỐT</p><p class="stat">+20,08<span class="u">điểm %</span></p><p class="bd">33,83% so với 13,76% · CI 95%: 15,94 → 24,04</p></div>
+<div class="box rag"><p class="mono">MÃ THÁNG 9 = 0 · XẤU ĐI vs ỔN ĐỊNH TỐT</p><p class="stat">+12,51<span class="u">điểm %</span></p><p class="bd">CI 95%: 8,59 → 16,51</p></div>
+</div>
+<div class="row fill">
+<div class="box white grow"><p class="mono">Ý NGHĨA</p><p class="bd">Khi rà hồ sơ khách cùng mã tháng 9, nên đọc thêm lịch sử 6 tháng để ưu tiên nhóm từng trễ hạn.</p></div>
+<div class="box warn grow"><p class="mono">GIỚI HẠN</p><p class="bd">Dữ liệu quan sát, một ngân hàng · chỉ kết luận cho mã −1 và 0 · tháng 9 vừa dùng để chia tầng vừa nằm trong quỹ đạo (đã thử D6).</p></div>
+</div>
+</section>
+
+<!-- ======================================================== Q2 -->
+<section id="q2-question">
+<div class="head"><p class="chip nonml">Q2</p><h2 class="title">Trả toàn bộ · một phần · gần như không trả</h2><p class="hint">Thân Nguyễn Quang Triệu</p></div>
+<div class="box rag"><p class="mono">CÂU HỎI</p><p class="bt">Ba nhóm hành vi trả nợ chênh nhau bao nhiêu về tỷ lệ vỡ nợ tháng 10, và hành vi có ổn định qua các tháng?</p></div>
+<div class="row fill">
+<div class="box plat grow"><p class="mono">TỶ LỆ TRẢ NỢ THÁNG t</p><p class="bt"><span class="code">PAY_AMT_t / BILL_AMT_{t−1}</span></p><p class="bd">Tháng 5–9 · giả định khoản trả tháng t trả cho sao kê tháng t−1</p></div>
+<div class="box white grow"><p class="mono">4 NHÓM</p>
+<ul class="bl">
+<li><b>full</b> ≥ 100% · <b>partial</b> 5% – &lt;100%</li>
+<li><b>minimal</b> &lt; 5% · <b>no_bill</b> dư nợ kỳ trước ≤ 0</li>
+<li>Xếp theo trung vị 5 kỳ của từng khách</li>
+</ul></div>
+<div class="box white grow"><p class="mono">TIÊU CHÍ</p>
+<ul class="bl">
+<li>D2 dữ liệu theo tháng · D3 tỷ lệ trả nợ</li>
+<li>D5 CI Wilson, bootstrap</li>
+<li>D6 đổi ngưỡng (95%, 10%) và (100%, 3%)</li>
+</ul></div>
+</div>
+</section>
+
+<section id="q2-chart">
+<div class="head"><p class="chip nonml">Q2</p><h2 class="title">Rủi ro tăng bậc thang theo mức trả nợ</h2><p class="hint">Thân Nguyễn Quang Triệu</p></div>
+<div class="fig fill"><img src="figures/q2_payment_behavior.png" alt="Tỷ lệ vỡ nợ theo hành vi trả nợ"></div>
+<div class="grid3">
+<div class="box white"><p class="mono">FULL</p><p class="stat sm">14,69<span class="u">%</span></p></div>
+<div class="box white"><p class="mono">PARTIAL</p><p class="stat sm">20,53<span class="u">%</span></p></div>
+<div class="box rag"><p class="mono">MINIMAL · GẤP 1,89 LẦN FULL</p><p class="stat sm">27,77<span class="u">%</span></p></div>
+</div>
+</section>
+
+<section id="q2-answer">
+<div class="head"><p class="chip nonml">Q2</p><h2 class="title">Thứ tự giữ nguyên qua 5 tháng và khi đổi ngưỡng</h2><p class="hint">Thân Nguyễn Quang Triệu</p></div>
+<div class="row fill">
+<div class="box white grow"><p class="mono">ỔN ĐỊNH THEO THỜI GIAN</p><p class="stat sm">92,8<span class="u">%</span></p><p class="bd">khách giữ 1 hành vi (37,7%) hoặc chỉ dao động giữa 2 nhóm (55,1%) qua 5 kỳ</p></div>
+<div class="box rag grow"><p class="mono">ĐỘ VỮNG (D6)</p><p class="stat sm">46,16<span class="u">%</span></p><p class="bd">vỡ nợ khi siết <b>minimal</b> còn &lt; 3% sao kê — gấp 3,14 lần nhóm full</p></div>
+<div class="box ink grow"><p class="mono">BẤT NGỜ</p><p class="stat sm">31,15<span class="u">%</span></p><p class="bdl bd">Nhóm <b>no_bill</b> (không có dư nợ để trả) vỡ nợ còn cao hơn <b>minimal</b> — chứa 795 tài khoản "ngưng hoạt động"</p></div>
+</div>
+<div class="box warn"><p class="bd">Không có số tiền tối thiểu phải trả và ngày sao kê → tỷ lệ trả nợ là thước đo xấp xỉ</p></div>
+</section>
+
+<!-- ======================================================== Q3 -->
+<section id="q3-question">
+<div class="head"><p class="chip nonml">Q3</p><h2 class="title">Hạn mức có tương xứng với rủi ro?</h2><p class="hint">Trịnh Vỹ Triết</p></div>
+<div class="box rag"><p class="mono">CÂU HỎI</p><p class="bt">Trong cùng một mức rủi ro lịch sử, khách hạn mức cao có ít vỡ nợ hơn? Nhóm nào hạn mức cao mà vỡ nợ vẫn cao?</p></div>
+<div class="row fill">
+<div class="box plat grow"><p class="mono">4 NHÓM HẠN MỨC</p><p class="bd">Tứ phân vị <span class="code">LIMIT_BAL</span>:<br>≤ 50k · 50k–140k · 140k–240k · &gt; 240k</p></div>
+<div class="box plat grow"><p class="mono">3 TẦNG RỦI RO</p><p class="bd">Số tháng trễ hạn trong tháng 4–9:<br><b>0</b> · <b>1–2</b> · <b>3–6</b> tháng</p></div>
+<div class="box white grow"><p class="mono">TIÊU CHÍ</p>
+<ul class="bl">
+<li>D3 hai biến phân nhóm</li>
+<li>D4 so trong từng tầng</li>
+<li>D5 Wilson, bootstrap, Mantel–Haenszel</li>
+<li>D6 tầng theo <span class="code">PAY_9</span></li>
+</ul></div>
+</div>
+</section>
+
+<section id="q3-chart">
+<div class="head"><p class="chip nonml">Q3</p><h2 class="title">Chia tầng rủi ro, khoảng cách theo hạn mức co lại</h2><p class="hint">Trịnh Vỹ Triết</p></div>
+<div class="row fill">
+<div class="fig grow"><img src="figures/q3_rate_by_limit_and_tier.png" alt="Tỷ lệ vỡ nợ theo nhóm hạn mức trong từng tầng rủi ro"></div>
+<div class="stack" style="width:560px">
+<div class="box white"><p class="mono">KHÔNG CHIA TẦNG</p><p class="stat sm">−17,8<span class="u">điểm %</span></p><p class="bd small">&gt; 240k so với ≤ 50k</p></div>
+<div class="box rag"><p class="mono">TRONG CÙNG TẦNG (GỘP)</p><p class="stat sm">−7,6<span class="u">điểm %</span></p><p class="bd small">CI 95%: −9,0 → −6,4</p></div>
+<div class="box white fill"><p class="bd">Hạn mức trung vị giảm theo tầng: <b>160k → 120k → 60k</b>. Phần lớn khoảng cách đến từ lịch sử trả nợ.</p></div>
+</div>
+</div>
+</section>
+
+<section id="q3-answer">
+<div class="head"><p class="chip nonml">Q3</p><h2 class="title">Trễ hạn 3–6 tháng: hạn mức không còn phân biệt rủi ro</h2><p class="hint">Trịnh Vỹ Triết</p></div>
+<div class="row fill">
+<div class="fig grow"><img src="figures/q3_heatmap.png" alt="Bản đồ nhiệt tỷ lệ vỡ nợ theo tầng rủi ro và nhóm hạn mức"></div>
+<div class="stack" style="width:560px">
+<div class="box ink"><p class="mono">ƯU TIÊN RÀ SOÁT</p><p class="stat sm" style="color:#F2F1EC">808 khách</p><p class="bd">hạn mức &gt; 140k, trễ 3–6 tháng, vỡ nợ <b style="color:#F2F1EC">56–62%</b> — gấp 2,5–2,8 lần mức chung</p></div>
+<div class="box white"><p class="mono">NGƯỢC LẠI</p><p class="bd">3.990 khách hạn mức ≤ 50k chưa từng trễ: vỡ nợ <b>16,7%</b>, thấp hơn mức chung</p></div>
+<div class="box warn fill"><p class="mono">GIỚI HẠN</p><p class="bd small">Không biết thời điểm cấp hạn mức, không có thâm niên tài khoản → chỉ mô tả mức độ khớp, không kết luận nhân quả</p></div>
+</div>
+</div>
+</section>
+
+<!-- ======================================================== Q4 -->
+<section id="q4-question">
+<div class="head"><p class="chip nonml">Q4</p><h2 class="title">Mẫu khách hàng đặt cạnh toàn ngành thẻ</h2><p class="hint">Phạm Trường Quỳnh</p></div>
+<div class="box rag"><p class="mono">CÂU HỎI</p><p class="bt">Tháng 4–9/2005, tỷ lệ trễ hạn và dư nợ của mẫu thay đổi ra sao khi đặt cạnh dư nợ xoay vòng toàn ngành do FSC công bố?</p></div>
+<div class="row fill">
+<div class="box plat grow"><p class="mono">UCI · 30.000 KHÁCH</p>
+<ul class="bl"><li>Tỷ lệ khách trễ hạn (PAY &gt; 0)</li><li>Dư nợ sao kê trung bình (NT$)</li></ul></div>
+<div class="box plat grow"><p class="mono">FSC · TOÀN NGÀNH</p>
+<ul class="bl"><li>Tổng dư nợ xoay vòng (nghìn NT$)</li><li>6 báo cáo tháng, dòng Total</li></ul></div>
+<div class="box white grow"><p class="mono">GHÉP DỮ LIỆU (D1)</p><p class="stat sm">6 = 6</p><p class="bd small">tháng UCI ghép một-một với tháng FSC, 0 tháng lệch · D2 chuỗi theo tháng</p></div>
+</div>
+</section>
+
+<section id="q4-chart">
+<div class="head"><p class="chip nonml">Q4</p><h2 class="title">Trễ hạn trong mẫu tăng mạnh hơn toàn ngành</h2><p class="hint">Phạm Trường Quỳnh</p></div>
+<div class="row fill">
+<div class="fig grow"><img src="figures/q4_series_2.png" alt="Thay đổi tương đối so với tháng 4"></div>
+<div class="stack" style="width:520px">
+<div class="box rag"><p class="mono">TỶ LỆ TRỄ HẠN · 4 → 9</p><p class="stat sm">+12,46<span class="u">điểm %</span></p><p class="bd small">CI 95%: 11,96 → 12,96</p></div>
+<div class="box white"><p class="mono">SAO KÊ TRUNG BÌNH</p><p class="stat sm">+12.352<span class="u">NT$</span></p></div>
+<div class="box white"><p class="mono">DƯ NỢ XOAY VÒNG FSC</p><p class="stat sm">+14,67<span class="u">tỷ NT$</span></p></div>
+</div>
+</div>
+</section>
+
+<section id="q4-answer">
+<div class="head"><p class="chip nonml">Q4</p><h2 class="title">Tháng 7 → 8: hai nguồn đi ngược chiều</h2><p class="hint">Phạm Trường Quỳnh</p></div>
+<div class="row fill">
+<div class="box white grow"><p class="mono">QUAN SÁT</p>
+<ul class="bl">
+<li>Khách trễ hạn trong mẫu: <b>4.213 → 4.438</b> (14,04% → 14,79%)</li>
+<li>Sao kê trung bình: <b>+2.166 NT$</b> mỗi khách</li>
+<li>Dư nợ xoay vòng FSC: <b>giảm 2,77 tỷ NT$</b></li>
+</ul></div>
+<div class="box rag grow"><p class="mono">Ý NGHĨA</p><p class="bd">Cặp tháng 7–8 là nơi nên xem kỹ dữ liệu cấp khách để biết mức tăng trễ hạn tập trung ở nhóm nào.</p></div>
+</div>
+<div class="box warn"><p class="mono">GIỚI HẠN</p><p class="bd">Chỉ 6 mốc tháng → chỉ mô tả · UCI đo trên mẫu cố định, FSC đo toàn ngành · <span class="code">BILL_AMT</span> khác dư nợ xoay vòng</p></div>
+</section>
+
+<!-- ======================================================== Q5 -->
+<section id="q5-problem">
+<div class="head"><p class="chip ml">Q5</p><h2 class="title">Chỉ gọi được 10% khách — gọi ai?</h2><p class="hint">Trịnh Vỹ Triết</p></div>
+<div class="box agent"><p class="mono">BÀI TOÁN</p><p class="bt">Bộ phận thu hồi nợ xếp hạng khách theo điểm rủi ro và gọi top 10%. Cách xếp hạng nào bắt được nhiều ca vỡ nợ nhất?</p></div>
+<div class="row fill">
+<div class="box plat grow"><p class="mono">THƯỚC ĐO</p><p class="bt">Recall@10%</p><p class="bd">% ca vỡ nợ nằm trong 10% khách có điểm cao nhất</p></div>
+<div class="box warn grow"><p class="mono">VÌ SAO KHÔNG DÙNG ACCURACY</p><p class="stat sm">77,9<span class="u">%</span></p><p class="bd">accuracy của dự đoán "không ai vỡ nợ" — bắt được 0 ca</p></div>
+<div class="box white grow"><p class="mono">SO SÁNH</p>
+<ul class="bl">
+<li>Gọi ngẫu nhiên · quy tắc <span class="code">PAY_9</span></li>
+<li>Logistic Regression · Random Forest · HistGradientBoosting</li>
+<li>5-fold CV trên train → chốt → test 1 lần</li>
+</ul></div>
+</div>
+</section>
+
+<section id="q5-result">
+<div class="head"><p class="chip ml">Q5</p><h2 class="title">Ở 10%, mô hình không hơn quy tắc đơn giản</h2><p class="hint">Trịnh Vỹ Triết · tập test</p></div>
+<div class="row fill">
+<div class="fig grow"><img src="figures/q5_budget_curve_test.png" alt="Recall theo ngân sách gọi trên tập test"></div>
+<div class="stack" style="width:560px">
+<div class="box agent"><p class="mono">HISTGRADIENTBOOSTING</p><p class="stat sm">31,7<span class="u">%</span></p><p class="bd small">CI 30,0 → 33,5 · 7/10 cuộc gọi trúng</p></div>
+<div class="box white"><p class="mono">QUY TẮC PAY_9</p><p class="stat sm">31,2<span class="u">%</span></p><p class="bd small">chênh +0,5 điểm %, CI −0,2 → +1,1</p></div>
+<div class="box rag fill"><p class="mono">NGÂN SÁCH LỚN HƠN</p><p class="bd"><b>+2,9</b> điểm % ở 20% · <b>+13,2</b> điểm % ở 50%</p></div>
+</div>
+</div>
+</section>
+
+<section id="q5-errors">
+<div class="head"><p class="chip ml">Q5</p><h2 class="title">Mô hình bỏ sót khách đang trả đúng hạn</h2><p class="hint">Trịnh Vỹ Triết · tập test</p></div>
+<div class="fig fill"><img src="figures/q5_errors.png" alt="Phân tích lỗi theo trạng thái tháng 9 và tầng rủi ro"></div>
+<div class="grid3">
+<div class="box white"><p class="mono">BỎ SÓT</p><p class="stat sm">906<span class="u">/ 1.327 ca</span></p></div>
+<div class="box ink"><p class="mono">KHÔNG TRỄ Ở THÁNG 9</p><p class="stat sm" style="color:#F2F1EC">73,6<span class="u">%</span></p><p class="bdl bd small">số ca bị bỏ sót · không ai trong nhóm này được gọi</p></div>
+<div class="box white"><p class="mono">KHÔNG TRỄ CẢ 6 THÁNG</p><p class="stat sm">55,6<span class="u">%</span></p><p class="bd small">số ca bị bỏ sót</p></div>
+</div>
+</section>
+
+<section id="q5-answer">
+<div class="head"><p class="chip ml">Q5</p><h2 class="title"><span class="code" style="font-size:.9em">PAY_9</span> quyết định gần như toàn bộ thứ hạng</h2><p class="hint">Trịnh Vỹ Triết</p></div>
+<div class="row fill">
+<div class="fig grow"><img src="figures/q5_importance.png" alt="Permutation importance trên tập test"></div>
+<div class="stack" style="width:600px">
+<div class="box agent"><p class="mono">PERMUTATION IMPORTANCE</p><p class="stat sm">−15,6<span class="u">điểm %</span></p><p class="bd small">recall@10% khi xáo trộn <span class="code">PAY_9</span>; mọi cột khác &lt; 0,5</p></div>
+<div class="box rag fill"><p class="mono">KHUYẾN NGHỊ</p>
+<ul class="bl">
+<li>Ngân sách ~10%: dùng quy tắc "gọi khách đang trễ lâu nhất"</li>
+<li>Ngân sách ≥ 20%: dùng mô hình</li>
+<li>Khách vỡ nợ "bất ngờ" cần cách tiếp cận khác</li>
+</ul></div>
+</div>
+</div>
+</section>
+
+<!-- ======================================================== Q6 -->
+<section id="q6-question">
+<div class="head"><p class="chip ml">Q6</p><h2 class="title">Cảnh báo sớm: cần bao nhiêu tháng?</h2><p class="hint">Thân Nguyễn Quang Triệu</p></div>
+<div class="box agent"><p class="mono">CÂU HỎI</p><p class="bt">Nếu chỉ có 3, 4, 5 tháng đầu thay vì đủ 6 tháng, khả năng dự báo vỡ nợ tháng 10 giảm bao nhiêu?</p></div>
+<div class="row fill">
+<div class="box plat grow"><p class="mono">CỬA SỔ k THÁNG</p><p class="bd">Chỉ dùng dữ liệu tháng 4 → 3+k<br>(k = 3: tháng 4–6 … k = 6: tháng 4–9)</p></div>
+<div class="box white grow"><p class="mono">THƯỚC ĐO</p><p class="bd">ROC-AUC 5-fold CV · % sức phân biệt vượt ngẫu nhiên (AUC − 0,5) so với 6 tháng</p></div>
+<div class="box white grow"><p class="mono">NGƯỜI DÙNG</p><p class="bd">Giám sát tín dụng sớm: tạm dừng nâng hạn mức, nhắc thanh toán sớm hơn 2–3 tháng</p></div>
+</div>
+</section>
+
+<section id="q6-chart">
+<div class="head"><p class="chip ml">Q6</p><h2 class="title">Càng nhiều tháng, dự báo càng tốt</h2><p class="hint">Thân Nguyễn Quang Triệu · CV trên train</p></div>
+<div class="fig fill"><img src="figures/q6_auc_by_months.png" alt="ROC-AUC theo số tháng quan sát"></div>
+<div class="grid4">
+<div class="box white"><p class="mono">3 THÁNG</p><p class="stat sm">0,720</p></div>
+<div class="box white"><p class="mono">4 THÁNG</p><p class="stat sm">0,736</p></div>
+<div class="box white"><p class="mono">5 THÁNG</p><p class="stat sm">0,756</p></div>
+<div class="box agent"><p class="mono">6 THÁNG</p><p class="stat sm">0,787</p></div>
+</div>
+</section>
+
+<section id="q6-answer">
+<div class="head"><p class="chip ml">Q6</p><h2 class="title">3 tháng đã hơn quy tắc dùng đủ 6 tháng</h2><p class="hint">Thân Nguyễn Quang Triệu</p></div>
+<div class="row fill">
+<div class="box agent grow"><p class="mono">3 THÁNG (4–6) vs QUY TẮC PAY_9 (6 THÁNG)</p><p class="stat sm">0,720 &gt; 0,693</p><p class="bd">mô hình với 3 tháng đầu đã xếp hạng tốt hơn quy tắc nhìn tháng 9</p></div>
+<div class="box rag grow"><p class="mono">ĐẠT ~90% SỨC PHÂN BIỆT</p><p class="stat sm">5 tháng</p><p class="bd">tháng 4–8 giữ 89,2% phần vượt ngẫu nhiên — sớm hơn 1 kỳ sao kê</p></div>
+</div>
+<div class="box ph"><p class="mono">CHỜ CẬP NHẬT</p><p class="bd">Kết quả trên tập test, phân tích lỗi và permutation importance của Q6 (milestone 3)</p></div>
+</section>
+
+<!-- ======================================================== 3.5 SUMMARY -->
+<section id="findings">
+<div class="head"><p class="chip">3.5</p><h2 class="title">Phát hiện chính</h2><p class="hint">Nhóm chốt 3–5 ý · đánh dấu ý bất ngờ nhất</p></div>
+<div class="grid2 fill">
+<div class="box rag"><p class="mono">LỊCH SỬ TRẢ NỢ (Q1, Q2)</p><p class="bd">Cùng trạng thái tháng 9, khách từng trễ hạn vẫn vỡ nợ nhiều hơn tới <b>20 điểm %</b>; trả dưới 5% sao kê → vỡ nợ gấp <b>1,9 lần</b> trả đủ.</p></div>
+<div class="box rag"><p class="mono">HẠN MỨC (Q3)</p><p class="bd">Khoảng cách theo hạn mức giảm từ <b>17,8</b> còn <b>7,6 điểm %</b> khi so cùng tầng rủi ro; với khách trễ 3–6 tháng, hạn mức không còn phân biệt rủi ro.</p></div>
+<div class="box agent"><p class="mono">DỰ BÁO (Q5, Q6)</p><p class="bd">Trạng thái tháng gần nhất là tín hiệu mạnh nhất; mô hình chỉ hơn quy tắc đơn giản khi ngân sách gọi ≥ 20%, nhưng 3 tháng dữ liệu đã đủ hơn quy tắc 6 tháng.</p></div>
+<div class="box ink"><p class="mono">BẤT NGỜ NHẤT (ĐỀ XUẤT)</p><p class="bd">Hơn <b style="color:#F2F1EC">1/3 số ca vỡ nợ (35%)</b> đến từ khách <b style="color:#F2F1EC">chưa từng trễ hạn</b> trong 6 tháng — nhóm mà quy tắc và mô hình ở ngân sách nhỏ đều bỏ sót.</p></div>
+</div>
+<aside>Đây là bản đề xuất từ kết quả của 6 câu. Cả nhóm họp chọn lại 3–5 ý và ý bất ngờ nhất trước khi nộp.</aside>
+</section>
+
+<section id="limits">
+<div class="head"><p class="chip">3.5</p><h2 class="title">Giới hạn · hướng phát triển</h2></div>
+<div class="row fill">
+<div class="box warn grow"><p class="mono">GIỚI HẠN</p>
+<ul class="bl">
+<li><b>Dữ liệu:</b> một ngân hàng Đài Loan, 6 tháng năm 2005; không có ngày sao kê, thâm niên tài khoản, lịch sử hạn mức</li>
+<li><b>Phương pháp:</b> dữ liệu quan sát → chỉ kết luận liên hệ, không nhân quả; nhiều phép so sánh cùng lúc</li>
+<li><b>Phạm vi:</b> Q4 chỉ 6 mốc tháng; ngân sách gọi 10% là giả định</li>
+</ul></div>
+<div class="box rag grow"><p class="mono">HƯỚNG PHÁT TRIỂN</p>
+<ul class="bl">
+<li>Dữ liệu dài hơn và có ngày sao kê để kiểm tra giả định ghép kỳ thanh toán</li>
+<li>Đánh giá hiệu quả cuộc gọi nhắc nợ (A/B test), không chỉ số ca được gọi</li>
+<li>Phân tích công bằng khi mô hình dùng biến nhân khẩu học</li>
+</ul></div>
+</div>
+</section>
+
+<section id="reflection">
+<div class="head"><p class="chip">3.5</p><h2 class="title">Reflection cá nhân</h2><p class="hint">Mỗi thành viên tự điền</p></div>
+<table class="tb refl">
+<thead><tr><th>Thành viên</th><th>Khó khăn &amp; cách vượt qua</th><th>Điều học được</th><th>Cách đã dùng LLM</th></tr></thead>
+<tbody>
+<tr><td>Phạm Trường Quỳnh</td><td></td><td></td><td></td></tr>
+<tr><td>Thân Nguyễn Quang Triệu</td><td></td><td></td><td></td></tr>
+<tr><td>Trịnh Vỹ Triết</td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+<p class="cap">Chi tiết từng lần dùng LLM: <span class="code">LLM_USAGE.md</span></p>
+</section>
+
+<section id="end" class="dark">
+<div class="stack" style="gap:28px">
+<p class="tag t1" style="color:#5EEAD4;border-color:#2E6F66">Taiwan Credit Card Default</p>
+<h1 class="cover-title">Cảm ơn · Q&amp;A</h1>
+<p class="cover-sub">Notebook, code và dữ liệu: xem README của repo</p>
+</div>
+</section>
+
+</div><div id="nav"></div>
+<script>
+const S=[...document.querySelectorAll('#stage>section')];let i=0;
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);document.getElementById('stage').style.transform=`translate(-50%,-50%) scale(${k})`}
+function go(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('on',j===i));document.getElementById('nav').textContent=(i+1)+' / '+S.length+'  ·  ← → để chuyển slide'}
+addEventListener('resize',fit);addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key))go(i+1);if(['ArrowLeft','PageUp'].includes(e.key))go(i-1)});
+addEventListener('click',e=>go(e.clientX>innerWidth/2?i+1:i-1));fit();go(0);
+</script></body></html>
