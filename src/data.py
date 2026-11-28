@@ -1,6 +1,6 @@
 """Đọc và làm sạch dữ liệu gốc theo quy tắc chung của nhóm.
 
-Phụ trách: TV1 (milestone 1, ưu tiên cao nhất vì mọi notebook đều dùng).
+Phụ trách: Phạm Trường Quỳnh (milestone 1, ưu tiên cao nhất vì mọi notebook đều dùng).
 """
 
 from pathlib import Path

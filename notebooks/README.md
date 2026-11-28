@@ -16,7 +16,7 @@
 
 ## Quy trình phân tích mỗi câu hỏi
 
-Mọi notebook câu hỏi chia thành 7 mục giống nhau, đánh số `Qx.0` … `Qx.6`. Mã **B0–B6** trong tiêu đề mục là tên bước:
+Mọi notebook câu phân tích (Q1–Q4) chia thành 7 mục giống nhau, đánh số `Qx.0` … `Qx.6`. Mã **B0–B6** trong tiêu đề mục là tên bước. Hai câu học máy (Q5, Q6) có thêm các mục cho tiêu chuẩn M (đặc trưng, mô hình, tập test, phân tích lỗi), nên B5 nằm ở `Qx.6` và B6 nằm ở `Qx.7`.
 
 | Mục | Bước | Làm gì |
 | --- | --- | --- |
@@ -26,7 +26,7 @@ Mọi notebook câu hỏi chia thành 7 mục giống nhau, đánh số `Qx.0` �
 | Qx.3 | **B3** — Phân tích | Phương pháp và vì sao nó hợp với câu hỏi |
 | Qx.4 | **B4** — Độ bất định & độ vững | Khoảng tin cậy cho các con số dùng để kết luận; thử đổi một lựa chọn xem kết luận có đổi không |
 | Qx.5 | **B5** — Kết quả | Biểu đồ, trả lời trực tiếp bằng con số, ý nghĩa thực tế |
-| Qx.6 | **B6** — Tự kiểm tra | Giới hạn, tự chấm theo tiêu chuẩn R, ghi lại nếu câu hỏi đã được sửa |
+| Qx.6 | **B6** — Tự kiểm tra | Luôn theo thứ tự: **Giới hạn** → **Nhật ký thay đổi** (ghi lại nếu câu hỏi đã được sửa) → **Tự chấm R1–R10** |
 
 ## Ý nghĩa các mã trong notebook
 
@@ -79,7 +79,7 @@ Mỗi câu phân tích phải dùng ít nhất 2 tiêu chí; cả bộ câu hỏ
 | M6 | Tập test có chỉ được dùng một lần, sau khi đã chọn mô hình bằng kiểm định chéo không? |
 | M7 | Có phân tích mô hình sai ở đâu và cột nào quyết định dự đoán không? |
 
-### R1–R10 — Tự kiểm tra câu trả lời (mục Qx.6)
+### R1–R10 — Tự kiểm tra câu trả lời (mục B6, cuối mỗi notebook câu hỏi)
 
 | Mã | Câu hỏi kiểm tra |
 | --- | --- |
