@@ -132,30 +132,12 @@ Tài liệu này ghi lại các lần sử dụng công cụ AI/LLM đáng kể 
   Các liên kết nội bộ trong tài liệu đã sửa trỏ tới đích tồn tại.
 - Trạng thái: thay đổi đang ở local, chờ người dùng xem xét trước khi commit.
 
-## 2026-11-24 — Hỗ trợ thực hiện và kiểm tra Q1 và Q4 của TV1
-
-- **Công cụ.** Codex.
-- **Nội dung hỗ trợ.** Quỳnh yêu cầu giải thích cách phân nhóm quỹ đạo,
-  so sánh trong cùng mã trả nợ tháng 9, ghép số liệu theo tháng và đọc
-  khoảng tin cậy. Codex hỗ trợ viết các ô tính toán, kiểm tra nguồn FSC,
-  xây dựng bảng và biểu đồ, đồng thời đề xuất cách diễn đạt cho câu hỏi,
-  động lực, phương pháp và nhận xét.
-- **Cách sử dụng.** Quỳnh đọc và trao đổi theo từng mục, góp ý để làm rõ
-  tên nhóm, phạm vi so sánh và ý nghĩa của các ký hiệu trên biểu đồ.
-  Quỳnh duyệt câu hỏi Q1 và các đoạn trả lời Q1.5, Q4.5 trước khi Codex
-  đưa vào notebook. Các kỳ vọng viết sau lần chạy sơ bộ được ghi rõ
-  thời điểm trong notebook.
-- **Kiểm chứng.** Codex chạy lại notebook 02 từ kernel mới và đối chiếu
-  các kết quả Q1, Q4 với dữ liệu. Cả 6 kiểm thử dữ liệu và 6 kiểm tra
-  SHA-256 của PDF FSC đều đạt. Phép ghép giữ đủ sáu tháng và không có
-  tháng nào chỉ xuất hiện ở một nguồn.
-
 ## 2026-11-25 — Rà soát và hoàn thiện cách trình bày Q1 cho M3
 
 - **Công cụ.** Codex.
-- **Nội dung đã hỏi (tóm tắt).** Quỳnh nhờ Codex hỗ trợ đối chiếu Q1
-  trên bản M2 với tiêu chí R1–R10, giải thích cách đọc kết quả bằng
-  số liệu trong notebook và trình phương án chỉnh để Quỳnh xem trước.
+- Yêu cầu: rà Q1 trên bản M2 theo tiêu chí R1–R10. Giải thích cách đọc
+  kết quả bằng số liệu trong notebook và trình phương án chỉnh để duyệt
+  trước khi áp dụng.
 - **Cách sử dụng.** Codex chạy lại notebook, trình bằng chứng và
   đề xuất cách diễn đạt. Quỳnh xem bản rà và duyệt phương án chỉnh
   Q1.3, Q1.5 và Q1.6. Theo phương án đã duyệt, Codex biên tập ba ô
@@ -171,10 +153,9 @@ Tài liệu này ghi lại các lần sử dụng công cụ AI/LLM đáng kể 
 ## 2026-11-25 — Rà soát và hoàn thiện cách trình bày Q4 cho M3
 
 - **Công cụ.** Codex.
-- **Nội dung đã hỏi (tóm tắt).** Quỳnh nhờ Codex hỗ trợ đối chiếu Q4
-  với tiêu chí R1–R10, kiểm tra phép ghép UCI–FSC và đọc hai biểu đồ
-  cùng bảng kết quả. Codex trình các điểm cần xem lại và đề xuất sửa
-  để Quỳnh duyệt trước khi áp dụng.
+- Yêu cầu: rà Q4 theo tiêu chí R1–R10. Kiểm tra phép ghép UCI–FSC,
+  đối chiếu hai biểu đồ với bảng kết quả và trình các đề xuất chỉnh
+  để duyệt trước khi áp dụng.
 - **Cách sử dụng.** Quỳnh xem bản rà và duyệt phương án chỉnh Q4.
   Theo phương án đã duyệt, Codex biên tập Q4.3 và Q4.5 để ghi công FSC,
   minh họa diễn biến tháng 7–8 và diễn giải cách chọn kỳ cần xem kỹ hơn.
@@ -189,24 +170,21 @@ Tài liệu này ghi lại các lần sử dụng công cụ AI/LLM đáng kể 
 ## 2026-11-25 — Soạn bản nháp kết quả Q1 và Q4 cho README
 
 - **Công cụ.** Codex.
-- **Nội dung đã hỏi (tóm tắt).** Quỳnh nhờ Codex hỗ trợ tóm tắt kết quả
-  đã kiểm chứng của Q1 và Q4 cho README, viết bản chi tiết có ví dụ
-  bằng số liệu thật và trình bản nháp trước khi chèn.
+- Yêu cầu: soạn bản nháp phần kết quả Q1 và Q4 cho README dựa trên
+  số liệu đã kiểm chứng. Bổ sung ví dụ cụ thể và trình bản nháp
+  để duyệt trước khi chèn.
 - **Cách sử dụng.** Codex đối chiếu số liệu với Notebook 02 ở commit
   `505f432`, đề xuất câu chữ và trình hai phiên bản. Quỳnh duyệt bản
   chi tiết. Codex chèn hai mục, làm rõ phép so sánh tháng 9 với tháng 4
   và cập nhật ghi chú cũ về trạng thái phân tích Q4 trong README.
 
-## 2026-11-27 — Cập nhật README và ghi chú Q1/Q4 sau khi tách notebook
+## 2026-11-27 — Đồng bộ dự án sau khi tách notebook
 
-- **Công cụ.** Codex.
-- **Nội dung đã hỏi (tóm tắt).** Quỳnh nhờ Codex đối chiếu bản README
-  đã duyệt với cấu trúc sáu notebook trên `feature/dev`, trình kế hoạch
-  trước, rồi cập nhật liên kết và ghi chú chạy lại của Q1/Q4.
-- **Cách sử dụng.** Theo kế hoạch Quỳnh duyệt, Codex ghép phần kết quả
-  đã duyệt vào README của nhóm, cập nhật ghi chú FSC và chỉ dẫn quy
-  trình. Codex sửa câu bằng chứng F9 của Q1 và làm mới bảng hiển thị.
-- **Kiểm chứng.** Codex chạy Q1 và Q4 trong hai kernel mới. Hai notebook
-  lần lượt chạy đủ 7 và 6 ô code, mỗi câu tái lập hai hình. Các chênh
-  lệch chính, khoảng tin cậy Q1 và kết quả ghép Q4 khớp bản đã kiểm
-  chứng. Cả sáu PDF FSC khớp SHA-256.
+- Công cụ: Codex.
+- Yêu cầu: lấy phiên bản mới nhất từ `feature/dev` sau khi Triết tách
+  notebook theo từng câu hỏi. Đối chiếu cấu trúc mới, đồng bộ README
+  và kiểm tra Q1, Q4 có chạy độc lập được không.
+- Cách dùng: Codex lấy các commit mới và cập nhật trên một nhánh riêng.
+  Bản README đã duyệt được ghép với hướng dẫn chạy sáu notebook của
+  nhóm. Codex cập nhật liên kết, ghi chú chạy lại và chạy Q1, Q4
+  trong hai kernel riêng để đối chiếu kết quả.
