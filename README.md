@@ -188,6 +188,26 @@ Riêng từ **tháng 7 sang tháng 8**, số khách trễ hạn trong mẫu tăn
 
 [Xem bảng, biểu đồ và phương pháp của Q4](notebooks/02_q4_macro_context.ipynb).
 
+### Q3 · Hạn mức tín dụng có tương xứng với rủi ro không
+
+Q3 chia khách thành **4 nhóm hạn mức** (theo tứ phân vị) và **3 tầng rủi ro** theo số tháng trễ hạn trong tháng 4–9/2005 (0, 1–2, 3–6 tháng), rồi so tỷ lệ vỡ nợ tháng 10 trong từng ô.
+
+Giữa các tầng, hạn mức **có tương xứng**: hạn mức trung vị giảm từ **160.000 NT$** (chưa trễ tháng nào) xuống **120.000** và **60.000 NT$**. Trên toàn bộ dữ liệu, nhóm hạn mức cao nhất (> 240k) vỡ nợ ít hơn nhóm thấp nhất (≤ 50k) **17,8 điểm phần trăm**. Nhưng khi so trong cùng tầng rủi ro, khoảng cách này chỉ còn **7,6 điểm phần trăm** (gộp Mantel–Haenszel, khoảng tin cậy 95% từ **6,4 đến 9,0**): phần lớn khác biệt theo hạn mức trùng với khác biệt về lịch sử trả nợ.
+
+Phát hiện bất ngờ: ở nhóm **trễ hạn 3–6 tháng**, tỷ lệ vỡ nợ gần như không đổi theo hạn mức (**56–62%**). **808 khách** có hạn mức trên 140.000 NT$ trong nhóm này vỡ nợ với tỷ lệ gấp khoảng **2,5–2,8 lần** mức chung 22,1%, là nhóm nên được rà soát hạn mức đầu tiên. Kết quả chỉ mô tả mức độ khớp trong mẫu, không kết luận nhân quả.
+
+[Xem bảng, biểu đồ và phương pháp của Q3](notebooks/02_q3_limit_vs_risk.ipynb).
+
+### Q5 · Gọi nhắc nợ cho top X% khách với ngân sách giới hạn
+
+Q5 giả định ngân hàng chỉ gọi được **10% khách** và đo **recall@10%**: tỷ lệ ca vỡ nợ nằm trong 10% khách có điểm rủi ro cao nhất. Accuracy không phù hợp vì đoán "không ai vỡ nợ" đã đạt **77,9%**. Mô hình cuối (**HistGradientBoosting**) được chọn bằng kiểm định chéo 5-fold trên tập train, rồi đánh giá **một lần** trên tập test 6.000 khách.
+
+Trên tập test, gọi 600 khách theo mô hình bắt được **31,7%** số ca vỡ nợ (khoảng tin cậy 95% từ **30,0% đến 33,5%**), với **70%** cuộc gọi trúng khách sắp vỡ nợ, gấp **3,2 lần** gọi ngẫu nhiên. Tuy nhiên, quy tắc đơn giản "gọi khách đang trễ lâu nhất ở tháng 9" bắt được **31,2%**; chênh lệch **+0,5 điểm phần trăm** chưa có ý nghĩa thống kê. Mô hình chỉ hơn rõ khi ngân sách lớn hơn: **+2,9 điểm phần trăm** ở 20% và **+13,2** ở 50%.
+
+Phân tích lỗi cho thấy ở ngân sách 10%, mô hình chỉ chọn khách đang trễ ở tháng 9, và gần như toàn bộ thứ hạng đến từ cột `PAY_9`. Vì vậy **667 ca vỡ nợ ở khách đang trả đúng hạn** (73,6% số ca bị bỏ sót) không được gọi.
+
+[Xem bảng, biểu đồ và phương pháp của Q5](notebooks/03_q5_call_budget.ipynb).
+
 ## Bộ xử lý dữ liệu chung
 
 Xem [hướng dẫn phần B](docs/member_docs/quynh/DATA_WORKFLOW.md) để dùng `load_clean()`, quy ước
