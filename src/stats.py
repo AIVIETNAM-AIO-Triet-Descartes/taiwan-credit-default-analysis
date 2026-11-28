@@ -1,6 +1,6 @@
 """Hàm thống kê: tỉ lệ default theo nhóm, khoảng tin cậy (D5), so sánh trong từng tầng (D4).
 
-Phụ trách: TV3 (milestone 1). Dùng ở: mọi câu non-ML và phần 3.2.
+Phụ trách: Trịnh Vỹ Triết (milestone 1). Dùng ở: mọi câu phân tích (Q1–Q4) và phần 3.2 của notebook 01.
 """
 
 import numpy as np

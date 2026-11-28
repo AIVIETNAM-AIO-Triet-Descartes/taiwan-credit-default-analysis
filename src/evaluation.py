@@ -1,6 +1,6 @@
 """Đánh giá mô hình theo bài toán ra quyết định và phân tích lỗi.
 
-Phụ trách: TV3 (milestone 2). Dùng chung cho Q5 (M1) và Q6 (M2).
+Phụ trách: Trịnh Vỹ Triết (milestone 2). Dùng chung cho Q5 và Q6.
 
 Bài toán ra quyết định của Q5: ngân hàng chỉ đủ nguồn lực gọi nhắc nợ cho top X% khách
 có điểm rủi ro cao nhất. Vì vậy các hàm ở đây đo hiệu năng **trong phần top X%** đó,
