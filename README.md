@@ -127,6 +127,8 @@ Chạy `01_collection_exploration.ipynb` trước. Sau đó mỗi câu hỏi có
 
 Hai notebook ML chia train/test bằng cùng `random_state`, nên dùng đúng một tập test.
 
+Cách đọc các notebook (quy trình phân tích và ý nghĩa các mã B0–B6, D1–D6, F, E, M, R xuất hiện trong notebook): xem [`notebooks/README.md`](notebooks/README.md).
+
 **5. Cập nhật slide**
 
 Slide được viết bằng HTML trong `slides/slides.html` (mở bằng trình duyệt, dùng ← → để chuyển slide). Sau khi chạy lại notebook, xuất lại biểu đồ dùng trong slide:
@@ -151,6 +153,7 @@ taiwan-credit-default-analysis/
 │   └── processed/    # dữ liệu sau tiền xử lý (không commit)
 ├── src/              # module Python dùng lại
 ├── notebooks/
+│   ├── README.md                          # cách đọc notebook, ý nghĩa các mã quy trình
 │   ├── 01_collection_exploration.ipynb
 │   ├── 02_q1_repayment_trajectory.ipynb   # câu hỏi non-ML, mỗi câu một notebook
 │   ├── 02_q2_payment_behavior.ipynb
