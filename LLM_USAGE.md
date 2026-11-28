@@ -188,3 +188,13 @@ Tài liệu này ghi lại các lần sử dụng công cụ AI/LLM đáng kể 
   Bản README đã duyệt được ghép với hướng dẫn chạy sáu notebook của
   nhóm. Codex cập nhật liên kết, ghi chú chạy lại và chạy Q1, Q4
   trong hai kernel riêng để đối chiếu kết quả.
+
+## 2026-11-28 — Hoàn thiện tự chấm và nhận xét Q1/Q4
+
+- Công cụ: Codex.
+- Yêu cầu: cập nhật từ `feature/dev`, đọc cấu trúc notebook mới và
+  hỗ trợ điền bảng R1–R10 cùng nhận xét ngắn cho Q1 và Q4.
+- Cách dùng: Codex đối chiếu số liệu, biên tập các ô Markdown và
+  dẫn bản đọc chéo của Vỹ Triết làm bằng chứng. Mục R10 ghi theo
+  xác nhận của Quỳnh rằng có thể giải thích phương pháp và kết quả.
+  Codex chạy lại Q1 và Q4 trong kernel riêng để kiểm tra phần chữ.
