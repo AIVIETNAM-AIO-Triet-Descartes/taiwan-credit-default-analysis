@@ -2,6 +2,8 @@
 
 Đồ án cuối kỳ môn **CSC17104 – Programming for Data Science** (FIT@HCMUS).
 
+**Repo GitHub:** <https://github.com/AIVIETNAM-AIO-Triet-Descartes/taiwan-credit-default-analysis>
+
 ## Thành viên
 
 | Họ tên | MSSV | Câu hỏi phụ trách |

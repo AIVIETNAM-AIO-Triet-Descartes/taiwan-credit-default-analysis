@@ -10,15 +10,13 @@ Mỗi thành viên tự viết phần của mình. Nhật ký chi tiết từng 
 
 | Thành viên | MSSV | Câu phụ trách | Trạng thái phần mô tả |
 | --- | --- | --- | --- |
-| [Phạm Trường Quỳnh](#phạm-trường-quỳnh-24120426) | 24120426 | Q1, Q4 | Có bản nháp, chờ Quỳnh xác nhận |
-| [Thân Nguyễn Quang Triệu](#thân-nguyễn-quang-triệu-24120475) | 24120475 | Q2, Q6 | Có bản nháp, chờ Triệu xác nhận |
+| [Phạm Trường Quỳnh](#phạm-trường-quỳnh-24120426) | 24120426 | Q1, Q4 | Đã điền |
+| [Thân Nguyễn Quang Triệu](#thân-nguyễn-quang-triệu-24120475) | 24120475 | Q2, Q6 | Đã điền |
 | [Trịnh Vỹ Triết](#trịnh-vỹ-triết-24120474) | 24120474 | Q3, Q5 | Đã điền |
 
 ---
 
 ## Phạm Trường Quỳnh (24120426)
-
-> Bản nháp dựa trên [nhật ký chi tiết của Quỳnh](docs/llm_usage_log.md), chờ Quỳnh xác nhận.
 
 ### Công cụ
 
@@ -48,8 +46,6 @@ Các câu dưới đây diễn đạt lại yêu cầu trong nhật ký.
 ---
 
 ## Thân Nguyễn Quang Triệu (24120475)
-
-> Bản nháp dựa trên [nhật ký chi tiết](docs/llm_usage_log.md) và [ghi chép M3 Triệu viết trong PR #22](https://github.com/AIVIETNAM-AIO-Triet-Descartes/taiwan-credit-default-analysis/blob/f6ac1c5682015a448b7dbf0744ee3d5ba4f80bcb/LLM_USAGE.md), chờ Triệu xác nhận.
 
 ### Công cụ
 
