@@ -266,21 +266,21 @@ table.refl td:first-child{width:300px;font-weight:700;color:#1C1D21}
 <div class="row fill">
 <div class="fig grow"><img src="figures/q3_rate_by_limit_and_tier.png" alt="Tỷ lệ vỡ nợ theo nhóm hạn mức trong từng tầng rủi ro"></div>
 <div class="stack" style="width:560px">
-<div class="box white"><p class="mono">KHÔNG CHIA TẦNG</p><p class="stat sm">−17,8<span class="u">điểm %</span></p><p class="bd small">&gt; 240k so với ≤ 50k</p></div>
-<div class="box rag"><p class="mono">TRONG CÙNG TẦNG (GỘP)</p><p class="stat sm">−7,6<span class="u">điểm %</span></p><p class="bd small">CI 95%: −9,0 → −6,4</p></div>
-<div class="box white fill"><p class="bd">Hạn mức trung vị giảm theo tầng: <b>160k → 120k → 60k</b>. Phần lớn khoảng cách đến từ lịch sử trả nợ.</p></div>
+<div class="box white"><p class="mono">SO CẢ NHÓM, CHƯA CHIA TẦNG</p><p class="stat sm">−17,8<span class="u">điểm %</span></p><p class="bd small">Vỡ nợ nhóm hạn mức &gt; 240k (<b>14,0%</b>) trừ nhóm ≤ 50k (<b>31,8%</b>), trên cả 30.000 khách.</p></div>
+<div class="box rag"><p class="mono">SO TRONG CÙNG TẦNG RỦI RO</p><p class="stat sm">−7,6<span class="u">điểm %</span></p><p class="bd small">Chỉ so khách trong cùng tầng số tháng trễ, gộp 3 tầng: còn <b>43%</b> con số trên. CI 95% −9,0 → −6,4, <b>không chứa 0</b>.</p></div>
+<div class="box white fill"><p class="bd small"><b>Vì sao co lại?</b> Khách trễ hạn nhiều thường có hạn mức thấp: trung vị <b>160k → 120k → 60k</b> từ tầng 0 đến 3–6 tháng trễ. Vì vậy −17,8 lẫn cả khác biệt về lịch sử trả nợ. Đây là liên hệ, không phải nhân quả.</p></div>
 </div>
 </div>
 </section>
 
 <section id="q3-answer">
-<div class="head"><p class="chip nonml">Q3</p><h2 class="title">Trễ hạn 3–6 tháng: hạn mức không còn phân biệt rủi ro</h2><p class="hint">Trịnh Vỹ Triết</p></div>
+<div class="head"><p class="chip nonml">Q3</p><h2 class="title">Trễ 3–6 tháng: chênh lệch theo hạn mức còn bất định</h2><p class="hint">Trịnh Vỹ Triết</p></div>
 <div class="row fill">
 <div class="fig grow"><img src="figures/q3_heatmap.png" alt="Bản đồ nhiệt tỷ lệ vỡ nợ theo tầng rủi ro và nhóm hạn mức"></div>
 <div class="stack" style="width:560px">
-<div class="box ink"><p class="mono">ƯU TIÊN RÀ SOÁT</p><p class="stat sm" style="color:#F2F1EC">808 khách</p><p class="bd">hạn mức &gt; 140k, trễ 3–6 tháng, vỡ nợ <b style="color:#F2F1EC">56–62%</b> — gấp 2,5–2,8 lần mức chung</p></div>
+<div class="box ink"><p class="mono">NHÓM HỒ SƠ ĐÁNG RÀ KỸ</p><p class="stat sm" style="color:#F2F1EC">808 khách</p><p class="bd small">hạn mức &gt; 140k, trễ 3–6 tháng: vỡ nợ <b style="color:#F2F1EC">336/542 (62%)</b> và <b style="color:#F2F1EC">149/266 (56%)</b>, gấp 2,5–2,8 lần mức chung</p></div>
 <div class="box white"><p class="mono">NGƯỢC LẠI</p><p class="bd">3.990 khách hạn mức ≤ 50k chưa từng trễ: vỡ nợ <b>16,7%</b>, thấp hơn mức chung</p></div>
-<div class="box warn fill"><p class="mono">GIỚI HẠN</p><p class="bd small">Không biết thời điểm cấp hạn mức, không có thâm niên tài khoản → chỉ mô tả mức độ khớp, không kết luận nhân quả</p></div>
+<div class="box warn fill"><p class="mono">CÁCH ĐỌC · GIỚI HẠN</p><p class="bd small">▲/▼: CI của ô trên/dưới mức chung 22,1%. Tầng 3–6 tháng: &gt; 240k trừ ≤ 50k = −4,7 điểm %, CI −11,0 → +1,3. Không kết luận nhân quả.</p></div>
 </div>
 </div>
 </section>
@@ -344,37 +344,37 @@ table.refl td:first-child{width:300px;font-weight:700;color:#1C1D21}
 </section>
 
 <section id="q5-result">
-<div class="head"><p class="chip ml">Q5</p><h2 class="title">Ở 10%, mô hình không hơn quy tắc đơn giản</h2><p class="hint">Trịnh Vỹ Triết · tập test</p></div>
+<div class="head"><p class="chip ml">Q5</p><h2 class="title">Ở 10%, chưa thấy mô hình vượt rõ quy tắc PAY_9</h2><p class="hint">Trịnh Vỹ Triết · tập test</p></div>
 <div class="row fill">
 <div class="fig grow"><img src="figures/q5_budget_curve_test.png" alt="Recall theo ngân sách gọi trên tập test"></div>
 <div class="stack" style="width:560px">
 <div class="box agent"><p class="mono">HISTGRADIENTBOOSTING</p><p class="stat sm">31,7<span class="u">%</span></p><p class="bd small">CI 30,0 → 33,5 · 7/10 cuộc gọi trúng</p></div>
 <div class="box white"><p class="mono">QUY TẮC PAY_9</p><p class="stat sm">31,2<span class="u">%</span></p><p class="bd small">chênh +0,5 điểm %, CI −0,2 → +1,1</p></div>
-<div class="box rag fill"><p class="mono">NGÂN SÁCH LỚN HƠN</p><p class="bd"><b>+2,9</b> điểm % ở 20% · <b>+13,2</b> điểm % ở 50%</p></div>
+<div class="box rag fill"><p class="mono">NGÂN SÁCH 20%, 30%, 50%</p><p class="bd small">Mô hình cao hơn quy tắc, CI đều trên 0: <b>+2,85</b> (≈ 38 ca ở 20%) · <b>+8,43</b> · <b>+13,15</b> điểm %</p></div>
 </div>
 </div>
 </section>
 
 <section id="q5-errors">
-<div class="head"><p class="chip ml">Q5</p><h2 class="title">Mô hình bỏ sót khách đang trả đúng hạn</h2><p class="hint">Trịnh Vỹ Triết · tập test</p></div>
+<div class="head"><p class="chip ml">Q5</p><h2 class="title">Mô hình bỏ sót khách không ghi nhận trễ ở tháng 9</h2><p class="hint">Trịnh Vỹ Triết · tập test</p></div>
 <div class="fig fill"><img src="figures/q5_errors.png" alt="Phân tích lỗi theo trạng thái tháng 9 và tầng rủi ro"></div>
 <div class="grid3">
 <div class="box white"><p class="mono">BỎ SÓT</p><p class="stat sm">906<span class="u">/ 1.327 ca</span></p></div>
-<div class="box ink"><p class="mono">KHÔNG TRỄ Ở THÁNG 9</p><p class="stat sm" style="color:#F2F1EC">73,6<span class="u">%</span></p><p class="bdl bd small">số ca bị bỏ sót · không ai trong nhóm này được gọi</p></div>
-<div class="box white"><p class="mono">KHÔNG TRỄ CẢ 6 THÁNG</p><p class="stat sm">55,6<span class="u">%</span></p><p class="bd small">số ca bị bỏ sót</p></div>
+<div class="box ink"><p class="mono">PAY_9 ≤ 0 (KHÔNG TRỄ THÁNG 9)</p><p class="stat sm" style="color:#F2F1EC">73,6<span class="u">%</span></p><p class="bdl bd small">667/906 ca bị bỏ sót · không ai trong nhóm này được gọi</p></div>
+<div class="box white"><p class="mono">0 THÁNG TRỄ TRONG 6 THÁNG</p><p class="stat sm">55,6<span class="u">%</span></p><p class="bd small">504/906 ca bị bỏ sót</p></div>
 </div>
 </section>
 
 <section id="q5-answer">
-<div class="head"><p class="chip ml">Q5</p><h2 class="title"><span class="code" style="font-size:.9em">PAY_9</span> quyết định gần như toàn bộ thứ hạng</h2><p class="hint">Trịnh Vỹ Triết</p></div>
+<div class="head"><p class="chip ml">Q5</p><h2 class="title"><span class="code" style="font-size:.9em">PAY_9</span> là tín hiệu mạnh nhất đối với Recall@10%</h2><p class="hint">Trịnh Vỹ Triết</p></div>
 <div class="row fill">
 <div class="fig grow"><img src="figures/q5_importance.png" alt="Permutation importance trên tập test"></div>
 <div class="stack" style="width:600px">
 <div class="box agent"><p class="mono">PERMUTATION IMPORTANCE</p><p class="stat sm">−15,6<span class="u">điểm %</span></p><p class="bd small">recall@10% khi xáo trộn <span class="code">PAY_9</span>; mọi cột khác &lt; 0,5</p></div>
 <div class="box rag fill"><p class="mono">KHUYẾN NGHỊ</p>
 <ul class="bl">
-<li>Ngân sách ~10%: dùng quy tắc "gọi khách đang trễ lâu nhất"</li>
-<li>Ngân sách ≥ 20%: dùng mô hình</li>
+<li>Ngân sách ~10%: chênh lệch nhỏ, CI chứa 0 → có thể ưu tiên quy tắc "gọi khách đang trễ lâu nhất"</li>
+<li>Ở 20%, 30%, 50%: mô hình cao hơn, CI đều trên 0</li>
 <li>Khách vỡ nợ "bất ngờ" cần cách tiếp cận khác</li>
 </ul></div>
 </div>
@@ -417,9 +417,9 @@ table.refl td:first-child{width:300px;font-weight:700;color:#1C1D21}
 <div class="head"><p class="chip">3.5</p><h2 class="title">Phát hiện chính</h2><p class="hint">Nhóm chốt 3–5 ý · đánh dấu ý bất ngờ nhất</p></div>
 <div class="grid2 fill">
 <div class="box rag"><p class="mono">LỊCH SỬ TRẢ NỢ (Q1, Q2)</p><p class="bd">Trong cùng mã tháng 9 là −1, nhóm xấu đi có tỷ lệ vỡ nợ tháng 10 cao hơn nhóm ổn định tốt <b>20,08 điểm phần trăm</b>.</p><p class="bd">Trả dưới 5% sao kê → vỡ nợ gấp <b>1,9 lần</b> trả đủ.</p></div>
-<div class="box rag"><p class="mono">HẠN MỨC (Q3)</p><p class="bd">Khoảng cách theo hạn mức giảm từ <b>17,8</b> còn <b>7,6 điểm %</b> khi so cùng tầng rủi ro; với khách trễ 3–6 tháng, hạn mức không còn phân biệt rủi ro.</p></div>
-<div class="box agent"><p class="mono">DỰ BÁO (Q5, Q6)</p><p class="bd">Trạng thái tháng gần nhất là tín hiệu mạnh nhất; mô hình chỉ hơn quy tắc đơn giản khi ngân sách gọi ≥ 20%, nhưng 3 tháng dữ liệu đã đủ hơn quy tắc 6 tháng.</p></div>
-<div class="box ink"><p class="mono">BẤT NGỜ NHẤT (ĐỀ XUẤT)</p><p class="bd">Hơn <b style="color:#F2F1EC">1/3 số ca vỡ nợ (35%)</b> đến từ khách <b style="color:#F2F1EC">chưa từng trễ hạn</b> trong 6 tháng — nhóm mà quy tắc và mô hình ở ngân sách nhỏ đều bỏ sót.</p></div>
+<div class="box rag"><p class="mono">HẠN MỨC (Q3)</p><p class="bd">Khoảng cách theo hạn mức giảm từ <b>17,8</b> còn <b>7,6 điểm %</b> khi so trong cùng tầng số tháng trễ; với khách trễ 3–6 tháng, chênh lệch giữa hai đầu hạn mức còn bất định.</p></div>
+<div class="box agent"><p class="mono">DỰ BÁO (Q5, Q6)</p><p class="bd">Trạng thái tháng gần nhất là tín hiệu mạnh nhất; ở ngân sách 10% chưa thấy mô hình vượt rõ quy tắc đơn giản, ở 20–50% mô hình cao hơn với CI trên 0; nhưng 3 tháng dữ liệu đã đủ hơn quy tắc 6 tháng.</p></div>
+<div class="box ink"><p class="mono">BẤT NGỜ NHẤT (ĐỀ XUẤT)</p><p class="bd"><b style="color:#F2F1EC">504/1.327 ≈ 38%</b> số ca vỡ nợ trên tập test đến từ khách <b style="color:#F2F1EC">0 tháng trễ trong 6 tháng</b> — nhóm mà quy tắc và mô hình ở ngân sách nhỏ đều bỏ sót.</p></div>
 </div>
 <aside>Đây là bản đề xuất từ kết quả của 6 câu. Cả nhóm họp chọn lại 3–5 ý và ý bất ngờ nhất trước khi nộp.</aside>
 </section>
