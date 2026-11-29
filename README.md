@@ -12,6 +12,16 @@
 | Thân Nguyễn Quang Triệu | 24120475 | Q2 (B2), Q6 (M2) |
 | Trịnh Vỹ Triết | 24120474 | Q3 (C4), Q5 (M1) |
 
+### Phân công công việc
+
+| Thành viên | Module trong `src/` | Notebook 01 (3.1, 3.2) | Câu hỏi và slide | Việc khác |
+|---|---|---|---|---|
+| Phạm Trường Quỳnh | `config.py`, `data.py`, `reshape.py` (đọc, làm sạch, chuyển dạng; kiểm thử trong `tests/`) | 3.1.4 Collection method · 3.2.1 Overview · cột `PAY_*` trong 3.2.3 · tổng hợp 3.2.6 Summary | Q1, Q4 và slide Q1, Q4 | Tìm và kiểm chứng nguồn dữ liệu ngoài FSC cho Q4; rà soát M3 cho Q3, Q5; tích hợp Q2, Q6 và xuất `slides.pdf` bản nộp |
+| Thân Nguyễn Quang Triệu | `features.py`, `modeling.py` (biến dẫn xuất, `Pipeline` học máy dùng chung cho Q5, Q6) | 3.1.1 Subject · 3.1.2 Source · `BILL_AMT`, `PAY_AMT` trong 3.2.2 · 3.2.4 Missing data | Q2, Q6 và slide Q2, Q6 | Đọc chéo Q3, Q5 |
+| Trịnh Vỹ Triết | `stats.py`, `plotting.py`, `evaluation.py` | 3.1.3 License · 3.1.5 Motivation · `LIMIT_BAL`, `AGE` trong 3.2.2 · `SEX`, `EDUCATION`, `MARRIAGE` và nhãn trong 3.2.3 · 3.2.5 Relationships | Q3, Q5 và slide Q3, Q5 | Lập kế hoạch, quy trình phân tích và các milestone (`docs/`); khung slide; mục *Các phân tích công khai đã có*; đọc chéo Q1, Q4 |
+
+Cả nhóm cùng thống nhất quy tắc làm sạch dữ liệu, chọn 3–5 phát hiện chính ở mục 3.5 và hoàn thiện README.
+
 ---
 
 ## Dataset
@@ -201,16 +211,6 @@ Thứ tự này giữ ở cả năm kỳ thanh toán. Khi dùng ngưỡng phân 
 
 [Xem bảng, biểu đồ và phương pháp của Q2](notebooks/02_q2_payment_behavior.ipynb).
 
-### Q4 · Diễn biến trễ hạn và dư nợ trong mẫu UCI và toàn ngành thẻ
-
-Q4 ghép dữ liệu theo **sáu tháng từ tháng 4 đến tháng 9/2005**. Mỗi tháng, UCI cho biết tỷ lệ trễ hạn và dư nợ sao kê trung bình của **30.000 khách trong mẫu**. FSC công bố **tổng dư nợ xoay vòng toàn ngành thẻ tín dụng Đài Loan**. Phép ghép giữ đủ sáu tháng, với **0 tháng lệch** giữa hai nguồn.
-
-Từ tháng 4 đến tháng 9, dư nợ sao kê trung bình tăng **12.351,57 NT$ mỗi khách** và tổng dư nợ xoay vòng toàn ngành tăng **14.665.900 nghìn NT$**. Trong mẫu UCI, tỷ lệ khách có `PAY ≥ 1` tăng **12,46 điểm phần trăm**, chủ yếu do số khách mã `1` tăng từ **0 lên 3.688**. Với ngưỡng `PAY ≥ 2`, mức tăng còn **0,17 điểm phần trăm** (CI 95% từ **−0,22 đến +0,58**). FSC cung cấp bối cảnh toàn ngành cùng kỳ. Hai nguồn chưa cho biết vì sao mã `1` tập trung ở tháng 9.
-
-Riêng từ **tháng 7 sang tháng 8**, số khách có `PAY ≥ 1` tăng từ **4.213 lên 4.438 trên cùng 30.000 khách**, tương ứng từ **14,04% lên 14,79%**. Tỷ lệ theo `PAY ≥ 2` cũng tăng từ **14,03% lên 14,70%**. Dư nợ sao kê trung bình tăng **2.165,92 NT$ mỗi khách**, trong khi tổng dư nợ xoay vòng FSC giảm **2.765.589 nghìn NT$**. Đây là một cặp tháng đáng xem kỹ hơn ở cấp khách hàng, vì hai chỉ tiêu của mẫu và chỉ tiêu toàn ngành đi khác hướng. Kết quả mô tả diễn biến trong sáu tháng quan sát được.
-
-[Xem bảng, biểu đồ và phương pháp của Q4](notebooks/02_q4_macro_context.ipynb).
-
 ### Q3 · Hạn mức tín dụng có tương xứng với rủi ro không
 
 Q3 chia khách thành **4 nhóm hạn mức** (theo tứ phân vị) và **3 tầng rủi ro** theo số tháng trễ hạn trong tháng 4–9/2005 (0, 1–2, 3–6 tháng), rồi so tỷ lệ vỡ nợ tháng 10 trong từng ô.
@@ -220,6 +220,16 @@ Hạn mức trung vị thấp hơn ở các tầng có nhiều tháng trễ hơn
 Phát hiện bất ngờ: ở nhóm **trễ hạn 3–6 tháng**, tỷ lệ vỡ nợ cao ở mọi nhóm hạn mức (**56–62%**), còn chênh lệch giữa hai đầu hạn mức là **−4,7 điểm phần trăm** với khoảng tin cậy từ **−11,0 đến +1,3**, tức còn bất định; theo `PAY ≥ 2`, chênh lệch này là **+0,5 điểm phần trăm** (khoảng tin cậy từ −6,3 đến +7,6). **808 khách** có hạn mức trên 140.000 NT$ trong nhóm này (336/542 và 149/266 vỡ nợ, gấp khoảng **2,5–2,8 lần** mức chung 22,1%) là nhóm hồ sơ đáng rà kỹ. Kết quả chỉ mô tả mối liên hệ trong mẫu, không kết luận nhân quả.
 
 [Xem bảng, biểu đồ và phương pháp của Q3](notebooks/02_q3_limit_vs_risk.ipynb).
+
+### Q4 · Diễn biến trễ hạn và dư nợ trong mẫu UCI và toàn ngành thẻ
+
+Q4 ghép dữ liệu theo **sáu tháng từ tháng 4 đến tháng 9/2005**. Mỗi tháng, UCI cho biết tỷ lệ trễ hạn và dư nợ sao kê trung bình của **30.000 khách trong mẫu**. FSC công bố **tổng dư nợ xoay vòng toàn ngành thẻ tín dụng Đài Loan**. Phép ghép giữ đủ sáu tháng, với **0 tháng lệch** giữa hai nguồn.
+
+Từ tháng 4 đến tháng 9, dư nợ sao kê trung bình tăng **12.351,57 NT$ mỗi khách** và tổng dư nợ xoay vòng toàn ngành tăng **14.665.900 nghìn NT$**. Trong mẫu UCI, tỷ lệ khách có `PAY ≥ 1` tăng **12,46 điểm phần trăm**, chủ yếu do số khách mã `1` tăng từ **0 lên 3.688**. Với ngưỡng `PAY ≥ 2`, mức tăng còn **0,17 điểm phần trăm** (CI 95% từ **−0,22 đến +0,58**). FSC cung cấp bối cảnh toàn ngành cùng kỳ. Hai nguồn chưa cho biết vì sao mã `1` tập trung ở tháng 9.
+
+Riêng từ **tháng 7 sang tháng 8**, số khách có `PAY ≥ 1` tăng từ **4.213 lên 4.438 trên cùng 30.000 khách**, tương ứng từ **14,04% lên 14,79%**. Tỷ lệ theo `PAY ≥ 2` cũng tăng từ **14,03% lên 14,70%**. Dư nợ sao kê trung bình tăng **2.165,92 NT$ mỗi khách**, trong khi tổng dư nợ xoay vòng FSC giảm **2.765.589 nghìn NT$**. Đây là một cặp tháng đáng xem kỹ hơn ở cấp khách hàng, vì hai chỉ tiêu của mẫu và chỉ tiêu toàn ngành đi khác hướng. Kết quả mô tả diễn biến trong sáu tháng quan sát được.
+
+[Xem bảng, biểu đồ và phương pháp của Q4](notebooks/02_q4_macro_context.ipynb).
 
 ### Q5 · Gọi nhắc nợ cho top X% khách với ngân sách giới hạn
 
