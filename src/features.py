@@ -1,6 +1,6 @@
 """Biến dẫn xuất từ các cột gốc (tiêu chí D3).
 
-Phụ trách: TV2 (milestone 1). Dùng ở: Q1 (A1), Q2 (B2), Q3 (C4), và làm đặc trưng cho Q5, Q6.
+Phụ trách: Thân Nguyễn Quang Triệu (milestone 1). Dùng ở: Q1, Q2, Q3, và làm đặc trưng cho Q5, Q6.
 Mỗi hàm trả về Series/DataFrame mới, không sửa df đầu vào.
 """
 

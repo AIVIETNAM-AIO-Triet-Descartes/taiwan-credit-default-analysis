@@ -1,6 +1,6 @@
 """Chia dữ liệu, dựng Pipeline và tuning bằng cross-validation cho các câu ML.
 
-Phụ trách: TV2 (milestone 2). Dùng chung cho Q5 (M1) và Q6 (M2).
+Phụ trách: Thân Nguyễn Quang Triệu (milestone 2). Dùng chung cho Q5 và Q6.
 
 Mỗi mô hình là MỘT sklearn.pipeline.Pipeline gồm 3 bước:
 

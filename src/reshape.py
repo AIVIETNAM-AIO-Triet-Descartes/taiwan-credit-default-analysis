@@ -1,6 +1,6 @@
 """Chuyển dữ liệu 6 tháng từ dạng wide sang long để phân tích theo thời gian (tiêu chí D2).
 
-Phụ trách: TV1 (milestone 1). Dùng ở: Q1 (A1), Q2 (B2), Q4 (D-2).
+Phụ trách: Phạm Trường Quỳnh (milestone 1). Dùng ở: Q1, Q2, Q4.
 Đầu vào là dữ liệu đã đổi tên (data.load_clean), nên hậu tố của tên cột chính là tháng thật.
 """
 

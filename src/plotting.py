@@ -1,6 +1,6 @@
 """Style và hàm vẽ dùng chung, để biểu đồ của các câu đồng bộ với nhau và với slides.
 
-Phụ trách: TV3 (milestone 1).
+Phụ trách: Trịnh Vỹ Triết (milestone 1).
 """
 
 import matplotlib.pyplot as plt

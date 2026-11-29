@@ -56,7 +56,7 @@ Giai đoạn 3–5 là **vòng lặp**: hiểu dữ liệu sâu hơn thì quay l
 ### Giai đoạn 5 — Phân tích từng câu
 
 - **Mục tiêu:** mỗi người trả lời 2 câu của mình theo khung *tiền xử lý → phân tích → kết quả*.
-- **Đầu ra:** `02_analysis.ipynb` (hoặc tách mỗi câu một notebook) và `03_ml_question.ipynb`. Code dùng lại được đặt trong `src/`. Mỗi câu kết thúc bằng câu trả lời có số cụ thể, ý nghĩa thực tế và giới hạn.
+- **Đầu ra:** mỗi câu một notebook: `02_q1_…` đến `02_q4_…` (non-ML) và `03_q5_…`, `03_q6_…` (ML). Hai notebook gộp cũ `02_analysis.ipynb` và `03_ml_question.ipynb` đã được tách bằng `scripts/split_analysis_notebooks.py`. Code dùng lại được đặt trong `src/`. Mỗi câu kết thúc bằng câu trả lời có số cụ thể, ý nghĩa thực tế và giới hạn.
 - **Lưu ý:** câu ML phải đáp ứng đủ 6 yêu cầu ở mục 3.3 của đề (tránh leakage, cách chia dữ liệu, baseline và ≥ 2 mô hình trong `Pipeline`, CV, metric có giải thích, phân tích lỗi, diễn giải mô hình).
 
 ### Giai đoạn 6 — Tổng kết & nhìn lại

@@ -1,6 +1,6 @@
 """Hằng số dùng chung: đường dẫn, tên cột, quy ước mã hóa.
 
-Phụ trách: TV1 (milestone 1).
+Phụ trách: Phạm Trường Quỳnh (milestone 1).
 Không viết cứng các giá trị này trong notebook; luôn import từ đây.
 """
 
