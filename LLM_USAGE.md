@@ -147,8 +147,8 @@ Tài liệu này ghi lại các lần sử dụng công cụ AI/LLM đáng kể 
 - **Kiểm chứng.** Notebook 02 chạy đủ 12 ô code trong kernel mới và tạo
   lại hai hình Q1. Codex đối chiếu cỡ mẫu, thứ hạng, số ca, khoảng tin cậy
   và kết quả D6. Diff xác nhận notebook chỉ đổi ba ô Markdown của Q1.
-- **Trạng thái.** Bản chỉnh ở nhánh M3 cá nhân tại local, chờ Quỳnh xem
-  phần đã chỉnh và chờ đọc chéo. Lượt này chưa commit.
+- **Trạng thái cập nhật ngày 29/11.** Bản chỉnh đã tích hợp vào
+  `feature/dev` qua PR #10. Vỹ Triết đã đọc chéo Q1.
 
 ## 2026-11-25 — Rà soát và hoàn thiện cách trình bày Q4 cho M3
 
@@ -164,8 +164,8 @@ Tài liệu này ghi lại các lần sử dụng công cụ AI/LLM đáng kể 
   6/6 PDF khớp SHA-256. Notebook 02 chạy đủ 12 ô code trong kernel
   mới sau khi chỉnh. Kết quả kiểm tra sáu khóa ghép, chênh lệch UCI/FSC
   và cả hai biểu đồ đạt. Sáu kiểm thử dữ liệu đều đạt.
-- **Trạng thái.** Bản chỉnh ở nhánh M3 cá nhân tại local, chờ Quỳnh xem
-  phần đã chỉnh và chờ đọc chéo. Lượt này chưa commit.
+- **Trạng thái cập nhật ngày 29/11.** Bản chỉnh đã tích hợp vào
+  `feature/dev` qua PR #10. Vỹ Triết đã đọc chéo Q4.
 
 ## 2026-11-25 — Soạn bản nháp kết quả Q1 và Q4 cho README
 
@@ -213,3 +213,25 @@ Tài liệu này ghi lại các lần sử dụng công cụ AI/LLM đáng kể 
   nội dung PDF với notebook và so ảnh từng trang với bản gốc xuất
   cùng thiết lập. PDF có 26 trang, trong đó 20 trang giống bản gốc.
   Bản chỉnh và danh sách file được trình Quỳnh xem trước khi commit.
+
+## 2026-11-29 — Kiểm tra độ vững Q4 và chỉnh diễn giải Q1 sau đọc chéo
+
+- Công cụ: Codex.
+- Yêu cầu: đối chiếu góp ý của Vỹ Triết về mã PAY = 1 tháng 9,
+  thử hai ngưỡng đếm trễ hạn, đánh giá ảnh hưởng đến Q1/Q4 và
+  đồng bộ notebook, README, slide theo kế hoạch đã duyệt.
+- Cách dùng: Vỹ Triết phát hiện điểm bất thường trong Q4 và đề
+  xuất phép thử. Codex đối chiếu sáu cột PAY theo ID với CSV UCI
+  công bố, chạy phép thử và giải thích giới hạn của đối chiếu FSC.
+  Quỳnh xem kết quả, chốt giữ nguyên bảng toàn mẫu và phân tích
+  chính của Q1, rồi duyệt kế hoạch chỉnh. Codex thêm ô D6 vào Q4,
+  chỉnh diễn giải Q1 và đồng bộ phần trình bày.
+- Sau khi xem bản nháp, Quỳnh góp ý rằng ô số dùng hai ngưỡng
+  trong khi biểu đồ chỉ vẽ ngưỡng chính. Codex rút gọn slide 14–15
+  để chỉ trình bày PAY ≥ 1 và giữ phép thử D6 trong notebook Q4.
+- Kiểm chứng: chạy riêng Notebook 01 (25 ô), Q1 (7 ô) và Q4 (7 ô)
+  trong các kernel mới. Q1 giữ nguyên các kết quả chính. Q4 ghép
+  đủ sáu tháng và tái lập cả hai ngưỡng cùng CI bootstrap. CSV
+  giữ nguyên hàm băm và 6/6 PDF nguồn FSC đúng snapshot.
+  PDF nháp có 26 trang. So ảnh và xem trực tiếp xác nhận thay đổi
+  trình bày chỉ ở trang 14 và 15.

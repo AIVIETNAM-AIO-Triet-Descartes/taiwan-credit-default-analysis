@@ -195,9 +195,9 @@ Ví dụ, trong số khách cùng mã **−1**, có **180/532** khách nhóm *x�
 
 Q4 ghép dữ liệu theo **sáu tháng từ tháng 4 đến tháng 9/2005**. Mỗi tháng, UCI cho biết tỷ lệ trễ hạn và dư nợ sao kê trung bình của **30.000 khách trong mẫu**. FSC công bố **tổng dư nợ xoay vòng toàn ngành thẻ tín dụng Đài Loan**. Phép ghép giữ đủ sáu tháng, với **0 tháng lệch** giữa hai nguồn.
 
-So với tháng 4, đến tháng 9 cả ba chỉ tiêu đều cao hơn. Tỷ lệ khách trễ hạn trong mẫu tăng **12,46 điểm phần trăm**, dư nợ sao kê trung bình tăng **12.351,57 NT$ mỗi khách**, và tổng dư nợ xoay vòng toàn ngành tăng **14.665.900 nghìn NT$**.
+Từ tháng 4 đến tháng 9, dư nợ sao kê trung bình tăng **12.351,57 NT$ mỗi khách** và tổng dư nợ xoay vòng toàn ngành tăng **14.665.900 nghìn NT$**. Trong mẫu UCI, tỷ lệ khách có `PAY ≥ 1` tăng **12,46 điểm phần trăm**, chủ yếu do số khách mã `1` tăng từ **0 lên 3.688**. Với ngưỡng `PAY ≥ 2`, mức tăng còn **0,17 điểm phần trăm** (CI 95% từ **−0,22 đến +0,58**). FSC cung cấp bối cảnh toàn ngành cùng kỳ. Hai nguồn chưa cho biết vì sao mã `1` tập trung ở tháng 9.
 
-Riêng từ **tháng 7 sang tháng 8**, số khách trễ hạn trong mẫu tăng từ **4.213 lên 4.438 trên cùng 30.000 khách**, tương ứng từ **14,04% lên 14,79%**. Dư nợ sao kê trung bình cũng tăng **2.165,92 NT$ mỗi khách**, trong khi tổng dư nợ xoay vòng FSC giảm **2.765.589 nghìn NT$**. Đây là một cặp tháng đáng xem kỹ hơn ở cấp khách hàng, vì hai chỉ tiêu của mẫu và chỉ tiêu toàn ngành đi khác hướng. Kết quả mô tả diễn biến trong sáu tháng quan sát được.
+Riêng từ **tháng 7 sang tháng 8**, số khách có `PAY ≥ 1` tăng từ **4.213 lên 4.438 trên cùng 30.000 khách**, tương ứng từ **14,04% lên 14,79%**. Tỷ lệ theo `PAY ≥ 2` cũng tăng từ **14,03% lên 14,70%**. Dư nợ sao kê trung bình tăng **2.165,92 NT$ mỗi khách**, trong khi tổng dư nợ xoay vòng FSC giảm **2.765.589 nghìn NT$**. Đây là một cặp tháng đáng xem kỹ hơn ở cấp khách hàng, vì hai chỉ tiêu của mẫu và chỉ tiêu toàn ngành đi khác hướng. Kết quả mô tả diễn biến trong sáu tháng quan sát được.
 
 [Xem bảng, biểu đồ và phương pháp của Q4](notebooks/02_q4_macro_context.ipynb).
 
