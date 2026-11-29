@@ -22,24 +22,24 @@
 
 ## TV1 — Q1 (A1) · Q4 (D-2)
 
-- [ ] Q1: hoàn thiện CI (D5); nếu chưa có thì thêm kiểm tra độ vững D6; ≥ 2 biểu đồ hoàn chỉnh (ví dụ: tỉ lệ default theo quỹ đạo có error bar; tỉ lệ theo quỹ đạo trong từng trạng thái tháng gần nhất)
-- [ ] Q4: biểu đồ chuỗi theo tháng đặt cạnh chỉ báo vĩ mô; mục giới hạn nêu rõ chỉ có 6 điểm thời gian và chỉ mang tính mô tả
-- [ ] Viết mục Qx.5 (trả lời bằng số) và Qx.6 (giới hạn, nhật ký thay đổi) cho cả hai câu
-- [ ] Slides: phần Q1, Q4
+- [x] Q1: hoàn thiện CI (D5); nếu chưa có thì thêm kiểm tra độ vững D6; ≥ 2 biểu đồ hoàn chỉnh (ví dụ: tỉ lệ default theo quỹ đạo có error bar; tỉ lệ theo quỹ đạo trong từng trạng thái tháng gần nhất)
+- [x] Q4: biểu đồ chuỗi theo tháng đặt cạnh chỉ báo vĩ mô; mục giới hạn nêu rõ chỉ có 6 điểm thời gian và chỉ mang tính mô tả
+- [x] Viết mục Qx.5 (trả lời bằng số) và Qx.6 (giới hạn, nhật ký thay đổi) cho cả hai câu
+- [x] Slides: phần Q1, Q4
 
 ## TV2 — Q2 (B2) · Q6 (M2, ML)
 
-- [ ] Q2: hoàn thiện CI; khuyến khích D6 (đổi ngưỡng "trả một phần"); ≥ 2 biểu đồ hoàn chỉnh
+- [x] Q2: hoàn thiện CI; khuyến khích D6 (đổi ngưỡng "trả một phần"); ≥ 2 biểu đồ hoàn chỉnh
 - [ ] Q6: chọn mô hình cuối bằng kết quả CV, **đánh giá trên test một lần**; đường hiệu năng theo số tháng quan sát; trả lời "cần ít nhất bao nhiêu tháng" bằng số
 - [ ] Q6: phân tích lỗi theo nhóm (dùng `evaluation.error_rate_by_group()`), permutation importance
 - [ ] Slides: phần Q2, Q6
 
 ## TV3 — Q3 (C4) · Q5 (M1, ML)
 
-- [ ] Q3: hoàn thiện CI; ≥ 2 biểu đồ hoàn chỉnh (ví dụ: tỉ lệ default theo nhóm hạn mức trong từng tầng rủi ro)
-- [ ] Q5: chọn mô hình cuối bằng CV, **đánh giá trên test một lần**; đường recall theo ngân sách X%; so với baseline; trả lời "với ngân sách X% thì bắt được bao nhiêu % ca default"
-- [ ] Q5: phân tích lỗi (mô hình bỏ sót nhóm khách nào), permutation importance
-- [ ] Slides: phần Q3, Q5
+- [x] Q3: hoàn thiện CI; ≥ 2 biểu đồ hoàn chỉnh (ví dụ: tỉ lệ default theo nhóm hạn mức trong từng tầng rủi ro)
+- [x] Q5: chọn mô hình cuối bằng CV, **đánh giá trên test một lần**; đường recall theo ngân sách X%; so với baseline; trả lời "với ngân sách X% thì bắt được bao nhiêu % ca default"
+- [x] Q5: phân tích lỗi (mô hình bỏ sót nhóm khách nào), permutation importance
+- [x] Slides: phần Q3, Q5
 
 ---
 
@@ -55,20 +55,20 @@
 
 **Phần 3.5 Summary and reflection** (cuối notebook 02 hoặc file riêng, cả nhóm thống nhất)
 - [ ] 3–5 phát hiện chính, nêu rõ phát hiện bất ngờ nhất (cả nhóm họp chọn)
-- [ ] Giới hạn của dữ liệu, phương pháp, phạm vi
-- [ ] Hướng phát triển
+- [x] Giới hạn của dữ liệu, phương pháp, phạm vi
+- [x] Hướng phát triển
 - [ ] **Reflection cá nhân**: mỗi người **tự viết** phần của mình (khó khăn, cách vượt qua, điều học được, cách đã dùng LLM)
 
 **README** — một người ghép, mỗi người viết phần câu hỏi của mình
-- [ ] Thành viên & MSSV, phân công câu hỏi và công việc
-- [ ] Dataset, nguồn, giấy phép, các notebook công khai và điểm khác biệt
+- [x] Thành viên & MSSV, phân công câu hỏi và công việc
+- [x] Dataset, nguồn, giấy phép, các notebook công khai và điểm khác biệt
 - [ ] Danh sách câu hỏi, các phát hiện chính
-- [ ] Cách chạy: tạo môi trường, tải dữ liệu (kể cả dữ liệu ngoài của Q4), thứ tự chạy notebook
+- [x] Cách chạy: tạo môi trường, tải dữ liệu (kể cả dữ liệu ngoài của Q4), thứ tự chạy notebook
 
 **Bàn giao**
 - [ ] `LLM_USAGE.md` đầy đủ (công cụ, đã hỏi gì, đã dùng/sửa câu trả lời thế nào)
 - [ ] *Restart & Run All* cả 3 notebook trên **máy sạch** (tạo lại môi trường từ `environment.yml`)
-- [ ] `slides.pdf` ở thư mục gốc repo
+- [x] `slides.pdf` ở thư mục gốc repo
 - [ ] Tập dượt 15 phút; mỗi người trình bày câu của mình, kể câu chuyện dữ liệu, không đọc code
 - [ ] Luyện Q&A: mỗi người giải thích được code chung trong `src/` và tóm tắt được câu trả lời của 4 câu không phải của mình
 
