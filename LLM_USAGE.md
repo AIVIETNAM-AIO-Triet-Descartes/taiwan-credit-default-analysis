@@ -10,37 +10,73 @@ Mỗi thành viên tự viết phần của mình. Nhật ký chi tiết từng 
 
 | Thành viên | MSSV | Câu phụ trách | Trạng thái phần mô tả |
 | --- | --- | --- | --- |
-| [Phạm Trường Quỳnh](#phạm-trường-quỳnh-24120426) | 24120426 | Q1, Q4 | Chờ Quỳnh tự điền |
-| [Thân Nguyễn Quang Triệu](#thân-nguyễn-quang-triệu-24120475) | 24120475 | Q2, Q6 | Chờ Triệu tự điền |
+| [Phạm Trường Quỳnh](#phạm-trường-quỳnh-24120426) | 24120426 | Q1, Q4 | Có bản nháp, chờ Quỳnh xác nhận |
+| [Thân Nguyễn Quang Triệu](#thân-nguyễn-quang-triệu-24120475) | 24120475 | Q2, Q6 | Có bản nháp, chờ Triệu xác nhận |
 | [Trịnh Vỹ Triết](#trịnh-vỹ-triết-24120474) | 24120474 | Q3, Q5 | Đã điền |
 
 ---
 
 ## Phạm Trường Quỳnh (24120426)
 
-> *Phần này do Quỳnh tự điền theo các mục bên dưới. Nhật ký các lần dùng Codex của Quỳnh (13/11–29/11) đang ở [`docs/llm_usage_log.md`](docs/llm_usage_log.md).*
+> Bản nháp dựa trên [nhật ký chi tiết của Quỳnh](docs/llm_usage_log.md), chờ Quỳnh xác nhận.
 
 ### Công cụ
 
+- **Codex** hỗ trợ phần B, khám phá dữ liệu và hoàn thiện Q1/Q4.
+
 ### Đã dùng vào việc gì
+
+1. **Chuẩn bị quy trình đọc và làm sạch dữ liệu.** Codex hỗ trợ viết mã đọc dữ liệu, đổi tên cột theo tháng, chuyển bảng từ dạng rộng sang khách–tháng, viết kiểm thử và hướng dẫn. Các quy ước giữ ID, giữ giá trị quan sát và nhóm mã nhân khẩu học ngoài mô tả được chốt theo cách làm chung của nhóm.
+2. **Khám phá dữ liệu và đối chiếu nguồn cho Q4.** Codex hỗ trợ viết ô thống kê, vẽ hình, soạn bản nháp nhận xét ở Notebook 01 và tìm sáu báo cáo tháng của FSC. Codex cũng hỗ trợ viết tài liệu và script để tải lại, xác minh đúng bản nguồn.
+3. **Đọc kết quả và chỉnh cách trình bày Q1/Q4.** Codex hỗ trợ đối chiếu số khách, số ca vỡ nợ và khoảng tin cậy, đề xuất câu chữ cho notebook, README và slide. Sau góp ý của Triết, Codex giúp kiểm tra mã `PAY = 1` vào tháng 9 và bổ sung phép thử Q4 theo ngưỡng `PAY ≥ 2`.
 
 ### Một số câu hỏi tiêu biểu
 
+Các câu dưới đây diễn đạt lại yêu cầu trong nhật ký.
+
+- Đổi tên các cột `PAY` theo tháng và chuyển sang bảng khách–tháng thế nào để mỗi quan sát vẫn gắn đúng ID?
+- Có thể dùng chỉ tiêu nào của FSC để đặt dư nợ và tỷ lệ trễ của mẫu UCI cạnh số liệu ngành thẻ?
+- Làm sao giải thích chênh lệch vỡ nợ giữa hai quỹ đạo khi khách có cùng mã tháng 9?
+- Nếu chỉ đếm `PAY ≥ 2`, kết luận Q4 cho tháng 4–9 và tháng 7–8 có đổi không?
+
 ### Cách kiểm chứng và chỉnh sửa
+
+- **Kiểm tra trên dữ liệu thật.** Codex hỗ trợ chạy thử phần đọc và chuyển dạng, đối chiếu ID, số dòng và hàm băm CSV. Quỳnh xem các đoạn nhận xét, đối chiếu số liệu và duyệt nội dung trước khi tích hợp.
+- **Kiểm tra kết quả Q1.** Đối chiếu số khách và số ca vỡ nợ trong từng mã tháng 9, giữ mã −1 và 0 vì đủ mẫu trong cả bốn quỹ đạo. Đọc chênh lệch cùng khoảng tin cậy và đối chiếu với phép thử xếp quỹ đạo bằng tháng 4–8.
+- **Kiểm tra nguồn và độ vững của Q4.** Đối chiếu dòng `Total` trong sáu báo cáo FSC, xác minh hàm băm của các PDF và kiểm tra phép ghép đủ sáu tháng. Sau đọc chéo, Q4 giữ ngưỡng chính `PAY ≥ 1` và báo kết quả `PAY ≥ 2` trong notebook. Quỳnh duyệt cách trình bày slide theo ngưỡng chính để khớp biểu đồ.
 
 ---
 
 ## Thân Nguyễn Quang Triệu (24120475)
 
-> *Phần này do Triệu tự điền theo các mục bên dưới. Nhật ký các lần dùng Google Antigravity (Gemini) của Triệu (12/11, 22/11) đang ở [`docs/llm_usage_log.md`](docs/llm_usage_log.md).*
+> Bản nháp dựa trên [nhật ký chi tiết](docs/llm_usage_log.md) và [ghi chép M3 Triệu viết trong PR #22](https://github.com/AIVIETNAM-AIO-Triet-Descartes/taiwan-credit-default-analysis/blob/f6ac1c5682015a448b7dbf0744ee3d5ba4f80bcb/LLM_USAGE.md), chờ Triệu xác nhận.
 
 ### Công cụ
 
+- **Google Antigravity (Gemini)** hỗ trợ khám phá dữ liệu, chuẩn bị đặc trưng và trình bày Q2/Q6.
+
 ### Đã dùng vào việc gì
+
+1. **Rà và gỡ lỗi các hàm tạo đặc trưng.** Hỏi về cách xử lý sao kê không dương khi tính tỷ lệ trả, lỗi trộn kiểu trong `np.select` và cách giữ chỉ mục khi gán nhóm hành vi trả nợ.
+2. **Khám phá dữ liệu và hoàn thiện Q2.** Nhờ gợi ý cách đối chiếu nguồn, thống kê và vẽ hình cho các cột tiền, nhận diện các mã ngoài mô tả, và tính khoảng tin cậy bootstrap cho chênh lệch tỷ lệ vỡ nợ giữa các nhóm.
+3. **Thiết kế quy trình Q6.** Hỏi cách đưa bước tạo đặc trưng và tiền xử lý vào `Pipeline`, chọn cột theo cửa sổ quan sát, chốt mô hình bằng CV và đọc bootstrap theo cặp, bảng lỗi và độ quan trọng theo hoán vị.
+4. **Trình bày và đọc chéo.** Nhờ gợi ý cấu trúc phần đọc chéo Q3/Q5 và cách trình bày kết quả Q2/Q6 trong notebook, README và slide.
 
 ### Một số câu hỏi tiêu biểu
 
+Các câu dưới đây diễn đạt lại yêu cầu trong nhật ký.
+
+- Vì sao `np.select` báo lỗi khi nhãn nhóm là chuỗi và giá trị mặc định là `NaN`? Làm thế nào để giữ đúng chỉ mục khách?
+- Khi sao kê kỳ trước bằng 0 hoặc âm, nên xử lý mẫu số thế nào trong tỷ lệ trả nợ Q2?
+- Làm sao tính khoảng tin cậy của hiệu tỷ lệ vỡ nợ giữa hai nhóm hành vi trả nợ?
+- Khi chỉ quan sát dữ liệu đến tháng 6, 7 hoặc 8, làm sao để Pipeline chỉ giữ các đặc trưng đã có ở từng mốc?
+- Cách chốt mô hình bằng CV rồi so kết quả giữa các cửa sổ quan sát trên cùng tập test là gì?
+
 ### Cách kiểm chứng và chỉnh sửa
+
+- **Kiểm thử hàm trên CSV thật.** Triệu ghi nhận đã đổi các hàm phân nhóm sang trả về `pd.Series` để giữ chỉ mục, xử lý sao kê không dương trước phép chia và kiểm lại kích thước cùng phân bố nhóm trên 30.000 khách.
+- **Đối chiếu các con số với output.** Triệu ghi nhận đã so lại tỷ lệ vỡ nợ, số ca, kết quả đổi ngưỡng Q2 và khoảng tin cậy với notebook trước khi đưa vào phần chữ.
+- **Tách chọn mô hình và đánh giá.** Theo ghi chép M2/M3, Triệu thu gọn lưới siêu tham số, kiểm tra các cột tháng tương lai và dùng 5-fold CV trên 24.000 khách train. Ở M3, Triệu ghi nhận đã đánh giá mô hình đã chốt trên 6.000 khách test và đối chiếu ROC-AUC, Average Precision, bảng lỗi cùng kết quả hoán vị.
 
 ---
 

@@ -239,7 +239,7 @@ table.refl td:first-child{width:300px;font-weight:700;color:#1C1D21}
 <div class="row fill">
 <div class="box white grow"><p class="mono">ỔN ĐỊNH THEO THỜI GIAN</p><p class="stat sm">92,8<span class="u">%</span></p><p class="bd">khách giữ 1 hành vi (37,7%) hoặc chỉ dao động giữa 2 nhóm (55,1%) qua 5 kỳ</p></div>
 <div class="box rag grow"><p class="mono">ĐỘ VỮNG (D6)</p><p class="stat sm">46,16<span class="u">%</span></p><p class="bd">vỡ nợ khi siết <b>minimal</b> còn &lt; 3% sao kê — gấp 3,14 lần nhóm full</p></div>
-<div class="box ink grow"><p class="mono">BẤT NGỜ</p><p class="stat sm">31,15<span class="u">%</span></p><p class="bdl bd">Nhóm <b>no_bill</b> (không có dư nợ để trả) vỡ nợ còn cao hơn <b>minimal</b> — chứa 795 tài khoản "ngưng hoạt động"</p></div>
+<div class="box ink grow"><p class="mono">BẤT NGỜ</p><p class="stat sm">31,15<span class="u">%</span></p><p class="bdl bd">Trong nhóm <b>no_bill</b>, 299/795 khách có cả sáu sao kê và sáu khoản trả bằng 0 đã vỡ nợ (37,61%). Ở phần còn lại, 139/611 khách vỡ nợ (22,75%).</p></div>
 </div>
 <div class="box warn"><p class="bd">Không có số tiền tối thiểu phải trả và ngày sao kê → tỷ lệ trả nợ là thước đo xấp xỉ</p></div>
 </section>
@@ -409,12 +409,15 @@ table.refl td:first-child{width:300px;font-weight:700;color:#1C1D21}
 </section>
 
 <section id="q6-answer">
-<div class="head"><p class="chip ml">Q6</p><h2 class="title">3 tháng đã hơn quy tắc dùng đủ 6 tháng</h2><p class="hint">Thân Nguyễn Quang Triệu</p></div>
+<div class="head"><p class="chip ml">Q6</p><h2 class="title">Hai tiêu chí cho hai mốc cảnh báo</h2><p class="hint">Thân Nguyễn Quang Triệu · tập test</p></div>
 <div class="row fill">
-<div class="box agent grow"><p class="mono">3 THÁNG (4–6) vs QUY TẮC PAY_9 (6 THÁNG)</p><p class="stat sm">0,720 &gt; 0,693</p><p class="bd">mô hình với 3 tháng đầu đã xếp hạng tốt hơn quy tắc nhìn tháng 9</p></div>
-<div class="box rag grow"><p class="mono">ĐẠT ~90% SỨC PHÂN BIỆT</p><p class="stat sm">5 tháng</p><p class="bd">tháng 4–8 giữ 89,2% phần vượt ngẫu nhiên — sớm hơn 1 kỳ sao kê</p></div>
+<div class="box agent grow"><p class="mono">VƯỢT QUY TẮC PAY_9</p><p class="stat sm">3 tháng</p><p class="bd"><b>0,7114</b> so với <b>0,6762</b> ROC-AUC. Chênh +3,51 điểm % (CI 95% từ +1,62 đến +5,55).</p></div>
+<div class="box rag grow"><p class="mono">GIỮ ÍT NHẤT 90% PHẦN AUC VƯỢT 0,5</p><p class="stat sm">6 tháng</p><p class="bd">Mốc 5 tháng giữ <b>88,29%</b> (CI 95% từ 85,27% đến 91,18%). Theo ước lượng điểm, mốc này còn dưới 90%.</p></div>
 </div>
-<div class="box ph"><p class="mono">CHỜ CẬP NHẬT</p><p class="bd">Kết quả trên tập test, phân tích lỗi và permutation importance của Q6 (milestone 3)</p></div>
+<div class="row">
+<div class="box white grow"><p class="mono">LỖI CẢNH BÁO · 1.200 VÀ 1.203 KHÁCH ĐƯỢC CHỌN</p><p class="bd small">Nhóm không trễ tháng 6, có trễ tháng 9: bỏ sót <b>260/353</b> ca ở mốc 3 tháng, còn <b>69/353</b> ở mốc 6 tháng.</p></div>
+<div class="box ink grow"><p class="mono">MỨC GIẢM ROC-AUC KHI HOÁN VỊ</p><p class="bdl bd small">Ở 6 tháng, <b>PAY_9</b> làm giảm 0,0824. Ở 3 tháng, <b>LIMIT_BAL</b> làm giảm 0,0338, cao nhất trong các cột được thử.</p></div>
+</div>
 </section>
 
 <!-- ======================================================== 3.5 SUMMARY -->
@@ -453,7 +456,7 @@ table.refl td:first-child{width:300px;font-weight:700;color:#1C1D21}
 <thead><tr><th>Thành viên</th><th>Khó khăn &amp; cách vượt qua</th><th>Điều học được</th><th>Cách đã dùng LLM</th></tr></thead>
 <tbody>
 <tr><td>Phạm Trường Quỳnh</td><td>Ở Q1, mình cần so lịch sử trả nợ giữa những khách có cùng mã tháng 9. Mình so riêng trong từng mã và chọn −1 và 0 vì cả bốn quỹ đạo đều đủ mẫu ở hai mã này.</td><td>Mình học được cách chọn nhóm so sánh và đọc kết quả trong đúng phạm vi của nhóm đó.</td><td>Mình lên ý tưởng và tự đối chiếu số liệu. Codex hỗ trợ tìm nguồn FSC, viết một số ô tính toán và dựng biểu đồ. Mình rà nguồn và duyệt các chỉnh sửa.</td></tr>
-<tr><td>Thân Nguyễn Quang Triệu</td><td></td><td></td><td></td></tr>
+<tr><td>Thân Nguyễn Quang Triệu</td><td>Ở Q2, chia <span class="code">PAY_AMT</span> cho sao kê kỳ trước gặp 19.439 cặp khách-tháng có dư nợ ≤ 0; ở Q6, cắt cửa sổ 3–5 tháng rất dễ rò rỉ biến dẫn xuất của tháng sau. Mình tách riêng nhóm <span class="code">no_bill</span> và khóa hậu tố tháng trong <span class="code">Pipeline</span> kèm <span class="code">assert</span> 0 cột rò rỉ.</td><td>Mình học được cách đóng gói biến dẫn xuất vào <span class="code">Pipeline</span> chống leakage, giữ kỷ luật chỉ mở tập test đúng 1 lần và dùng phân tích lỗi để tìm điểm mù của mô hình cảnh báo sớm.</td><td>Mình dùng Gemini như trợ giảng để tìm hiểu lỗi kiểu dữ liệu trong <span class="code">NumPy/pandas</span>, cơ chế <span class="code">FunctionTransformer</span> trong <span class="code">sklearn Pipeline</span>, lý thuyết paired bootstrap và <span class="code">permutation_importance</span>. Mình tự cài đặt, kiểm chứng số liệu và tự viết phần phân tích.</td></tr>
 <tr><td>Trịnh Vỹ Triết</td><td>Lúc đầu mình chưa hiểu rõ khoảng tin cậy (CI) nói lên điều gì, và lúng túng khi chọn cách tính CI cho từng trường hợp. Mình nhờ LLM giảng lại khái niệm rồi đối chiếu từng cách với chính số liệu của Q3, Q5.</td><td>Mình hiểu CI cho biết con số ước lượng chắc chắn đến đâu, và biết khi nào dùng loại nào: Wilson cho một tỷ lệ, bootstrap cho chênh lệch hay recall@10%.</td><td>Mình dùng LLM để giảng lại các khái niệm còn mơ hồ và báo cáo lại các điểm đáng chú ý sau mỗi lần chạy dữ liệu. Từ đó mình tự phân tích và đưa ra nhận xét.</td></tr>
 </tbody>
 </table>

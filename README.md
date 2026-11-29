@@ -191,6 +191,14 @@ Ví dụ, trong số khách cùng mã **−1**, có **180/532** khách nhóm *x�
 
 [Xem bảng, biểu đồ và phương pháp của Q1](notebooks/02_q1_repayment_trajectory.ipynb).
 
+### Q2 · Hành vi trả toàn bộ, trả một phần và gần như không trả
+
+Q2 ghép khoản trả kỳ tháng 5–9/2005 với sao kê kỳ trước, rồi phân nhóm **30.000 khách** theo trung vị của các tỷ lệ tính được khi sao kê kỳ trước dương. Tỷ lệ vỡ nợ tháng 10/2005 là **14,69%** ở nhóm trả đủ (1.164/7.926), **20,53%** ở nhóm trả một phần (1.999/9.739) và **27,77%** ở nhóm gần như không trả (3.035/10.929). So với nhóm trả đủ, hai nhóm sau cao hơn lần lượt **5,84 điểm phần trăm** (CI 95% **4,70–6,94**) và **13,08 điểm phần trăm** (CI 95% **11,98–14,25**).
+
+Thứ tự này giữ ở cả năm kỳ thanh toán. Khi dùng ngưỡng phân tích dưới 3% cho nhóm gần như không trả, **619/1.341 (46,16%)** khách trong nhóm vỡ nợ. Trong nhóm `no_bill`, tỷ lệ chung là **438/1.406 (31,15%)**. Tách nhóm này cho thấy **299/795 (37,61%)** khách có cả sáu sao kê và sáu khoản trả bằng 0 vỡ nợ, so với **139/611 (22,75%)** ở phần còn lại.
+
+[Xem bảng, biểu đồ và phương pháp của Q2](notebooks/02_q2_payment_behavior.ipynb).
+
 ### Q4 · Diễn biến trễ hạn và dư nợ trong mẫu UCI và toàn ngành thẻ
 
 Q4 ghép dữ liệu theo **sáu tháng từ tháng 4 đến tháng 9/2005**. Mỗi tháng, UCI cho biết tỷ lệ trễ hạn và dư nợ sao kê trung bình của **30.000 khách trong mẫu**. FSC công bố **tổng dư nợ xoay vòng toàn ngành thẻ tín dụng Đài Loan**. Phép ghép giữ đủ sáu tháng, với **0 tháng lệch** giữa hai nguồn.
@@ -220,6 +228,16 @@ Trên tập test, gọi 600 khách theo mô hình bắt được **31,7%** số 
 Phân tích lỗi cho thấy ở ngân sách 10%, mô hình chỉ chọn khách đang trễ ở tháng 9, và `PAY_9` là tín hiệu mạnh nhất đối với recall@10%. Vì vậy **667 ca vỡ nợ ở khách không ghi nhận trễ ở tháng 9** (`PAY_9 ≤ 0`; 667/906 = 73,6% số ca bị bỏ sót) không được gọi.
 
 [Xem bảng, biểu đồ và phương pháp của Q5](notebooks/03_q5_call_budget.ipynb).
+
+### Q6 · Cảnh báo sớm rủi ro vỡ nợ theo số tháng quan sát
+
+Q6 dùng dữ liệu từ tháng 4 đến hết tháng 6, 7, 8 hoặc 9/2005 để xếp hạng rủi ro vỡ nợ tháng 10. Mỗi cửa sổ chọn mô hình bằng 5-fold CV trên **24.000 khách train** và đánh giá trên **6.000 khách test, trong đó có 1.327 ca vỡ nợ**. ROC-AUC trên test theo bốn cửa sổ là **0,7114, 0,7284, 0,7478 và 0,7807**. Average Precision (AP) lần lượt là **0,4552, 0,4747, 0,4998 và 0,5535**.
+
+**3 tháng** là mốc sớm nhất đã thử vượt quy tắc `PAY_9` (**0,7114 so với 0,6762**, chênh **+3,51 điểm phần trăm AUC**, CI 95% theo cặp **+1,62 đến +5,55**). **6 tháng** là mốc đầu tiên đạt tiêu chí giữ ít nhất 90% phần ROC-AUC vượt mức ngẫu nhiên 0,5 theo ước lượng điểm. Mốc 5 tháng giữ **88,29%** trên test (CI 95% **85,27–91,18%**).
+
+Ở ngưỡng danh sách khoảng 20%, hai mô hình 3 và 6 tháng lần lượt chọn **1.200 và 1.203 khách** do giữ đồng điểm ở ngưỡng. Với nhóm không ghi nhận trễ tháng 6 và có trễ tháng 9, tỷ lệ bỏ sót giảm từ **260/353 (73,65%)** xuống **69/353 (19,55%)**. Xáo trộn `PAY_9` ở mốc 6 tháng làm ROC-AUC giảm **0,0824**. Ở mốc 3 tháng, `LIMIT_BAL` có mức giảm cao nhất **0,0338** và phân tích giả định hạn mức đã được ghi nhận vào lúc dự báo.
+
+[Xem bảng, biểu đồ và phương pháp của Q6](notebooks/03_q6_early_warning.ipynb).
 
 ## Bộ xử lý dữ liệu chung
 
