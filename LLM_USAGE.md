@@ -198,3 +198,18 @@ Tài liệu này ghi lại các lần sử dụng công cụ AI/LLM đáng kể 
   dẫn bản đọc chéo của Vỹ Triết làm bằng chứng. Mục R10 ghi theo
   xác nhận của Quỳnh rằng có thể giải thích phương pháp và kết quả.
   Codex chạy lại Q1 và Q4 trong kernel riêng để kiểm tra phần chữ.
+
+## 2026-11-29 — Hoàn thiện slide Q1 và Q4 cho bản nộp M3
+
+- Công cụ: Codex.
+- Yêu cầu: rà các slide Q1, Q4 và phần tổng kết liên quan. Sau khi
+  duyệt kế hoạch, chỉnh sáu trang đã chốt, xuất PDF nháp và trình
+  bản trước/sau để duyệt.
+- Cách dùng: Quỳnh duyệt phạm vi và nội dung theo kế hoạch từng
+  trang. Codex đối chiếu số liệu với notebook, chỉnh HTML trên
+  nhánh cá nhân và dùng Chrome qua Playwright để xuất PDF nháp.
+  Kết quả dùng các số liệu và biểu đồ đã có trong notebook.
+- Kiểm chứng: Codex kiểm tra trực quan sáu trang đã chỉnh, đối chiếu
+  nội dung PDF với notebook và so ảnh từng trang với bản gốc xuất
+  cùng thiết lập. PDF có 26 trang, trong đó 20 trang giống bản gốc.
+  Bản chỉnh và danh sách file được trình Quỳnh xem trước khi commit.

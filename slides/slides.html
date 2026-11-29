@@ -153,18 +153,18 @@ table.refl td:first-child{width:300px;font-weight:700;color:#1C1D21}
 <!-- ======================================================== Q1 -->
 <section id="q1-question">
 <div class="head"><p class="chip nonml">Q1</p><h2 class="title">Quỹ đạo trả nợ 6 tháng</h2><p class="hint">Phạm Trường Quỳnh</p></div>
-<div class="box rag"><p class="mono">CÂU HỎI</p><p class="bt">Hai khách có cùng mã trả nợ tháng 9 — lịch sử 6 tháng có làm tỷ lệ vỡ nợ tháng 10 khác nhau?</p></div>
+<div class="box rag"><p class="mono">CÂU HỎI</p><p class="bt">Trong cùng một mã trả nợ tháng 9, tỷ lệ vỡ nợ tháng 10 khác nhau thế nào giữa bốn nhóm lịch sử trả nợ?</p></div>
 <div class="row fill">
 <div class="box plat grow"><p class="mono">4 QUỸ ĐẠO</p>
 <ul class="bl">
-<li>Đếm số tháng trễ (PAY ≥ 1) ở tháng 4–6 và 7–9</li>
+<li>Đếm số tháng trễ (PAY ≥ 1) ở hai đoạn tháng 4–6 và 7–9/2005</li>
 <li><b>Cải thiện</b> · <b>Xấu đi</b> · <b>Ổn định tốt</b> · <b>Ổn định xấu</b></li>
 </ul></div>
 <div class="box white grow"><p class="mono">CÁCH SO SÁNH</p>
 <ul class="bl">
-<li>Chỉ so khách có <b>cùng mã tháng 9</b> (−1 và 0)</li>
-<li>Mốc: nhóm <b>ổn định tốt</b> của chính mã đó</li>
-<li>20.423 khách, cả 4 nhóm đủ mẫu</li>
+<li><b>20.423 khách</b> thuộc hai mã tháng 9 là −1 và 0</li>
+<li>Trong từng mã, cả bốn quỹ đạo đều đủ mẫu</li>
+<li>Lấy nhóm <b>ổn định tốt</b> của chính mã đó làm mốc</li>
 </ul></div>
 <div class="box white grow"><p class="mono">TIÊU CHÍ</p>
 <ul class="bl">
@@ -184,12 +184,22 @@ table.refl td:first-child{width:300px;font-weight:700;color:#1C1D21}
 <section id="q1-answer">
 <div class="head"><p class="chip nonml">Q1</p><h2 class="title">Lịch sử trả nợ vẫn quan trọng</h2><p class="hint">Phạm Trường Quỳnh</p></div>
 <div class="grid2">
-<div class="box rag"><p class="mono">MÃ THÁNG 9 = −1 · XẤU ĐI vs ỔN ĐỊNH TỐT</p><p class="stat">+20,08<span class="u">điểm %</span></p><p class="bd">33,83% so với 13,76% · CI 95%: 15,94 → 24,04</p></div>
-<div class="box rag"><p class="mono">MÃ THÁNG 9 = 0 · XẤU ĐI vs ỔN ĐỊNH TỐT</p><p class="stat">+12,51<span class="u">điểm %</span></p><p class="bd">CI 95%: 8,59 → 16,51</p></div>
+<div class="box rag">
+<p class="mono">MÃ THÁNG 9 = −1 · XẤU ĐI SO VỚI ỔN ĐỊNH TỐT</p>
+<p class="stat">+20,08<span class="u">điểm %</span></p>
+<p class="bd">33,83% (180/532) so với 13,76% (653/4.746)</p>
+<p class="bd small">CI 95% của chênh lệch từ 15,94 đến 24,04 điểm %</p>
+</div>
+<div class="box rag">
+<p class="mono">MÃ THÁNG 9 = 0 · XẤU ĐI SO VỚI ỔN ĐỊNH TỐT</p>
+<p class="stat">+12,51<span class="u">điểm %</span></p>
+<p class="bd">23,18% (105/453) so với 10,67% (1.334/12.504)</p>
+<p class="bd small">CI 95% của chênh lệch từ 8,59 đến 16,51 điểm %</p>
+</div>
 </div>
 <div class="row fill">
-<div class="box white grow"><p class="mono">Ý NGHĨA</p><p class="bd">Khi rà hồ sơ khách cùng mã tháng 9, nên đọc thêm lịch sử 6 tháng để ưu tiên nhóm từng trễ hạn.</p></div>
-<div class="box warn grow"><p class="mono">GIỚI HẠN</p><p class="bd">Dữ liệu quan sát, một ngân hàng · chỉ kết luận cho mã −1 và 0 · tháng 9 vừa dùng để chia tầng vừa nằm trong quỹ đạo (đã thử D6).</p></div>
+<div class="box white grow"><p class="mono">Ý NGHĨA</p><p class="bd">Khi rà hồ sơ khách cùng mã tháng 9, nên xem thêm quỹ đạo trả nợ để chọn hồ sơ cần xem kỹ hơn.</p></div>
+<div class="box warn grow"><p class="mono">GIỚI HẠN</p><p class="bd">Kết quả dựa trên dữ liệu quan sát của một ngân hàng và giới hạn ở mã −1 và 0. Khi chỉ dùng tháng 4–8 để xếp quỹ đạo, cả bốn phép so đủ mẫu vẫn cùng hướng.</p></div>
 </div>
 </section>
 
@@ -284,24 +294,27 @@ table.refl td:first-child{width:300px;font-weight:700;color:#1C1D21}
 <ul class="bl"><li>Tỷ lệ khách trễ hạn (PAY &gt; 0)</li><li>Dư nợ sao kê trung bình (NT$)</li></ul></div>
 <div class="box plat grow"><p class="mono">FSC · TOÀN NGÀNH</p>
 <ul class="bl"><li>Tổng dư nợ xoay vòng (nghìn NT$)</li><li>6 báo cáo tháng, dòng Total</li></ul></div>
-<div class="box white grow"><p class="mono">GHÉP DỮ LIỆU (D1)</p><p class="stat sm">6 = 6</p><p class="bd small">tháng UCI ghép một-một với tháng FSC, 0 tháng lệch · D2 chuỗi theo tháng</p></div>
+<div class="box white grow"><p class="mono">GHÉP DỮ LIỆU (D1)</p><p class="bts">Ghép đủ 6/6 tháng</p><p class="bd small">Ghép một-một theo tháng, 0 kỳ thiếu ở mỗi nguồn.</p></div>
 </div>
 </section>
 
 <section id="q4-chart">
 <div class="head"><p class="chip nonml">Q4</p><h2 class="title">Từ tháng 4 đến tháng 9, cả ba chỉ tiêu đều tăng</h2><p class="hint">Phạm Trường Quỳnh</p></div>
 <div class="row fill">
-<div class="fig grow"><img src="figures/q4_series_2.png" alt="Thay đổi tương đối so với tháng 4"></div>
+<div class="stack grow">
+<div class="fig fill"><img src="figures/q4_series_2.png" alt="Thay đổi tương đối so với tháng 4"></div>
+<p class="cap">Mỗi chuỗi lấy giá trị tháng 4 của chính nó bằng 100.</p>
+</div>
 <div class="stack" style="width:520px">
-<div class="box rag"><p class="mono">TỶ LỆ TRỄ HẠN · 4 → 9</p><p class="stat sm">+12,46<span class="u">điểm %</span></p><p class="bd small">CI 95%: 11,96 → 12,96</p></div>
-<div class="box white"><p class="mono">SAO KÊ TRUNG BÌNH</p><p class="stat sm">+12.352<span class="u">NT$</span></p></div>
-<div class="box white"><p class="mono">DƯ NỢ XOAY VÒNG FSC</p><p class="stat sm">+14,67<span class="u">tỷ NT$</span></p></div>
+<div class="box rag"><p class="mono">TỶ LỆ TRỄ HẠN · 4 → 9</p><p class="stat sm">+12,46<span class="u">điểm %</span></p><p class="bd small">CI 95% từ 11,96 đến 12,96 điểm %</p></div>
+<div class="box white"><p class="mono">SAO KÊ TRUNG BÌNH</p><p class="stat sm">+12.352<span class="u">NT$/khách</span></p><p class="bd small">CI 95% từ 11.854 đến 12.854 NT$/khách</p></div>
+<div class="box white"><p class="mono">DƯ NỢ XOAY VÒNG TOÀN NGÀNH</p><p class="stat sm">+14,67<span class="u">tỷ NT$</span></p><p class="bd small">FSC Đài Loan, dòng <span class="code">Total</span> trong sáu báo cáo tháng</p></div>
 </div>
 </div>
 </section>
 
 <section id="q4-answer">
-<div class="head"><p class="chip nonml">Q4</p><h2 class="title">Tháng 7 → 8: hai nguồn đi ngược chiều</h2><p class="hint">Phạm Trường Quỳnh</p></div>
+<div class="head"><p class="chip nonml">Q4</p><h2 class="title">Tháng 7–8, trễ hạn trong mẫu tăng, dư nợ xoay vòng FSC giảm</h2><p class="hint">Phạm Trường Quỳnh</p></div>
 <div class="row fill">
 <div class="box white grow"><p class="mono">QUAN SÁT</p>
 <ul class="bl">
@@ -403,7 +416,7 @@ table.refl td:first-child{width:300px;font-weight:700;color:#1C1D21}
 <section id="findings">
 <div class="head"><p class="chip">3.5</p><h2 class="title">Phát hiện chính</h2><p class="hint">Nhóm chốt 3–5 ý · đánh dấu ý bất ngờ nhất</p></div>
 <div class="grid2 fill">
-<div class="box rag"><p class="mono">LỊCH SỬ TRẢ NỢ (Q1, Q2)</p><p class="bd">Cùng trạng thái tháng 9, khách từng trễ hạn vẫn vỡ nợ nhiều hơn tới <b>20 điểm %</b>; trả dưới 5% sao kê → vỡ nợ gấp <b>1,9 lần</b> trả đủ.</p></div>
+<div class="box rag"><p class="mono">LỊCH SỬ TRẢ NỢ (Q1, Q2)</p><p class="bd">Trong cùng mã tháng 9 là −1, nhóm xấu đi có tỷ lệ vỡ nợ tháng 10 cao hơn nhóm ổn định tốt <b>20,08 điểm phần trăm</b>.</p><p class="bd">Trả dưới 5% sao kê → vỡ nợ gấp <b>1,9 lần</b> trả đủ.</p></div>
 <div class="box rag"><p class="mono">HẠN MỨC (Q3)</p><p class="bd">Khoảng cách theo hạn mức giảm từ <b>17,8</b> còn <b>7,6 điểm %</b> khi so cùng tầng rủi ro; với khách trễ 3–6 tháng, hạn mức không còn phân biệt rủi ro.</p></div>
 <div class="box agent"><p class="mono">DỰ BÁO (Q5, Q6)</p><p class="bd">Trạng thái tháng gần nhất là tín hiệu mạnh nhất; mô hình chỉ hơn quy tắc đơn giản khi ngân sách gọi ≥ 20%, nhưng 3 tháng dữ liệu đã đủ hơn quy tắc 6 tháng.</p></div>
 <div class="box ink"><p class="mono">BẤT NGỜ NHẤT (ĐỀ XUẤT)</p><p class="bd">Hơn <b style="color:#F2F1EC">1/3 số ca vỡ nợ (35%)</b> đến từ khách <b style="color:#F2F1EC">chưa từng trễ hạn</b> trong 6 tháng — nhóm mà quy tắc và mô hình ở ngân sách nhỏ đều bỏ sót.</p></div>
