@@ -90,36 +90,36 @@ Các quyết định này ảnh hưởng mọi câu hỏi, nên phải thống n
 
 **Ưu tiên cao nhất:** `data.py` là nền cho mọi người, cần xong trong **2–3 ngày đầu**.
 
-- [ ] `src/config.py`: hoàn thiện `PAY_STATUS_COLS` (sau khi đổi tên), `EDUCATION_MAP`, `MARRIAGE_MAP` theo quyết định của nhóm
-- [ ] `src/data.py`:
-  - [ ] `load_raw()` → trả về DataFrame 30.000 × 25
-  - [ ] `rename_columns()` → đúng quy ước đã chốt
-  - [ ] `recode_categories()` → không còn mã ngoài mô tả
-  - [ ] `log_step()` → in "tên bước: trước → sau (chênh lệch)" và trả lại số dòng
-  - [ ] `load_clean()` → gọi lần lượt các hàm trên, có log số dòng
-- [ ] `src/reshape.py`: `to_long()` và `add_month_order()`; kiểm tra bản long có 30.000 × 6 dòng cho mỗi nhóm cột
-- [ ] Notebook 01, mục **3.1.4 Collection method**: cách thu thập, tổng thể, thời gian, giới hạn/thiên lệch đã biết
-- [ ] **Q4:** tìm nguồn dữ liệu vĩ mô Đài Loan theo tháng (4–9/2005) và chấm sơ bộ tiêu chuẩn E1–E2 trong ANALYSIS.md. Báo nhóm cuối tuần: **có nguồn / không có nguồn** (nếu không, nhóm chọn câu thay thế ngay đầu milestone 2)
+- [x] `src/config.py`: hoàn thiện `PAY_STATUS_COLS` (sau khi đổi tên), `EDUCATION_MAP`, `MARRIAGE_MAP` theo quyết định của nhóm
+- [x] `src/data.py`:
+  - [x] `load_raw()` → trả về DataFrame 30.000 × 25
+  - [x] `rename_columns()` → đúng quy ước đã chốt
+  - [x] `recode_categories()` → không còn mã ngoài mô tả
+  - [x] `log_step()` → in "tên bước: trước → sau (chênh lệch)" và trả lại số dòng
+  - [x] `load_clean()` → gọi lần lượt các hàm trên, có log số dòng
+- [x] `src/reshape.py`: `to_long()` và `add_month_order()`; kiểm tra bản long có 30.000 × 6 dòng cho mỗi nhóm cột
+- [x] Notebook 01, mục **3.1.4 Collection method**: cách thu thập, tổng thể, thời gian, giới hạn/thiên lệch đã biết
+- [x] **Q4:** tìm nguồn dữ liệu vĩ mô Đài Loan theo tháng (4–9/2005) và chấm sơ bộ tiêu chuẩn E1–E2 trong ANALYSIS.md. Báo nhóm cuối tuần: **có nguồn / không có nguồn** (nếu không, nhóm chọn câu thay thế ngay đầu milestone 2)
 
 ## TV2 — `features.py` · 3.1 Subject & Source
 
-- [ ] `src/features.py` (dùng dữ liệu từ `load_clean()`; nếu TV1 chưa xong, tạm đọc CSV trực tiếp để thử):
-  - [ ] `utilization_ratio()`
-  - [ ] `payment_ratio()` — ghi rõ trong docstring: `PAY_AMT` tháng nào ghép với `BILL_AMT` tháng nào, và xử lý dư nợ ≤ 0 ra sao
-  - [ ] `payment_behavior_group()` — ngưỡng chỉ để tham số, **chưa cần chốt** (chốt ở B0 của Q2)
-  - [ ] `repayment_trajectory()` — chỉ dựng khung tham số, TV1 sẽ chốt định nghĩa ở B0 của Q1
-- [ ] Notebook 01, mục **3.1.1 Subject** và **3.1.2 Source** (nền tảng, URL đầy đủ, tác giả/tổ chức, ngày công bố, phiên bản Kaggle vs UCI)
+- [x] `src/features.py` (dùng dữ liệu từ `load_clean()`; nếu TV1 chưa xong, tạm đọc CSV trực tiếp để thử):
+  - [x] `utilization_ratio()`
+  - [x] `payment_ratio()` — ghi rõ trong docstring: `PAY_AMT` tháng nào ghép với `BILL_AMT` tháng nào, và xử lý dư nợ ≤ 0 ra sao
+  - [x] `payment_behavior_group()` — ngưỡng chỉ để tham số, **chưa cần chốt** (chốt ở B0 của Q2)
+  - [x] `repayment_trajectory()` — chỉ dựng khung tham số, TV1 sẽ chốt định nghĩa ở B0 của Q1
+- [x] Notebook 01, mục **3.1.1 Subject** và **3.1.2 Source** (nền tảng, URL đầy đủ, tác giả/tổ chức, ngày công bố, phiên bản Kaggle vs UCI)
 
 ## TV3 — `stats.py`, `plotting.py` · 3.1 License & Motivation · README
 
-- [ ] `src/stats.py`:
-  - [ ] `default_rate_by_group()` → bảng: nhóm, số khách, số default, tỉ lệ
-  - [ ] `bootstrap_ci()` → có tham số `random_state`
-  - [ ] `proportion_ci()` → CI cho tỉ lệ (Wilson)
-  - [ ] `stratified_rate_table()` → tỉ lệ theo nhóm trong từng tầng (cho D4)
-- [ ] `src/plotting.py`: `set_style()`, `plot_rate_by_group()` (có error bar từ CI)
-- [ ] Notebook 01, mục **3.1.3 License** và **3.1.5 Motivation** (motivation: cả nhóm góp ý, TV3 viết)
-- [ ] README, mục *Các phân tích công khai đã có*: 3–5 notebook Kaggle nổi bật, mỗi notebook một dòng tóm tắt hướng tiếp cận
+- [x] `src/stats.py`:
+  - [x] `default_rate_by_group()` → bảng: nhóm, số khách, số default, tỉ lệ
+  - [x] `bootstrap_ci()` → có tham số `random_state`
+  - [x] `proportion_ci()` → CI cho tỉ lệ (Wilson)
+  - [x] `stratified_rate_table()` → tỉ lệ theo nhóm trong từng tầng (cho D4)
+- [x] `src/plotting.py`: `set_style()`, `plot_rate_by_group()` (có error bar từ CI)
+- [x] Notebook 01, mục **3.1.3 License** và **3.1.5 Motivation** (motivation: cả nhóm góp ý, TV3 viết)
+- [x] README, mục *Các phân tích công khai đã có*: 3–5 notebook Kaggle nổi bật, mỗi notebook một dòng tóm tắt hướng tiếp cận
 
 ---
 
@@ -140,10 +140,10 @@ Nếu khám phá dữ liệu cho thấy cần đổi quy tắc làm sạch chung
 
 ## Tiêu chí hoàn thành milestone 1
 
-- [ ] `from src import data, reshape, features, stats, plotting` chạy không lỗi; các hàm của milestone 1 không còn `NotImplementedError`
-- [ ] Mỗi hàm có docstring và đã được thử trong một ô kiểm tra nhanh (shape, giá trị nằm trong khoảng hợp lý)
-- [ ] Mục 3.1 trong notebook 01 trả lời đủ 5 ý: Subject, Source, License, Collection method, Motivation
-- [ ] Mục 3.2 hoàn chỉnh, có tóm tắt cuối và kế hoạch tiền xử lý
-- [ ] README có danh sách notebook Kaggle liên quan
-- [ ] Đã biết Q4 có nguồn dữ liệu ngoài hay không
+- [x] `from src import data, reshape, features, stats, plotting` chạy không lỗi; các hàm của milestone 1 không còn `NotImplementedError`
+- [x] Mỗi hàm có docstring và đã được thử trong một ô kiểm tra nhanh (shape, giá trị nằm trong khoảng hợp lý)
+- [x] Mục 3.1 trong notebook 01 trả lời đủ 5 ý: Subject, Source, License, Collection method, Motivation
+- [x] Mục 3.2 hoàn chỉnh, có tóm tắt cuối và kế hoạch tiền xử lý
+- [x] README có danh sách notebook Kaggle liên quan
+- [x] Đã biết Q4 có nguồn dữ liệu ngoài hay không
 - [ ] Mọi code đã merge vào nhánh chính qua PR có review; `LLM_USAGE.md` đã cập nhật
