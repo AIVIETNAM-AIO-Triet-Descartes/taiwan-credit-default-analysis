@@ -55,3 +55,33 @@ def plot_rate_by_group(rate_table, group_col, title, xlabel, ax=None, overall_ra
     ax.set_ylim(bottom=0)
     ax.legend()
     return ax
+
+
+def plot_rate_bars(rate_table, group_col, title, xlabel, ax=None, overall_rate=None,
+                   color=MAIN_COLOR, show_n=True, legend_loc="upper left"):
+    """Như plot_rate_by_group nhưng ghi số trên mỗi cột: tỉ lệ (%) và số khách n.
+
+    Dùng cho các biểu đồ ở phần phân tích mở rộng, để người đọc thấy ngay cả
+    mức rủi ro lẫn quy mô nhóm (nhóm nhỏ thì CI rộng). Trả về ax.
+    """
+    if ax is None:
+        _, ax = plt.subplots()
+    x = rate_table[group_col].astype(str).tolist()
+    rate = (rate_table["rate"] * 100).to_numpy()
+    lower = (rate_table["ci_lower"] * 100).to_numpy()
+    upper = (rate_table["ci_upper"] * 100).to_numpy()
+    ax.bar(x, rate, yerr=[rate - lower, upper - rate], capsize=4, color=color,
+           label="Tỉ lệ default (CI 95%)")
+    for i, (r, hi, n) in enumerate(zip(rate, upper, rate_table["n"])):
+        text = f"{r:.1f}%" + (f"\nn={int(n):,}".replace(",", ".") if show_n else "")
+        ax.annotate(text, (i, hi), textcoords="offset points", xytext=(0, 4),
+                    ha="center", va="bottom", fontsize=9)
+    if overall_rate is not None:
+        ax.axhline(overall_rate * 100, color=ACCENT_COLOR, linestyle="--",
+                   label=f"Toàn bộ dữ liệu: {overall_rate * 100:.1f}%")
+    ax.set_title(title)
+    ax.set_xlabel(xlabel)
+    ax.set_ylabel("Tỉ lệ default (%)")
+    ax.set_ylim(0, max(upper.max() * 1.22, 10))
+    ax.legend(loc=legend_loc)
+    return ax

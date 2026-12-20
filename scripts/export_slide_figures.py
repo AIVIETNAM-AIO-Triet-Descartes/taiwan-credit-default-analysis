@@ -27,6 +27,20 @@ FIGURES = [
     ("03_q5_call_budget.ipynb", "q5m3-errors", "q5_errors"),
     ("03_q5_call_budget.ipynb", "q5m3-importance", "q5_importance"),
     ("03_q6_early_warning.ipynb", "q6_b3_plot_code", "q6_auc_by_months"),
+    # Phân tích mở rộng (Qx.E) dùng cho các slide "→ Hành động"
+    ("02_q1_repayment_trajectory.ipynb", "q1-ext-e1", "q1_ext_recency"),
+    ("02_q1_repayment_trajectory.ipynb", "q1-ext-e3", "q1_ext_transition"),
+    ("02_q2_payment_behavior.ipynb", "q2-ext-e1", "q2_ext_ratio"),
+    ("02_q2_payment_behavior.ipynb", "q2-ext-e2", "q2_ext_regularity"),
+    ("02_q3_limit_vs_risk.ipynb", "q3-ext-e2", "q3_ext_util"),
+    ("02_q3_limit_vs_risk.ipynb", "q3-ext-e3", "q3_ext_exposure"),
+    ("02_q4_macro_context.ipynb", "q4-ext-e1", "q4_ext_flow"),
+    ("02_q4_macro_context.ipynb", "q4-ext-e2", "q4_ext_code1"),
+    ("03_q5_call_budget.ipynb", "q5-ext-e2", "q5_ext_breakeven"),
+    ("03_q5_call_budget.ipynb", "q5-ext-e3", "q5_ext_calibration"),
+    ("03_q5_call_budget.ipynb", "q5-ext-e4", "q5_ext_overlap"),
+    ("03_q6_early_warning.ipynb", "q6-ext-e1", "q6_ext_recall"),
+    ("03_q6_early_warning.ipynb", "q6-ext-e3", "q6_ext_leadtime"),
 ]
 
 

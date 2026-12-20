@@ -251,6 +251,21 @@ Q6 dùng dữ liệu từ tháng 4 đến hết tháng 6, 7, 8 hoặc 9/2005 đ�
 
 [Xem bảng, biểu đồ và phương pháp của Q6](notebooks/03_q6_early_warning.ipynb).
 
+### Phân tích mở rộng và kế hoạch hành động (mục Qx.E trong từng notebook)
+
+Mỗi notebook câu hỏi có thêm mục **Qx.E** gồm các câu hỏi phụ, biểu đồ, nhận xét *Insight → Hành động đề xuất* và bảng kế hoạch hành động. Các con số then chốt:
+
+| Câu | Câu hỏi phụ chính | Con số then chốt | Hành động đề xuất |
+|---|---|---|---|
+| Q1 | Rủi ro thay đổi thế nào theo thời gian kể từ lần trễ cuối, chuỗi trễ liên tiếp, khả năng hồi phục | Tháng trễ đầu tiên: 13,8% → 39,7%; vừa hồi phục vẫn 35,7%; trễ ≥ 3 tháng chỉ 10,4% tự hồi phục mỗi tháng | Liên hệ nhẹ từ tháng trễ đầu; giữ cờ theo dõi ≥ 3 tháng sau khi hồi phục |
+| Q2 | Mức trả bao nhiêu thì rủi ro giảm; số kỳ trả 0 đồng; hành vi trả kết hợp trạng thái trễ | Trả 0 đồng tháng 9: 52,5% vỡ nợ, chứa 17,6% số ca; 1 kỳ trả 0 đồng: 15,7% → 36,0% | Cảnh báo ngay khi trả 0 đồng; khuyến khích trích nợ tự động |
+| Q3 | Mức dùng hạn mức trong từng tầng; tiền chịu rủi ro theo ô hạn mức × tầng | Tầng 0 dùng > 100% hạn mức: 17,7% so với 8,2%; tầng 3–6 tháng hạn mức > 50k chứa 29,6% dư nợ vỡ nợ | Ngưỡng rà soát khi dùng ≥ 90% hạn mức; rà soát hạn mức nhóm trễ nặng trước |
+| Q4 | Dòng vào/ra trễ hạn; rủi ro của mã 1; nguồn tăng dư nợ | Tháng 9: +2.380 khách trễ theo `PAY ≥ 1` nhưng −1.280 theo `PAY ≥ 2`; mã 1: 33,9%; 85,3% phần tăng dư nợ từ khách chưa từng trễ | Theo dõi dòng vào/ra; tầng cảnh báo riêng cho mã 1 |
+| Q5 | Precision theo ngân sách; ngưỡng hòa vốn theo chi phí; hiệu chỉnh điểm; trùng lặp với quy tắc | 70% cuộc gọi trúng ở 10%; điểm ≥ 60% gồm 21,5% khách nhưng 52,6% số ca; hai danh sách 10% trùng 92% | Xếp kênh liên hệ theo điểm; ngân sách ≤ 10% dùng quy tắc `PAY_9` là đủ |
+| Q6 | Recall theo ngân sách cho từng cửa sổ; độ ổn định danh sách; thời gian báo trước | Danh sách top 20% từ cuối T6 bắt 41% số ca sớm ~4 tháng; trùng 62% với danh sách cuối T9; 39% số ca không bao giờ được cảnh báo | Lập danh sách từ cuối tháng thứ 3, chấm lại mỗi tháng |
+
+Các con số là quan hệ trong mẫu năm 2005, chưa phải hiệu quả của can thiệp. Ngưỡng chi phí ở Q5.E2 là kịch bản minh họa.
+
 ## Bộ xử lý dữ liệu chung
 
 Xem [hướng dẫn phần B](docs/member_docs/quynh/DATA_WORKFLOW.md) để dùng `load_clean()`, quy ước

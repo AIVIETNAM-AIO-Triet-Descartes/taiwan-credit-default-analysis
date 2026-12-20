@@ -166,12 +166,6 @@ table.refl td:first-child{width:300px;font-weight:700;color:#1C1D21}
 <li>Trong từng mã, cả bốn quỹ đạo đều đủ mẫu</li>
 <li>Lấy nhóm <b>ổn định tốt</b> của chính mã đó làm mốc</li>
 </ul></div>
-<div class="box white grow"><p class="mono">TIÊU CHÍ</p>
-<ul class="bl">
-<li>D2 chuyển dạng khách–tháng</li>
-<li>D3 tạo quỹ đạo · D4 so trong tầng</li>
-<li>D5 CI · D6 thử lại với tháng 4–8</li>
-</ul></div>
 </div>
 </section>
 
@@ -203,6 +197,23 @@ table.refl td:first-child{width:300px;font-weight:700;color:#1C1D21}
 </div>
 </section>
 
+<section id="q1-action">
+<div class="head"><p class="chip nonml">Q1 → HĐ</p><h2 class="title">Theo dõi theo thời gian từ lần trễ cuối</h2><p class="hint">Phạm Trường Quỳnh · Q1.E</p></div>
+<div class="row fill">
+<div class="stack grow">
+<div class="fig fill"><img src="figures/q1_ext_recency.png" alt="Tỷ lệ vỡ nợ theo lần trễ gần nhất"></div>
+<div class="fig fill"><img src="figures/q1_ext_transition.png" alt="Ma trận chuyển trạng thái"></div>
+</div>
+<div class="stack" style="width:520px">
+<div class="box rag"><p class="mono">THÁNG TRỄ ĐẦU TIÊN</p><p class="stat sm">13,8 → 39,7<span class="u">%</span></p><p class="bd small">Rủi ro nhảy mạnh nhất → <b>liên hệ nhẹ ngay</b></p></div>
+<div class="box white"><p class="mono">VỪA HỒI PHỤC (TRỄ T8, KHÔNG T9)</p><p class="stat sm">35,7<span class="u">%</span></p><p class="bd small">Vẫn cao hơn mức chung → <b>giữ cờ theo dõi ≥ 3 tháng</b></p></div>
+<div class="box ink fill"><p class="mono">ĐANG TRỄ ≥ 3 THÁNG</p><p class="stat sm" style="color:#F2F1EC">10,4<span class="u">%</span></p><p class="bd small bdl">tự hồi phục mỗi tháng → <b>chuyển thu nợ, tái cơ cấu</b></p></div>
+</div>
+</div>
+</section>
+
+
+
 <!-- ======================================================== Q2 -->
 <section id="q2-question">
 <div class="head"><p class="chip nonml">Q2</p><h2 class="title">Trả toàn bộ · một phần · gần như không trả</h2><p class="hint">Thân Nguyễn Quang Triệu</p></div>
@@ -215,12 +226,6 @@ table.refl td:first-child{width:300px;font-weight:700;color:#1C1D21}
 <li><b>minimal</b> &lt; 5% · <b>no_bill</b> dư nợ kỳ trước ≤ 0</li>
 <li>Xếp theo trung vị 5 kỳ của từng khách</li>
 </ul></div>
-<div class="box white grow"><p class="mono">TIÊU CHÍ</p>
-<ul class="bl">
-<li>D2 dữ liệu theo tháng · D3 tỷ lệ trả nợ</li>
-<li>D5 CI Wilson, bootstrap</li>
-<li>D6 đổi ngưỡng (95%, 10%) và (100%, 3%)</li>
-</ul></div>
 </div>
 </section>
 
@@ -228,9 +233,9 @@ table.refl td:first-child{width:300px;font-weight:700;color:#1C1D21}
 <div class="head"><p class="chip nonml">Q2</p><h2 class="title">Rủi ro tăng bậc thang theo mức trả nợ</h2><p class="hint">Thân Nguyễn Quang Triệu</p></div>
 <div class="fig fill"><img src="figures/q2_payment_behavior.png" alt="Tỷ lệ vỡ nợ theo hành vi trả nợ"></div>
 <div class="grid3">
-<div class="box white"><p class="mono">FULL</p><p class="stat sm">14,69<span class="u">%</span></p></div>
-<div class="box white"><p class="mono">PARTIAL</p><p class="stat sm">20,53<span class="u">%</span></p></div>
-<div class="box rag"><p class="mono">MINIMAL · GẤP 1,89 LẦN FULL</p><p class="stat sm">27,77<span class="u">%</span></p></div>
+<div class="box white"><p class="mono">TRẢ TOÀN BỘ</p><p class="stat sm">14,69<span class="u">%</span></p></div>
+<div class="box white"><p class="mono">TRẢ MỘT PHẦN</p><p class="stat sm">20,53<span class="u">%</span></p></div>
+<div class="box rag"><p class="mono">GẦN NHƯ KHÔNG TRẢ · ×1,89</p><p class="stat sm">27,77<span class="u">%</span></p></div>
 </div>
 </section>
 
@@ -244,6 +249,23 @@ table.refl td:first-child{width:300px;font-weight:700;color:#1C1D21}
 <div class="box warn"><p class="bd">Không có số tiền tối thiểu phải trả và ngày sao kê → tỷ lệ trả nợ là thước đo xấp xỉ</p></div>
 </section>
 
+<section id="q2-action">
+<div class="head"><p class="chip nonml">Q2 → HĐ</p><h2 class="title">Trả 0 đồng là tín hiệu cần hành động ngay</h2><p class="hint">Thân Nguyễn Quang Triệu · Q2.E</p></div>
+<div class="row fill">
+<div class="stack grow">
+<div class="fig fill"><img src="figures/q2_ext_ratio.png" alt="Tỷ lệ vỡ nợ theo mức trả tháng 9"></div>
+<div class="fig fill"><img src="figures/q2_ext_regularity.png" alt="Tỷ lệ vỡ nợ theo số kỳ trả 0 đồng"></div>
+</div>
+<div class="stack" style="width:520px">
+<div class="box ink"><p class="mono">TRẢ 0 ĐỒNG THÁNG 9</p><p class="stat sm" style="color:#F2F1EC">52,5<span class="u">%</span></p><p class="bd small bdl">2.220 khách, 17,6% số ca vỡ nợ → <b>cảnh báo ngay</b></p></div>
+<div class="box rag"><p class="mono">1 KỲ TRẢ 0 ĐỒNG</p><p class="stat sm">15,7 → 36,0<span class="u">%</span></p><p class="bd small">→ <b>mời đăng ký trích nợ tự động</b></p></div>
+<div class="box white fill"><p class="mono">ĐANG TRỄ: TRẢ ĐỦ vs TRẢ MỘT PHẦN</p><p class="stat sm">23 vs 65<span class="u">%</span></p><p class="bd small">→ <b>xếp ưu tiên thu nợ theo mức trả</b></p></div>
+</div>
+</div>
+</section>
+
+
+
 <!-- ======================================================== Q3 -->
 <section id="q3-question">
 <div class="head"><p class="chip nonml">Q3</p><h2 class="title">Hạn mức có tương xứng với rủi ro?</h2><p class="hint">Trịnh Vỹ Triết</p></div>
@@ -251,13 +273,6 @@ table.refl td:first-child{width:300px;font-weight:700;color:#1C1D21}
 <div class="row fill">
 <div class="box plat grow"><p class="mono">4 NHÓM HẠN MỨC</p><p class="bd">Tứ phân vị <span class="code">LIMIT_BAL</span>:<br>≤ 50k · 50k–140k · 140k–240k · &gt; 240k</p></div>
 <div class="box plat grow"><p class="mono">3 TẦNG RỦI RO</p><p class="bd">Số tháng trễ hạn trong tháng 4–9:<br><b>0</b> · <b>1–2</b> · <b>3–6</b> tháng</p></div>
-<div class="box white grow"><p class="mono">TIÊU CHÍ</p>
-<ul class="bl">
-<li>D3 hai biến phân nhóm</li>
-<li>D4 so trong từng tầng</li>
-<li>D5 Wilson, bootstrap, Mantel–Haenszel</li>
-<li>D6 tầng theo <span class="code">PAY_9</span></li>
-</ul></div>
 </div>
 </section>
 
@@ -268,7 +283,7 @@ table.refl td:first-child{width:300px;font-weight:700;color:#1C1D21}
 <div class="stack" style="width:560px">
 <div class="box white"><p class="mono">SO CẢ NHÓM, CHƯA CHIA TẦNG</p><p class="stat sm">−17,8<span class="u">điểm %</span></p><p class="bd small">Vỡ nợ nhóm hạn mức &gt; 240k (<b>14,0%</b>) trừ nhóm ≤ 50k (<b>31,8%</b>), trên cả 30.000 khách.</p></div>
 <div class="box rag"><p class="mono">SO TRONG CÙNG TẦNG RỦI RO</p><p class="stat sm">−7,6<span class="u">điểm %</span></p><p class="bd small">Chỉ so khách trong cùng tầng số tháng trễ, gộp 3 tầng: còn <b>43%</b> con số trên. CI 95% −9,0 → −6,4, <b>không chứa 0</b>.</p></div>
-<div class="box white fill"><p class="bd small"><b>Vì sao co lại?</b> Khách trễ hạn nhiều thường có hạn mức thấp: trung vị <b>160k → 120k → 60k</b> từ tầng 0 đến 3–6 tháng trễ. Vì vậy −17,8 lẫn cả khác biệt về lịch sử trả nợ. Đây là liên hệ, không phải nhân quả.</p></div>
+<div class="box white fill"><p class="mono">VÌ SAO CO LẠI</p><p class="bd small">Hạn mức trung vị <b>160k → 120k → 60k</b> theo tầng: −17,8 lẫn cả khác biệt lịch sử trả nợ.</p></div>
 </div>
 </div>
 </section>
@@ -284,6 +299,23 @@ table.refl td:first-child{width:300px;font-weight:700;color:#1C1D21}
 </div>
 </div>
 </section>
+
+<section id="q3-action">
+<div class="head"><p class="chip nonml">Q3 → HĐ</p><h2 class="title">Rà soát theo mức dùng hạn mức và tiền chịu rủi ro</h2><p class="hint">Trịnh Vỹ Triết · Q3.E</p></div>
+<div class="row fill">
+<div class="stack grow">
+<div class="fig fill"><img src="figures/q3_ext_util.png" alt="Tỷ lệ vỡ nợ theo mức dùng hạn mức"></div>
+<div class="fig fill"><img src="figures/q3_ext_exposure.png" alt="Phân bố khách và dư nợ vỡ nợ"></div>
+</div>
+<div class="stack" style="width:520px">
+<div class="box rag"><p class="mono">TẦNG 0 · DÙNG > 100% HẠN MỨC</p><p class="stat sm">17,7<span class="u">% vs 8,2%</span></p><p class="bd small">so với dùng 30–70% → <b>ngưỡng rà soát ở 90%</b></p></div>
+<div class="box ink"><p class="mono">TRỄ 3–6 THÁNG, HẠN MỨC > 50K</p><p class="stat sm" style="color:#F2F1EC">29,6<span class="u">%</span></p><p class="bd small bdl">dư nợ vỡ nợ, chỉ ~2.000 khách → <b>rà soát hạn mức trước</b></p></div>
+<div class="box white fill"><p class="mono">CHƯA TRỄ, HẠN MỨC > 240K</p><p class="stat sm">14,4<span class="u">%</span></p><p class="bd small">dư nợ vỡ nợ dù rủi ro 9,3% → <b>theo dõi mức dùng</b></p></div>
+</div>
+</div>
+</section>
+
+
 
 <!-- ======================================================== Q4 -->
 <section id="q4-question">
@@ -331,6 +363,23 @@ table.refl td:first-child{width:300px;font-weight:700;color:#1C1D21}
 </div>
 <div class="box warn"><p class="mono">GIỚI HẠN</p><p class="bd">Chỉ 6 mốc tháng → chỉ mô tả · UCI đo trên mẫu cố định, FSC đo toàn ngành · <span class="code">BILL_AMT</span> khác dư nợ xoay vòng</p></div>
 </section>
+
+<section id="q4-action">
+<div class="head"><p class="chip nonml">Q4 → HĐ</p><h2 class="title">Cú tăng tháng 9 chủ yếu do mã 1</h2><p class="hint">Phạm Trường Quỳnh · Q4.E</p></div>
+<div class="row fill">
+<div class="stack grow">
+<div class="fig fill"><img src="figures/q4_ext_flow.png" alt="Dòng vào và ra trễ hạn theo tháng"></div>
+<div class="fig fill"><img src="figures/q4_ext_code1.png" alt="Tỷ lệ vỡ nợ theo mã tháng 9"></div>
+</div>
+<div class="stack" style="width:520px">
+<div class="box ink"><p class="mono">KHÁCH TRỄ RÒNG THÁNG 9</p><p class="stat sm" style="color:#F2F1EC">+2.380 / −1.280</p><p class="bd small bdl">theo PAY ≥ 1 / PAY ≥ 2 → <b>theo dõi dòng vào, ra</b></p></div>
+<div class="box rag"><p class="mono">MÃ 1 THÁNG 9 · 3.688 KHÁCH</p><p class="stat sm">33,9<span class="u">%</span></p><p class="bd small">gấp 2,6 lần mã 0 → <b>tầng cảnh báo sớm</b></p></div>
+<div class="box white fill"><p class="mono">PHẦN TĂNG DƯ NỢ T4 → T9</p><p class="stat sm">85,3<span class="u">%</span></p><p class="bd small">từ khách chưa từng trễ → <b>tách chỉ số theo tầng</b></p></div>
+</div>
+</div>
+</section>
+
+
 
 <!-- ======================================================== Q5 -->
 <section id="q5-problem">
@@ -386,6 +435,38 @@ table.refl td:first-child{width:300px;font-weight:700;color:#1C1D21}
 </div>
 </section>
 
+<section id="q5-action-budget">
+<div class="head"><p class="chip ml">Q5 → HĐ</p><h2 class="title">Gọi bao nhiêu? Dừng khi tỷ lệ trúng dưới ngưỡng hòa vốn</h2><p class="hint">Trịnh Vỹ Triết · Q5.E · tập test</p></div>
+<div class="row fill">
+<div class="stack grow">
+<div class="fig fill"><img src="figures/q5_ext_breakeven.png" alt="Precision biên theo lát 5% khách"></div>
+<p class="cap">Kịch bản minh họa: giữ lại 5% dư nợ bình quân 50,7 nghìn NT$ của một ca vỡ nợ khi liên hệ đúng người. Ngân hàng thay bằng số thật.</p>
+</div>
+<div class="stack" style="width:520px">
+<div class="box agent"><p class="mono">15% ĐẦU · ĐỘI THU NỢ</p><p class="stat sm">≥ 48<span class="u">% trúng</span></p><p class="bd small">hòa vốn 39% ở 1.000 NT$/ca</p></div>
+<div class="box white"><p class="mono">15–35% · NHÂN VIÊN GỌI</p><p class="stat sm">20–31<span class="u">%</span></p><p class="bd small">hòa vốn 20% ở 500 NT$/cuộc</p></div>
+<div class="box rag fill"><p class="mono">PHẦN CÒN LẠI · TIN NHẮN</p><p class="stat sm">≥ 2<span class="u">% là đủ</span></p><p class="bd small">hòa vốn ở 50 NT$/tin</p></div>
+</div>
+</div>
+</section>
+
+<section id="q5-action-tiers">
+<div class="head"><p class="chip ml">Q5 → HĐ</p><h2 class="title">Gọi ai, bằng kênh nào?</h2><p class="hint">Trịnh Vỹ Triết · Q5.E · tập test</p></div>
+<div class="row fill">
+<div class="stack grow">
+<div class="fig fill"><img src="figures/q5_ext_calibration.png" alt="Hiệu chỉnh và chia tầng theo điểm"></div>
+<div class="fig fill"><img src="figures/q5_ext_overlap.png" alt="Hai danh sách 600 khách"></div>
+</div>
+<div class="stack" style="width:520px">
+<div class="box ink"><p class="mono">ĐIỂM ≥ 60% · 21,5% KHÁCH</p><p class="stat sm" style="color:#F2F1EC">52,6<span class="u">% số ca</span></p><p class="bd small bdl">→ <b>gọi trực tiếp</b>; điểm &lt; 20% chỉ 4,5% số ca</p></div>
+<div class="box agent"><p class="mono">DANH SÁCH 10% TRÙNG NHAU</p><p class="stat sm">92<span class="u">%</span></p><p class="bd small">552/600 khách → <b>ngân sách ≤ 10%: quy tắc PAY_9 là đủ</b></p></div>
+<div class="box warn fill"><p class="mono">ĐIỂM ≠ XÁC SUẤT</p><p class="stat sm">88,5 vs 70,2<span class="u">%</span></p><p class="bd small">nhóm điểm cao nhất → <b>hiệu chỉnh trước khi dùng cho dự phòng</b></p></div>
+</div>
+</div>
+</section>
+
+
+
 <!-- ======================================================== Q6 -->
 <section id="q6-question">
 <div class="head"><p class="chip ml">Q6</p><h2 class="title">Cảnh báo sớm: cần bao nhiêu tháng?</h2><p class="hint">Thân Nguyễn Quang Triệu</p></div>
@@ -420,6 +501,23 @@ table.refl td:first-child{width:300px;font-weight:700;color:#1C1D21}
 </div>
 </section>
 
+<section id="q6-action">
+<div class="head"><p class="chip ml">Q6 → HĐ</p><h2 class="title">Lập danh sách theo dõi từ cuối tháng thứ 3</h2><p class="hint">Thân Nguyễn Quang Triệu · Q6.E · tập test</p></div>
+<div class="row fill">
+<div class="stack grow">
+<div class="fig fill"><img src="figures/q6_ext_recall.png" alt="Recall theo ngân sách và số tháng"></div>
+<div class="fig fill"><img src="figures/q6_ext_leadtime.png" alt="Thời điểm ca vỡ nợ vào danh sách"></div>
+</div>
+<div class="stack" style="width:520px">
+<div class="box rag"><p class="mono">CẢNH BÁO TỪ CUỐI T6 · TOP 20%</p><p class="stat sm">41<span class="u">% số ca</span></p><p class="bd small">sớm ~4 tháng → <b>can thiệp nhẹ</b></p></div>
+<div class="box white"><p class="mono">TRÙNG VỚI DANH SÁCH CUỐI T9</p><p class="stat sm">62<span class="u">%</span></p><p class="bd small">→ <b>chấm điểm lại mỗi tháng</b></p></div>
+<div class="box ink fill"><p class="mono">KHÔNG BAO GIỜ ĐƯỢC CẢNH BÁO</p><p class="stat sm" style="color:#F2F1EC">39<span class="u">%</span></p><p class="bd small bdl">số ca → <b>cần dữ liệu ngoài thẻ</b></p></div>
+</div>
+</div>
+</section>
+
+
+
 <!-- ======================================================== 3.5 SUMMARY -->
 <section id="findings">
 <div class="head"><p class="chip">3.5</p><h2 class="title">Phát hiện chính</h2><p class="hint">Từ kết quả của 6 câu hỏi</p></div>
@@ -430,6 +528,21 @@ table.refl td:first-child{width:300px;font-weight:700;color:#1C1D21}
 <div class="box ink"><p class="mono">BẤT NGỜ NHẤT</p><p class="bd"><b style="color:#F2F1EC">504/1.327 ≈ 38%</b> số ca vỡ nợ trên tập test đến từ khách <b style="color:#F2F1EC">0 tháng trễ trong 6 tháng</b> — nhóm mà quy tắc và mô hình ở ngân sách nhỏ đều bỏ sót.</p></div>
 </div>
 </section>
+
+<section id="action-plan">
+<div class="head"><p class="chip">3.5</p><h2 class="title">Kế hoạch hành động</h2><p class="hint">Các con số dẫn tới quyết định</p></div>
+<table class="tb">
+<tr><th style="width:120px">Câu</th><th>Hành động</th><th style="width:520px">Con số then chốt</th></tr>
+<tr><td class="num">Q1</td><td>Liên hệ nhẹ từ tháng trễ đầu tiên; giữ cờ theo dõi ≥ 3 tháng sau khi hồi phục</td><td class="num">13,8% → 39,7% · vừa hồi phục 35,7%</td></tr>
+<tr><td class="num">Q2</td><td>Cảnh báo ngay khi khách trả 0 đồng; mời đăng ký trích nợ tự động</td><td class="num">52,5% vỡ nợ · 17,6% số ca</td></tr>
+<tr><td class="num">Q3</td><td>Rà soát hạn mức nhóm trễ 3–6 tháng hạn mức &gt; 50k; ngưỡng rà soát khi dùng ≥ 90% hạn mức</td><td class="num">29,6% dư nợ vỡ nợ / ~2.000 khách</td></tr>
+<tr><td class="num">Q4</td><td>Theo dõi dòng vào/ra trễ hạn; tầng cảnh báo riêng cho mã 1</td><td class="num">+2.380 vs −1.280 · mã 1: 33,9%</td></tr>
+<tr><td class="num">Q5</td><td>Xếp kênh theo điểm: 15% đầu đội thu nợ, 15–35% gọi thường, còn lại tin nhắn</td><td class="num">70% trúng ở 10% · trùng quy tắc 92%</td></tr>
+<tr><td class="num">Q6</td><td>Lập danh sách top 20% từ cuối tháng thứ 3, chấm lại mỗi tháng</td><td class="num">41% số ca báo sớm ~4 tháng</td></tr>
+</table>
+<div class="box warn"><p class="bd small">Các con số là quan hệ trong mẫu 2005 của một ngân hàng, chưa phải hiệu quả của can thiệp → thử trên nhóm nhỏ (A/B) trước khi áp dụng rộng.</p></div>
+</section>
+
 
 <section id="limits">
 <div class="head"><p class="chip">3.5</p><h2 class="title">Giới hạn · hướng phát triển</h2></div>
